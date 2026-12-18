@@ -73,6 +73,33 @@
       padding: 3.5rem 0 2.25rem;
     }
 
+    .logopedia-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 1.35rem;
+      padding: 0.72rem 1.2rem;
+      border: 0;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #05210f;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .logopedia-button:hover {
+      background: #4ade80;
+    }
+
+    .logopedia-button:focus-visible {
+      outline: 2px solid #d1fae5;
+      outline-offset: 3px;
+    }
+
     .eyebrow {
       margin: 0 0 0.85rem;
       color: var(--red);
@@ -492,6 +519,7 @@
 <body>
   <header class="hero">
     <div class="wrap">
+      <button type="button" class="logopedia-button">Logopedia</button>
       <p class="eyebrow">FIA Formula One World Championship</p>
       <h1><span class="mark">F1</span> 2027</h1>
       <p class="lede">The 2027 race calendar, with the final 2026 drivers' and constructors' standings.</p>
