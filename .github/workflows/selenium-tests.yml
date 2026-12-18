@@ -37,6 +37,20 @@ jobs:
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
 
+      - name: Generate Allure report
+        if: always()
+        run: mvn allure:report
+
+      - name: Upload Allure report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          if-no-files-found: ignore
+          path: |
+            target/site/allure-maven-plugin/
+            target/allure-results/
+
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v4
