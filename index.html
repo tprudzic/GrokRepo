@@ -126,6 +126,93 @@
       background: var(--red-soft);
     }
 
+    .countdown {
+      margin-top: 1.85rem;
+      padding: 1.15rem 1.1rem 1.15rem;
+      border: 1px solid rgba(225, 6, 0, 0.5);
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(225, 6, 0, 0.18), rgba(0, 0, 0, 0.25)),
+        #101012;
+      box-shadow: var(--shadow);
+    }
+
+    .countdown-kicker {
+      margin: 0;
+      color: var(--red);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .countdown-title {
+      margin: 0.3rem 0 0;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .countdown-date {
+      margin: 0.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .unit {
+      padding: 0.8rem 0.35rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.38);
+      text-align: center;
+    }
+
+    .unit-value {
+      display: block;
+      font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .unit-label {
+      display: block;
+      margin-top: 0.4rem;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .countdown-note,
+    .countdown-status {
+      margin: 0.85rem 0 0;
+      font-size: 0.92rem;
+    }
+
+    .countdown-note { color: var(--faint); }
+
+    .countdown-status {
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .countdown.is-live .countdown-status { color: var(--red); }
+
     main { padding-bottom: 3rem; }
 
     section {
@@ -413,6 +500,31 @@
         <a href="#drivers">Drivers' standings</a>
         <a href="#constructors">Constructors' standings</a>
       </nav>
+      <section class="countdown" id="countdown" aria-labelledby="countdown-title">
+        <p class="countdown-kicker">Opening round</p>
+        <h2 class="countdown-title" id="countdown-title">Bahrain Grand Prix</h2>
+        <p class="countdown-date">March 12, 2027</p>
+        <div class="countdown-grid" role="timer" aria-live="off" aria-label="Time remaining until the Bahrain Grand Prix on March 12, 2027">
+          <div class="unit">
+            <span class="unit-value" id="cd-days">--</span>
+            <span class="unit-label">Days</span>
+          </div>
+          <div class="unit">
+            <span class="unit-value" id="cd-hours">--</span>
+            <span class="unit-label">Hours</span>
+          </div>
+          <div class="unit">
+            <span class="unit-value" id="cd-minutes">--</span>
+            <span class="unit-label">Minutes</span>
+          </div>
+          <div class="unit">
+            <span class="unit-value" id="cd-seconds">--</span>
+            <span class="unit-label">Seconds</span>
+          </div>
+        </div>
+        <p class="countdown-note">Countdown to March 12, 2027, 00:00 UTC.</p>
+        <p class="countdown-status" id="cd-status" hidden>Lights Out!</p>
+      </section>
     </div>
   </header>
 
@@ -861,5 +973,49 @@
       <p>Data source: Official Formula 1 (<a href="https://www.formula1.com/">formula1.com</a>).</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var target = Date.parse("2027-03-12T00:00:00Z");
+      var root = document.getElementById("countdown");
+      var daysEl = document.getElementById("cd-days");
+      var hoursEl = document.getElementById("cd-hours");
+      var minutesEl = document.getElementById("cd-minutes");
+      var secondsEl = document.getElementById("cd-seconds");
+      var statusEl = document.getElementById("cd-status");
+
+      function pad(value) {
+        return value < 10 ? "0" + value : String(value);
+      }
+
+      function render() {
+        var remaining = target - Date.now();
+        if (!(remaining > 0)) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minutesEl.textContent = "00";
+          secondsEl.textContent = "00";
+          statusEl.hidden = false;
+          root.classList.add("is-live");
+          return;
+        }
+
+        var totalSeconds = Math.floor(remaining / 1000);
+        var days = Math.floor(totalSeconds / 86400);
+        var hours = Math.floor((totalSeconds % 86400) / 3600);
+        var minutes = Math.floor((totalSeconds % 3600) / 60);
+        var seconds = totalSeconds % 60;
+
+        daysEl.textContent = days < 10 ? pad(days) : String(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+        statusEl.hidden = true;
+        root.classList.remove("is-live");
+      }
+
+      render();
+      setInterval(render, 1000);
+    })();
+  </script>
 </body>
 </html>
