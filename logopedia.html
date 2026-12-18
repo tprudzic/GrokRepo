@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabinet Logopedyczny — mgr Anna Kowalska</title>
+  <meta name="description" content="Przykładowy gabinet logopedyczny mgr Anny Kowalskiej: diagnoza, terapia wad wymowy, rehabilitacja neurologopedyczna, cennik i terminy wizyt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f4f0e6;
+      --muted: #c4bbaa;
+      --faint: #8f8778;
+      --bg: #090b0a;
+      --bg-2: #111613;
+      --bg-3: #161e19;
+      --line: rgba(212, 175, 55, 0.28);
+      --gold: #d4af37;
+      --gold-2: #e8c86b;
+      --gold-3: #f3dfa0;
+      --green: #0e3b2c;
+      --green-2: #175942;
+      --green-3: #1f6e52;
+      --red: #b71c1c;
+      --red-2: #d32f2f;
+      --danger: #ffb4b4;
+      --max: 1120px;
+      --serif: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      background:
+        radial-gradient(900px 420px at 80% 0%, rgba(23, 89, 66, 0.45), transparent 60%),
+        radial-gradient(700px 380px at 10% 12%, rgba(212, 175, 55, 0.08), transparent 55%),
+        var(--bg);
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: var(--gold-2); text-underline-offset: 0.18em; }
+
+    a:hover { color: var(--gold-3); }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-2);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 11, 10, 0.9);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-height: 4.1rem;
+    }
+
+    .back {
+      flex: 0 0 auto;
+      color: var(--faint);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .back:hover { color: var(--gold-3); }
+
+    .menu {
+      display: flex;
+      gap: 0.95rem;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar { display: none; }
+
+    .menu a {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .menu a:hover { color: var(--gold-3); }
+
+    .phone-cta {
+      flex: 0 0 auto;
+      padding: 0.48rem 0.85rem;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold-3);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .phone-cta:hover {
+      background: rgba(212, 175, 55, 0.12);
+      color: #fff;
+    }
+
+    .hero { padding: 3.2rem 0 2rem; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.72fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: 0.38rem 0.8rem;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 999px;
+      color: var(--gold-3);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
+
+    h1 {
+      margin: 0.85rem 0 0;
+      font-size: clamp(3.1rem, 7vw, 5.5rem);
+      line-height: 0.92;
+    }
+
+    .sub {
+      margin: 0.9rem 0 0;
+      max-width: 36rem;
+      color: var(--gold-2);
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-style: italic;
+      line-height: 1.25;
+    }
+
+    .lead {
+      max-width: 38rem;
+      margin: 1rem 0 0;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.7rem 1.2rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-2), var(--gold));
+      color: #1a1406;
+    }
+
+    .btn-gold:hover { color: #1a1406; filter: brightness(1.06); }
+
+    .btn-ghost {
+      border-color: var(--gold);
+      background: transparent;
+      color: var(--gold-3);
+    }
+
+    .btn-ghost:hover { background: rgba(212, 175, 55, 0.1); color: #fff; }
+
+    .btn-solid {
+      width: 100%;
+      border: 0;
+      background: var(--green-3);
+      color: #fff;
+    }
+
+    .btn-solid:hover { background: #278667; color: #fff; }
+
+    .tree-wrap {
+      display: grid;
+      place-items: center;
+    }
+
+    .tree {
+      width: min(100%, 320px);
+      height: auto;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+    }
+
+    .star-glow { transform-origin: 150px 48px; animation: glow 3.4s ease-in-out infinite; }
+    .fairy { animation: twinkle 2.6s ease-in-out infinite; }
+    .fairy:nth-child(3n) { animation-delay: 0.4s; }
+    .fairy:nth-child(4n) { animation-delay: 1.1s; }
+    .fairy:nth-child(5n) { animation-delay: 1.7s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    section { padding: 2.4rem 0; }
+
+    section[id] { scroll-margin-top: 5.2rem; }
+
+    .kicker {
+      margin: 0 0 0.35rem;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      line-height: 1;
+    }
+
+    .prose { max-width: 42rem; color: var(--muted); }
+
+    .bio {
+      display: grid;
+      grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .portrait {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 1px solid var(--gold);
+      background: var(--bg-2);
+    }
+
+    .note {
+      margin: 0.55rem 0 0;
+      color: var(--faint);
+      font-size: 0.82rem;
+    }
+
+    .cards, .prices, .reviews {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.3rem; }
+    .prices { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.3rem; }
+    .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.2rem; }
+
+    .card, .price, .review, .panel, .aside {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(22, 30, 25, 0.96), rgba(14, 20, 17, 0.96));
+    }
+
+    .card, .review, .aside { padding: 1.15rem 1.15rem 1.2rem; }
+
+    .card h3, .price h3, .aside h3 {
+      margin: 0.25rem 0 0.45rem;
+      font-size: 1.7rem;
+      line-height: 1.05;
+    }
+
+    .card p, .price p, .review p, .aside p { margin: 0; color: var(--muted); }
+
+    .index {
+      color: var(--gold-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .price {
+      position: relative;
+      padding: 1.2rem 1.15rem 1.15rem;
+    }
+
+    .price .amount {
+      margin: 0.35rem 0 0.45rem;
+      color: var(--gold-3);
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+
+    .price.is-featured {
+      background:
+        linear-gradient(180deg, rgba(31, 110, 82, 0.55), rgba(14, 59, 44, 0.92));
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(243, 223, 160, 0.25);
+    }
+
+    .flag {
+      display: inline-block;
+      margin: 0;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #1a1406;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .calendar-head, .contact-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .calendar-head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+
+    .month-switch { display: flex; gap: 0.45rem; }
+
+    .month-switch button {
+      min-height: 2.6rem;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--gold-3);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .month-switch button[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .panel { padding: 1rem; }
+
+    .weekdays, .days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .weekdays {
+      margin-bottom: 0.35rem;
+      color: var(--faint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .day {
+      min-height: 3.1rem;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--faint);
+      font: inherit;
+      cursor: default;
+    }
+
+    .day.has-slots {
+      border-color: rgba(31, 110, 82, 0.8);
+      background: rgba(14, 59, 44, 0.55);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .day.has-slots:hover,
+    .day.is-open { border-color: var(--gold); }
+
+    .day.is-selected { background: rgba(212, 175, 55, 0.22); color: var(--gold-3); }
+
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      min-height: 2.8rem;
+      margin-top: 0.9rem;
+    }
+
+    .slot {
+      min-height: 2.5rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #0d1411;
+      color: var(--ink);
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .slot:hover { border-color: var(--gold-2); }
+
+    .slot.is-selected {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, var(--gold-2), var(--gold));
+      color: #1a1406;
+      font-weight: 700;
+    }
+
+    .slot:disabled {
+      color: var(--faint);
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .slot-hint { margin: 0.75rem 0 0; color: var(--faint); font-size: 0.9rem; }
+
+    .stars {
+      margin: 0 0 0.55rem;
+      color: var(--gold-2);
+      letter-spacing: 0.14em;
+    }
+
+    blockquote { margin: 0; }
+
+    .who {
+      display: block;
+      margin-top: 0.8rem;
+      color: var(--gold-3);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .contact-grid { grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr); align-items: start; }
+
+    form { display: grid; gap: 0.85rem; }
+
+    label { display: grid; gap: 0.35rem; color: var(--gold-3); font-size: 0.88rem; font-weight: 600; }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem 0.8rem;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 12px;
+      background: #0c100e;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    textarea { min-height: 8rem; resize: vertical; }
+
+    input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--red-2); }
+
+    .error { margin: 0; color: var(--danger); font-size: 0.82rem; font-weight: 600; }
+
+    .confirm {
+      margin: 0 0 0.9rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      background: rgba(31, 110, 82, 0.35);
+      color: var(--ink);
+    }
+
+    .hours { margin: 0.8rem 0 0; padding: 0; list-style: none; color: var(--muted); }
+    .hours li + li { margin-top: 0.25rem; }
+
+    footer {
+      padding: 1.2rem 0 2rem;
+      color: var(--faint);
+      font-size: 0.88rem;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .bio, .cards, .prices, .reviews, .contact-grid, .calendar-head {
+        grid-template-columns: 1fr;
+      }
+      .tree { width: min(100%, 260px); }
+      .month-switch { justify-content: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { flex-wrap: wrap; padding: 0.55rem 0; }
+      .menu { order: 3; width: 100%; padding-bottom: 0.35rem; }
+      .phone-cta { margin-left: auto; }
+      h1 { font-size: 3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fairy, .star-glow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="back" href="index.html">← F1 2027</a>
+      <nav class="menu" aria-label="Sekcje strony">
+        <a href="#o-logopedii">O logopedii</a>
+        <a href="#uslugi">Usługi</a>
+        <a href="#cennik">Cennik</a>
+        <a href="#terminy">Terminy</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="phone-cta" href="tel:+48512348920">+48 512 348 920</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="badge">Świąteczny spokój i troska o komunikację</p>
+          <h1>Gabinet Logopedyczny</h1>
+          <p class="sub">Diagnoza, Terapia i Rehabilitacja Logopedyczna</p>
+          <p class="lead">mgr Anna Kowalska, logopeda kliniczny i neurologopeda. Profil przykładowy gabinetu, w którym mowa, oddech i kontakt z drugim człowiekiem prowadzą terapię.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#terminy">Umów wizytę</a>
+            <a class="btn btn-ghost" href="tel:+48512348920">+48 512 348 920</a>
+          </div>
+        </div>
+        <div class="tree-wrap">
+          <svg class="tree" viewBox="0 0 300 470" role="img" aria-label="Elegancka choinka świąteczna">
+            <defs>
+              <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1f6e52"/>
+                <stop offset="55%" stop-color="#175942"/>
+                <stop offset="100%" stop-color="#0e3b2c"/>
+              </linearGradient>
+              <linearGradient id="pine-dark" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#071f18"/>
+                <stop offset="100%" stop-color="#175942"/>
+              </linearGradient>
+              <radialGradient id="bauble" cx="32%" cy="28%" r="75%">
+                <stop offset="0%" stop-color="#ffe4e1"/>
+                <stop offset="22%" stop-color="#d32f2f"/>
+                <stop offset="62%" stop-color="#b71c1c"/>
+                <stop offset="100%" stop-color="#4a0909"/>
+              </radialGradient>
+              <radialGradient id="star" cx="50%" cy="40%" r="65%">
+                <stop offset="0%" stop-color="#fff6d4"/>
+                <stop offset="45%" stop-color="#f3dfa0"/>
+                <stop offset="100%" stop-color="#d4af37"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="150" cy="250" rx="108" ry="160" fill="#0e3b2c" opacity="0.28"/>
+            <path fill="url(#pine)" d="M150 86 L196 176 H176 L214 214 H150 Z"/>
+            <path fill="url(#pine-dark)" d="M150 86 L104 176 H124 L86 214 H150 Z"/>
+            <path fill="url(#pine)" d="M150 148 L228 268 H198 L246 312 H150 Z"/>
+            <path fill="url(#pine-dark)" d="M150 148 L72 268 H102 L54 312 H150 Z"/>
+            <path fill="url(#pine)" d="M150 214 L258 360 H220 L286 412 H150 Z"/>
+            <path fill="url(#pine-dark)" d="M150 214 L42 360 H80 L14 412 H150 Z"/>
+            <rect x="132" y="408" width="36" height="40" rx="3" fill="#3d2b16"/>
+            <g class="star-glow">
+              <circle cx="150" cy="48" r="28" fill="#d4af37" opacity="0.28"/>
+              <path fill="url(#star)" d="M150 22 L158.5 42.2 L180 44.2 L164 58.2 L168.8 79.5 L150 68.2 L131.2 79.5 L136 58.2 L120 44.2 L141.5 42.2 Z"/>
+            </g>
+            <g fill="#f3dfa0">
+              <circle class="fairy" cx="132" cy="150" r="3.1"/>
+              <circle class="fairy" cx="168" cy="164" r="2.7"/>
+              <circle class="fairy" cx="118" cy="214" r="3"/>
+              <circle class="fairy" cx="186" cy="228" r="2.6"/>
+              <circle class="fairy" cx="146" cy="246" r="3.2"/>
+              <circle class="fairy" cx="98" cy="292" r="2.8"/>
+              <circle class="fairy" cx="204" cy="304" r="3"/>
+              <circle class="fairy" cx="154" cy="328" r="2.7"/>
+              <circle class="fairy" cx="86" cy="360" r="3.1"/>
+              <circle class="fairy" cx="214" cy="372" r="2.8"/>
+              <circle class="fairy" cx="150" cy="386" r="3"/>
+            </g>
+            <g>
+              <circle cx="170" cy="186" r="8" fill="url(#bauble)"/>
+              <ellipse cx="167" cy="182" rx="2.2" ry="1.3" fill="#fff" opacity="0.75"/>
+              <circle cx="112" cy="248" r="9" fill="url(#bauble)"/>
+              <ellipse cx="108" cy="243" rx="2.4" ry="1.4" fill="#fff" opacity="0.75"/>
+              <circle cx="196" cy="318" r="10" fill="url(#bauble)"/>
+              <ellipse cx="191" cy="312" rx="2.6" ry="1.5" fill="#fff" opacity="0.75"/>
+              <circle cx="118" cy="366" r="8.5" fill="url(#bauble)"/>
+              <ellipse cx="114" cy="361" rx="2.2" ry="1.3" fill="#fff" opacity="0.75"/>
+              <circle cx="188" cy="392" r="7.5" fill="url(#bauble)"/>
+              <ellipse cx="185" cy="388" rx="2" ry="1.2" fill="#fff" opacity="0.75"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="o-logopedii">
+      <div class="wrap bio">
+        <figure style="margin:0">
+          <img class="portrait" src="images/logopeda.jpg" alt="Uśmiechnięta kobieta w szarym żakiecie — zdjęcie poglądowe profilu mgr Anny Kowalskiej">
+          <figcaption class="note">Zdjęcie poglądowe. Profil gabinetu jest przykładowy.</figcaption>
+        </figure>
+        <div>
+          <p class="kicker">O mnie i o logopedii</p>
+          <h2>mgr Anna Kowalska</h2>
+          <p class="sub" style="margin-top:0">Logopeda kliniczny i neurologopeda</p>
+          <div class="prose">
+            <p>Logopedia obejmuje nie tylko korekcję wymowy. Patrzy na funkcje oddechowe, połykanie, napięcie mięśniowe aparatu artykulacyjnego oraz na odbudowę komunikacji po urazach i udarach. Wyraźna głoska jest skutkiem sprawnego oddechu, głosu i ruchu języka, warg oraz żuchwy.</p>
+            <p>Jestem logopedą klinicznym i neurologopedą. Pracuję z dziećmi, które dopiero budują mowę, z młodzieżą i dorosłymi, którzy chcą poprawić dykcję lub emisję głosu, oraz z pacjentami po udarze i urazie. Terapię prowadzę spokojnie, na podstawie diagnozy i planu, który da się ćwiczyć także w domu. Wizyty odbywają się stacjonarnie i online.</p>
+            <p><a href="tel:+48512348920">+48 512 348 920</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="uslugi">
+      <div class="wrap">
+        <p class="kicker">Zakres usług</p>
+        <h2>Jak mogę pomóc</h2>
+        <p class="prose">Każda ścieżka zaczyna się od rozpoznania, a nie od gotowego zestawu ćwiczeń. Poniżej cztery obszary, w których prowadzę diagnozę i terapię.</p>
+        <div class="cards">
+          <article class="card">
+            <p class="index">01</p>
+            <h3>Diagnoza logopedyczna</h3>
+            <p>Wywiad, ocena narządów mowy, funkcji oddechowych, fonacyjnych i połykowych oraz artykulacji. Na tej podstawie powstaje indywidualny plan terapii.</p>
+          </article>
+          <article class="card">
+            <p class="index">02</p>
+            <h3>Terapia wad wymowy</h3>
+            <p>Seplenienie, rotacyzm, kappacyzm i inne nieprawidłowości artykulacji. Uczę prawidłowego układu narządów mowy i zostawiam zestaw ćwiczeń do domu.</p>
+          </article>
+          <article class="card">
+            <p class="index">03</p>
+            <h3>Rehabilitacja logopedyczna i neurologopedyczna</h3>
+            <p>Pacjenci po udarach i urazach, terapia miofunkcjonalna przed ortodoncją i w jej trakcie, przygotowanie do korekty wędzidełka oraz rehabilitacja głosu.</p>
+          </article>
+          <article class="card">
+            <p class="index">04</p>
+            <h3>Praca z dziećmi, młodzieżą i dorosłymi</h3>
+            <p>Opóźniony rozwój mowy, wczesna interwencja, dykcja i emisja głosu. Spotkania stacjonarne i online, w tempie dopasowanym do wieku.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cennik">
+      <div class="wrap">
+        <p class="kicker">Cennik i pakiety</p>
+        <h2>Przejrzyste ceny</h2>
+        <p class="prose">Cennik przykładowy, ułożony tak jak w prywatnych gabinetach: osobno diagnoza, terapia, rehabilitacja, pakiet i opinia.</p>
+        <div class="prices">
+          <article class="price">
+            <h3>Pierwsza wizyta diagnostyczna</h3>
+            <p class="amount">240 zł</p>
+            <p>60 minut. Wywiad, badanie i plan terapii.</p>
+          </article>
+          <article class="price">
+            <h3>Terapia logopedyczna</h3>
+            <p class="amount">180 zł</p>
+            <p>45 minut. Praca nad artykulacją i ćwiczenia domowe.</p>
+          </article>
+          <article class="price">
+            <h3>Rehabilitacja logopedyczna / miofunkcjonalna</h3>
+            <p class="amount">190 zł</p>
+            <p>45 minut. Oddech, połykanie, głos i funkcje narządów mowy.</p>
+          </article>
+          <article class="price is-featured">
+            <p class="flag">Bestseller</p>
+            <h3>Pakiet 5 spotkań terapeutycznych</h3>
+            <p class="amount">750 zł</p>
+            <p>Cykl pięciu spotkań, gdy terapia ma trwać dłużej niż jedna wizyta.</p>
+          </article>
+          <article class="price">
+            <h3>Pisemna opinia logopedyczna</h3>
+            <p class="amount">130 zł</p>
+            <p>Opinia po przeprowadzonej diagnozie, do szkoły, lekarza lub rodzica.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="terminy">
+      <div class="wrap">
+        <div class="calendar-head">
+          <div>
+            <p class="kicker">Kalendarz dostępnych terminów</p>
+            <h2 id="month-label">Grudzień 2026</h2>
+          </div>
+          <div class="month-switch" role="group" aria-label="Miesiąc">
+            <button type="button" id="month-dec" aria-pressed="true">Grudzień 2026</button>
+            <button type="button" id="month-jan" aria-pressed="false">Styczeń 2027</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="weekdays" aria-hidden="true">
+            <span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>So</span><span>Nd</span>
+          </div>
+          <div class="days" id="days" role="grid" aria-labelledby="month-label"></div>
+          <div class="slots" id="slots"></div>
+          <p class="slot-hint" id="slot-hint">Wybierz podświetlony dzień, a potem godzinę. Termin wpisze się w formularzu.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="opinie">
+      <div class="wrap">
+        <p class="kicker">Opinie pacjentów</p>
+        <h2>Głosy z gabinetu</h2>
+        <div class="reviews">
+          <article class="review">
+            <p class="stars" aria-label="Ocena: 5 na 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote>
+              <p>Syn przestał unikać „sz” i „r”. Ćwiczenia są krótkie, więc naprawdę robimy je w domu, a nie tylko obiecujemy.</p>
+              <span class="who">Katarzyna, mama sześciolatka · terapia wad wymowy</span>
+            </blockquote>
+          </article>
+          <article class="review">
+            <p class="stars" aria-label="Ocena: 5 na 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote>
+              <p>Przed aparatem ortodontycznym ułożyliśmy pozycję języka i tor oddychania. Mówienie jest lżejsze, a połykanie bardziej świadome.</p>
+              <span class="who">Marek, 34 lata · terapia miofunkcjonalna</span>
+            </blockquote>
+          </article>
+          <article class="review">
+            <p class="stars" aria-label="Ocena: 5 na 5"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote>
+              <p>Po udarze słowa wracały bardzo powoli. Rehabilitacja była cierpliwa i konkretna. Znowu rozmawiam z rodziną przy stole.</p>
+              <span class="who">Helena, 67 lat · rehabilitacja neurologopedyczna</span>
+            </blockquote>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="wrap">
+        <p class="kicker">Kontakt i rezerwacja</p>
+        <h2>Napisz albo zadzwoń</h2>
+        <div class="contact-grid">
+          <form id="contact-form" novalidate>
+            <p class="confirm" id="confirm" hidden role="status"></p>
+            <label for="imie">Imię i nazwisko
+              <input id="imie" name="imie" autocomplete="name" required>
+            </label>
+            <p class="error" id="err-imie" hidden></p>
+            <label for="kontakt-field">E-mail lub telefon
+              <input id="kontakt-field" name="kontakt" autocomplete="email" required>
+            </label>
+            <p class="error" id="err-kontakt" hidden></p>
+            <label for="termin">Preferowany termin
+              <input id="termin" name="termin" required>
+            </label>
+            <p class="error" id="err-termin" hidden></p>
+            <label for="wiadomosc">Wiadomość
+              <textarea id="wiadomosc" name="wiadomosc" required></textarea>
+            </label>
+            <p class="error" id="err-wiadomosc" hidden></p>
+            <button class="btn btn-solid" type="submit">Wyślij zapytanie</button>
+          </form>
+          <aside class="aside">
+            <h3>Gabinet</h3>
+            <p>mgr Anna Kowalska<br>Logopeda kliniczny i neurologopeda</p>
+            <p style="margin-top:0.8rem"><a href="tel:+48512348920">+48 512 348 920</a></p>
+            <h3 style="margin-top:1.2rem">Godziny przyjęć</h3>
+            <ul class="hours">
+              <li>Poniedziałek–piątek: 9:00–18:00</li>
+              <li>Sobota: 9:00–13:00</li>
+              <li>Niedziela: nieczynne</li>
+            </ul>
+            <p class="note">Wizyty stacjonarne i online. Formularz jest pokazowy i nie wysyła danych na serwer.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Profil przykładowy gabinetu logopedycznego. <a href="index.html">Wróć do F1 2027</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var MONTHS = [
+        { year: 2026, month: 11, label: "Grudzień 2026" },
+        { year: 2027, month: 0, label: "Styczeń 2027" }
+      ];
+      var WEEKDAYS = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
+      var MONTHS_GEN = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+      var SLOTS = {
+        "2026-12-21": ["10:00", "12:00", "16:00"],
+        "2026-12-22": ["09:00", "11:30", "15:00"],
+        "2026-12-23": ["10:30", "14:00", "17:30"],
+        "2026-12-28": ["09:00", "11:00", "16:30"],
+        "2026-12-29": ["10:00", "13:00"],
+        "2026-12-30": ["09:30", "15:30"],
+        "2027-01-04": ["09:00", "11:30", "16:00"],
+        "2027-01-05": ["10:00", "12:30", "15:00"],
+        "2027-01-07": ["09:30", "14:00"],
+        "2027-01-08": ["10:00", "13:30", "17:00"],
+        "2027-01-12": ["09:00", "11:00", "16:30"],
+        "2027-01-13": ["10:30", "15:00"],
+        "2027-01-14": ["09:00", "12:00", "17:30"],
+        "2027-01-15": ["11:00", "14:30"],
+        "2027-01-19": ["09:30", "12:30", "16:00"],
+        "2027-01-20": ["10:00", "15:30"],
+        "2027-01-21": ["09:00", "11:30", "17:00"],
+        "2027-01-22": ["10:30", "13:00"],
+        "2027-01-26": ["09:00", "12:00", "16:00"],
+        "2027-01-27": ["10:00", "14:30"],
+        "2027-01-28": ["09:30", "11:30", "15:00"]
+      };
+      var TAKEN = {
+        "2026-12-22|11:30": true,
+        "2026-12-28|16:30": true,
+        "2027-01-08|13:30": true,
+        "2027-01-14|12:00": true,
+        "2027-01-21|17:00": true
+      };
+
+      var monthIndex = 0;
+      var openKey = "";
+      var selectedKey = "";
+      var daysEl = document.getElementById("days");
+      var slotsEl = document.getElementById("slots");
+      var hintEl = document.getElementById("slot-hint");
+      var labelEl = document.getElementById("month-label");
+      var terminEl = document.getElementById("termin");
+
+      function pad(value) {
+        return value < 10 ? "0" + value : String(value);
+      }
+
+      function dateKey(year, month, day) {
+        return year + "-" + pad(month + 1) + "-" + pad(day);
+      }
+
+      function isPast(year, month, day, time) {
+        var parts = (time || "23:59").split(":");
+        return new Date(year, month, day, Number(parts[0]), Number(parts[1])).getTime() < Date.now();
+      }
+
+      function labelFor(year, month, day, time) {
+        var date = new Date(year, month, day);
+        return WEEKDAYS[date.getDay()] + ", " + day + " " + MONTHS_GEN[month] + " " + year + ", godz. " + time;
+      }
+
+      function renderSlots() {
+        slotsEl.replaceChildren();
+        var info = MONTHS[monthIndex];
+        var prefix = info.year + "-" + pad(info.month + 1);
+        if (!openKey || openKey.indexOf(prefix) !== 0 || !SLOTS[openKey]) {
+          hintEl.textContent = "Wybierz podświetlony dzień, a potem godzinę. Termin wpisze się w formularzu.";
+          return;
+        }
+        var parts = openKey.split("-");
+        var year = Number(parts[0]);
+        var month = Number(parts[1]) - 1;
+        var day = Number(parts[2]);
+        hintEl.textContent = "Godziny na " + day + " " + MONTHS_GEN[month] + " " + year + ".";
+        SLOTS[openKey].forEach(function (time) {
+          var id = openKey + "|" + time;
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "slot" + (selectedKey === id ? " is-selected" : "");
+          var past = isPast(year, month, day, time);
+          var taken = !!TAKEN[id];
+          if (past || taken) {
+            button.disabled = true;
+            button.textContent = time + (past ? " · minął" : " · zajęty");
+          } else {
+            button.textContent = time;
+            button.addEventListener("click", function () {
+              selectedKey = id;
+              terminEl.value = labelFor(year, month, day, time);
+              clearField(terminEl, document.getElementById("err-termin"));
+              renderMonth();
+            });
+          }
+          slotsEl.appendChild(button);
+        });
+      }
+
+      function renderMonth() {
+        var info = MONTHS[monthIndex];
+        labelEl.textContent = info.label;
+        document.getElementById("month-dec").setAttribute("aria-pressed", monthIndex === 0 ? "true" : "false");
+        document.getElementById("month-jan").setAttribute("aria-pressed", monthIndex === 1 ? "true" : "false");
+        daysEl.replaceChildren();
+        var first = new Date(info.year, info.month, 1);
+        var offset = (first.getDay() + 6) % 7;
+        var count = new Date(info.year, info.month + 1, 0).getDate();
+        var i;
+        for (i = 0; i < offset; i += 1) {
+          var blank = document.createElement("span");
+          daysEl.appendChild(blank);
+        }
+        for (var day = 1; day <= count; day += 1) {
+          var key = dateKey(info.year, info.month, day);
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "day";
+          button.textContent = String(day);
+          var times = SLOTS[key] || [];
+          var bookable = times.some(function (time) {
+            return !isPast(info.year, info.month, day, time) && !TAKEN[key + "|" + time];
+          });
+          if (bookable) {
+            button.classList.add("has-slots");
+            button.setAttribute("aria-label", day + " " + info.label + ", są wolne godziny");
+            button.addEventListener("click", function (chosen) {
+              return function () {
+                openKey = chosen;
+                renderMonth();
+              };
+            }(key));
+          } else {
+            button.disabled = true;
+          }
+          if (openKey === key) button.classList.add("is-open");
+          if (selectedKey.indexOf(key + "|") === 0) button.classList.add("is-selected");
+          daysEl.appendChild(button);
+        }
+        renderSlots();
+      }
+
+      document.getElementById("month-dec").addEventListener("click", function () {
+        monthIndex = 0;
+        renderMonth();
+      });
+      document.getElementById("month-jan").addEventListener("click", function () {
+        monthIndex = 1;
+        renderMonth();
+      });
+      renderMonth();
+
+      var form = document.getElementById("contact-form");
+      var confirmEl = document.getElementById("confirm");
+
+      function setError(field, errorEl, message) {
+        errorEl.hidden = !message;
+        errorEl.textContent = message || "";
+        field.setAttribute("aria-invalid", message ? "true" : "false");
+        if (message) field.setAttribute("aria-describedby", errorEl.id);
+        else field.removeAttribute("aria-describedby");
+      }
+
+      function clearField(field, errorEl) {
+        setError(field, errorEl, "");
+      }
+
+      function isEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function isPhone(value) {
+        var digits = value.replace(/\D/g, "");
+        return digits.length >= 9 && digits.length <= 15;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = document.getElementById("imie");
+        var contact = document.getElementById("kontakt-field");
+        var message = document.getElementById("wiadomosc");
+        var nameError = document.getElementById("err-imie");
+        var contactError = document.getElementById("err-kontakt");
+        var terminError = document.getElementById("err-termin");
+        var messageError = document.getElementById("err-wiadomosc");
+        var valid = true;
+        var nameValue = name.value.trim().replace(/\s+/g, " ");
+        var contactValue = contact.value.trim();
+        var terminValue = terminEl.value.trim();
+        var messageValue = message.value.trim();
+
+        if (nameValue.split(" ").length < 2 || nameValue.length < 5) {
+          setError(name, nameError, "Podaj imię i nazwisko.");
+          valid = false;
+        } else clearField(name, nameError);
+
+        if (!isEmail(contactValue) && !isPhone(contactValue)) {
+          setError(contact, contactError, "Podaj poprawny e-mail albo numer telefonu.");
+          valid = false;
+        } else clearField(contact, contactError);
+
+        if (!terminValue) {
+          setError(terminEl, terminError, "Wybierz godzinę w kalendarzu albo wpisz termin.");
+          valid = false;
+        } else clearField(terminEl, terminError);
+
+        if (messageValue.length < 12) {
+          setError(message, messageError, "Wiadomość powinna mieć co najmniej 12 znaków.");
+          valid = false;
+        } else clearField(message, messageError);
+
+        if (!valid) {
+          confirmEl.hidden = true;
+          return;
+        }
+
+        confirmEl.hidden = false;
+        confirmEl.textContent = "Dziękujemy, " + nameValue + ". Zapytanie o termin „" + terminValue + "” zostało przyjęte w tej wersji pokazowej i nie trafia na serwer. Można też zadzwonić: +48 512 348 920.";
+        clearField(name, nameError);
+        clearField(contact, contactError);
+        clearField(terminEl, terminError);
+        clearField(message, messageError);
+        form.reset();
+        selectedKey = "";
+        renderMonth();
+        confirmEl.focus && confirmEl.setAttribute("tabindex", "-1");
+        confirmEl.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
