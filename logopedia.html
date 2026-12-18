@@ -464,6 +464,11 @@
       opacity: 0.55;
     }
 
+    .slot.is-pending,
+    .slot.is-confirmed {
+      border-style: dashed;
+    }
+
     .slot-hint { margin: 0.75rem 0 0; color: var(--faint); font-size: 0.9rem; }
 
     .stars {
@@ -488,7 +493,7 @@
 
     label { display: grid; gap: 0.35rem; color: var(--gold-3); font-size: 0.88rem; font-weight: 600; }
 
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       padding: 0.75rem 0.8rem;
       border: 1px solid rgba(212, 175, 55, 0.32);
@@ -500,7 +505,7 @@
 
     textarea { min-height: 8rem; resize: vertical; }
 
-    input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--red-2); }
+    input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red-2); }
 
     .error { margin: 0; color: var(--danger); font-size: 0.82rem; font-weight: 600; }
 
@@ -556,6 +561,7 @@
         <a href="#terminy">Terminy</a>
         <a href="#opinie">Opinie</a>
         <a href="#kontakt">Kontakt</a>
+        <a href="logopedia-admin.html">Panel administracyjny</a>
       </nav>
       <a class="phone-cta" href="tel:+48512348920">+48 512 348 920</a>
     </div>
@@ -793,6 +799,17 @@
               <input id="kontakt-field" name="kontakt" autocomplete="email" required>
             </label>
             <p class="error" id="err-kontakt" hidden></p>
+            <input type="hidden" id="slot-id" name="slotId">
+            <label for="usluga">Usługa
+              <select id="usluga" name="usluga">
+                <option value="">Wybierz usługę</option>
+                <option>Diagnoza logopedyczna</option>
+                <option>Terapia wad wymowy</option>
+                <option>Rehabilitacja logopedyczna / miofunkcjonalna</option>
+                <option>Pakiet 5 spotkań terapeutycznych</option>
+                <option>Pisemna opinia logopedyczna</option>
+              </select>
+            </label>
             <label for="termin">Preferowany termin
               <input id="termin" name="termin" required>
             </label>
@@ -813,7 +830,7 @@
               <li>Sobota: 9:00–13:00</li>
               <li>Niedziela: nieczynne</li>
             </ul>
-            <p class="note">Wizyty stacjonarne i online. Formularz jest pokazowy i nie wysyła danych na serwer.</p>
+            <p class="note">Wizyty stacjonarne i online. Rezerwacje zapisują się lokalnie w tej przeglądarce.</p>
           </aside>
         </div>
       </div>
@@ -822,57 +839,37 @@
 
   <footer>
     <div class="wrap">
-      <p>Profil przykładowy gabinetu logopedycznego. <a href="index.html">Wróć do F1 2027</a>.</p>
+      <p>Profil przykładowy gabinetu logopedycznego. <a href="index.html">Wróć do F1 2027</a> · <a href="logopedia-admin.html">Panel administracyjny</a>.</p>
     </div>
   </footer>
 
+  <script src="logopedia-store.js"></script>
   <script>
     (function () {
+      var store = window.LogopediaStore;
       var MONTHS = [
         { year: 2026, month: 11, label: "Grudzień 2026" },
         { year: 2027, month: 0, label: "Styczeń 2027" }
       ];
       var WEEKDAYS = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
       var MONTHS_GEN = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
-      var SLOTS = {
-        "2026-12-21": ["10:00", "12:00", "16:00"],
-        "2026-12-22": ["09:00", "11:30", "15:00"],
-        "2026-12-23": ["10:30", "14:00", "17:30"],
-        "2026-12-28": ["09:00", "11:00", "16:30"],
-        "2026-12-29": ["10:00", "13:00"],
-        "2026-12-30": ["09:30", "15:30"],
-        "2027-01-04": ["09:00", "11:30", "16:00"],
-        "2027-01-05": ["10:00", "12:30", "15:00"],
-        "2027-01-07": ["09:30", "14:00"],
-        "2027-01-08": ["10:00", "13:30", "17:00"],
-        "2027-01-12": ["09:00", "11:00", "16:30"],
-        "2027-01-13": ["10:30", "15:00"],
-        "2027-01-14": ["09:00", "12:00", "17:30"],
-        "2027-01-15": ["11:00", "14:30"],
-        "2027-01-19": ["09:30", "12:30", "16:00"],
-        "2027-01-20": ["10:00", "15:30"],
-        "2027-01-21": ["09:00", "11:30", "17:00"],
-        "2027-01-22": ["10:30", "13:00"],
-        "2027-01-26": ["09:00", "12:00", "16:00"],
-        "2027-01-27": ["10:00", "14:30"],
-        "2027-01-28": ["09:30", "11:30", "15:00"]
-      };
-      var TAKEN = {
-        "2026-12-22|11:30": true,
-        "2026-12-28|16:30": true,
-        "2027-01-08|13:30": true,
-        "2027-01-14|12:00": true,
-        "2027-01-21|17:00": true
-      };
-
       var monthIndex = 0;
       var openKey = "";
-      var selectedKey = "";
+      var selectedSlotId = "";
       var daysEl = document.getElementById("days");
       var slotsEl = document.getElementById("slots");
       var hintEl = document.getElementById("slot-hint");
       var labelEl = document.getElementById("month-label");
       var terminEl = document.getElementById("termin");
+      var slotIdEl = document.getElementById("slot-id");
+
+      function slotsOn(date) {
+        return store.getState().slots.filter(function (slot) {
+          return slot.date === date;
+        }).sort(function (a, b) {
+          return a.time.localeCompare(b.time);
+        });
+      }
 
       function pad(value) {
         return value < 10 ? "0" + value : String(value);
@@ -896,7 +893,8 @@
         slotsEl.replaceChildren();
         var info = MONTHS[monthIndex];
         var prefix = info.year + "-" + pad(info.month + 1);
-        if (!openKey || openKey.indexOf(prefix) !== 0 || !SLOTS[openKey]) {
+        var daySlots = openKey && openKey.indexOf(prefix) === 0 ? slotsOn(openKey) : [];
+        if (!daySlots.length) {
           hintEl.textContent = "Wybierz podświetlony dzień, a potem godzinę. Termin wpisze się w formularzu.";
           return;
         }
@@ -905,21 +903,28 @@
         var month = Number(parts[1]) - 1;
         var day = Number(parts[2]);
         hintEl.textContent = "Godziny na " + day + " " + MONTHS_GEN[month] + " " + year + ".";
-        SLOTS[openKey].forEach(function (time) {
-          var id = openKey + "|" + time;
+        daySlots.forEach(function (slot) {
           var button = document.createElement("button");
           button.type = "button";
-          button.className = "slot" + (selectedKey === id ? " is-selected" : "");
-          var past = isPast(year, month, day, time);
-          var taken = !!TAKEN[id];
-          if (past || taken) {
+          button.className = "slot" + (selectedSlotId === slot.id ? " is-selected" : "");
+          var past = isPast(year, month, day, slot.time);
+          if (slot.status === "pending") {
             button.disabled = true;
-            button.textContent = time + (past ? " · minął" : " · zajęty");
+            button.classList.add("is-pending");
+            button.textContent = slot.time + " · Oczekuje na potwierdzenie";
+          } else if (slot.status === "confirmed") {
+            button.disabled = true;
+            button.classList.add("is-confirmed");
+            button.textContent = slot.time + " · Zajęty";
+          } else if (past) {
+            button.disabled = true;
+            button.textContent = slot.time + " · minął";
           } else {
-            button.textContent = time;
+            button.textContent = slot.time;
             button.addEventListener("click", function () {
-              selectedKey = id;
-              terminEl.value = labelFor(year, month, day, time);
+              selectedSlotId = slot.id;
+              slotIdEl.value = slot.id;
+              terminEl.value = labelFor(year, month, day, slot.time);
               clearField(terminEl, document.getElementById("err-termin"));
               renderMonth();
             });
@@ -948,13 +953,13 @@
           button.type = "button";
           button.className = "day";
           button.textContent = String(day);
-          var times = SLOTS[key] || [];
-          var bookable = times.some(function (time) {
-            return !isPast(info.year, info.month, day, time) && !TAKEN[key + "|" + time];
+          var daySlots = slotsOn(key);
+          var bookable = daySlots.some(function (slot) {
+            return slot.status === "available" && !isPast(info.year, info.month, day, slot.time);
           });
-          if (bookable) {
+          if (daySlots.length) {
             button.classList.add("has-slots");
-            button.setAttribute("aria-label", day + " " + info.label + ", są wolne godziny");
+            button.setAttribute("aria-label", day + " " + info.label + (bookable ? ", są wolne godziny" : ", brak wolnych godzin"));
             button.addEventListener("click", function (chosen) {
               return function () {
                 openKey = chosen;
@@ -965,7 +970,7 @@
             button.disabled = true;
           }
           if (openKey === key) button.classList.add("is-open");
-          if (selectedKey.indexOf(key + "|") === 0) button.classList.add("is-selected");
+          if (daySlots.some(function (slot) { return slot.id === selectedSlotId; })) button.classList.add("is-selected");
           daysEl.appendChild(button);
         }
         renderSlots();
@@ -980,6 +985,12 @@
         renderMonth();
       });
       renderMonth();
+      store.subscribe(function () { renderMonth(); });
+      terminEl.addEventListener("input", function () {
+        if (!selectedSlotId) return;
+        selectedSlotId = "";
+        slotIdEl.value = "";
+      });
 
       var form = document.getElementById("contact-form");
       var confirmEl = document.getElementById("confirm");
@@ -1045,14 +1056,32 @@
           return;
         }
 
+        var reservation;
+        try {
+          reservation = store.addReservation({
+            slotId: slotIdEl.value,
+            preferred: terminValue,
+            name: nameValue,
+            contact: contactValue,
+            service: document.getElementById("usluga").value,
+            message: messageValue
+          });
+        } catch (error) {
+          confirmEl.hidden = true;
+          setError(terminEl, terminError, error.message || "Nie udało się zapisać rezerwacji.");
+          renderMonth();
+          return;
+        }
+
         confirmEl.hidden = false;
-        confirmEl.textContent = "Dziękujemy, " + nameValue + ". Zapytanie o termin „" + terminValue + "” zostało przyjęte w tej wersji pokazowej i nie trafia na serwer. Można też zadzwonić: +48 512 348 920.";
+        confirmEl.textContent = "Dziękujemy, " + nameValue + ". Rezerwacja " + reservation.id + " została zapisana i oczekuje na potwierdzenie. Termin: „" + terminValue + "”.";
         clearField(name, nameError);
         clearField(contact, contactError);
         clearField(terminEl, terminError);
         clearField(message, messageError);
         form.reset();
-        selectedKey = "";
+        selectedSlotId = "";
+        slotIdEl.value = "";
         renderMonth();
         confirmEl.focus && confirmEl.setAttribute("tabindex", "-1");
         confirmEl.focus();
