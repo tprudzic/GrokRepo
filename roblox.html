@@ -859,7 +859,7 @@
         z /= len;
         var sin = Math.sin(cam.yaw);
         var cos = Math.cos(cam.yaw);
-        return { x: x * cos + z * sin, z: -x * sin + z * cos };
+        return { x: -x * cos + z * sin, z: x * sin + z * cos };
       }
 
       function jumpPressed() {
