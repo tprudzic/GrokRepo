@@ -128,9 +128,12 @@
 
     .stage {
       position: relative;
+      min-width: 0;
       min-height: 0;
-      display: grid;
-      place-items: center;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 0.55rem;
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -140,8 +143,8 @@
 
     canvas {
       display: block;
-      width: auto;
-      height: 100%;
+      width: min(100%, 100%);
+      height: auto;
       max-width: 100%;
       max-height: 100%;
       aspect-ratio: 1 / 1;
@@ -226,6 +229,12 @@
     }
 
     .btn.secondary:hover { background: #314055; }
+
+    .toolbar,
+    .pad {
+      position: relative;
+      z-index: 2;
+    }
 
     .toolbar {
       display: flex;
@@ -677,9 +686,17 @@
 
       function resizeCanvas() {
         var ratio = Math.max(1, window.devicePixelRatio || 1);
-        var css = canvas.clientWidth || 640;
+        var stage = canvas.parentElement;
+        var styles = window.getComputedStyle(stage);
+        var padX = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
+        var padY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+        var availW = Math.max(140, stage.clientWidth - padX);
+        var availH = Math.max(140, stage.clientHeight - padY);
+        var css = Math.floor(Math.min(availW, availH));
+        canvas.style.width = css + "px";
+        canvas.style.height = css + "px";
         var pixels = Math.round(css * ratio);
-        if (canvas.width !== pixels) {
+        if (canvas.width !== pixels || canvas.height !== pixels) {
           canvas.width = pixels;
           canvas.height = pixels;
         }
@@ -734,6 +751,9 @@
       });
 
       window.addEventListener("resize", resizeCanvas);
+      if (window.ResizeObserver) {
+        new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+      }
 
       resetGame();
       setOverlay("start");
