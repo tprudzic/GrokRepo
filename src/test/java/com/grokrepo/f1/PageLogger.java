@@ -84,7 +84,8 @@ public final class PageLogger implements WebDriverListener {
         return hash < 0 ? url : url.substring(0, hash);
     }
 
-    private static void info(String message) {
+    /** Logs to the console and, while a scenario runs, to that scenario in the reports. */
+    public static void info(String message) {
         LOG.info(message);
         Scenario scenario = SCENARIO.get();
         if (scenario != null) {
