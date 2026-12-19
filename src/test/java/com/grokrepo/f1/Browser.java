@@ -5,6 +5,7 @@ import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.events.EventFiringDecorator;
 
 import java.time.Duration;
 
@@ -20,7 +21,8 @@ public final class Browser {
     public static void start() {
         quit();
         WebDriverManager.chromedriver().setup();
-        WebDriver driver = new ChromeDriver(chromeOptions());
+        WebDriver driver = new EventFiringDecorator<WebDriver>(new PageLogger())
+                .decorate(new ChromeDriver(chromeOptions()));
         DRIVERS.set(driver);
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
         driver.manage().window().setSize(new Dimension(1920, 1080));

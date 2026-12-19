@@ -1,6 +1,7 @@
 package com.grokrepo.f1.hooks;
 
 import com.grokrepo.f1.Browser;
+import com.grokrepo.f1.PageLogger;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
@@ -16,7 +17,8 @@ import java.nio.file.Path;
 public class Hooks {
 
     @Before
-    public void startBrowser() {
+    public void startBrowser(Scenario scenario) {
+        PageLogger.startScenario(scenario);
         Browser.start();
     }
 
@@ -28,6 +30,7 @@ public class Hooks {
             }
         } finally {
             Browser.quit();
+            PageLogger.endScenario(scenario);
         }
     }
 
