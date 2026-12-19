@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function slotUnchangedExceptBooking() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(["status", "clientName", "clientContact", "service", "notes"]);
+    }
+
+    match /slots/{slotId} {
+      allow read: if true;
+      allow create, delete: if signedIn();
+      allow update: if signedIn() || (
+        resource.data.status == "available"
+        && request.resource.data.status == "pending"
+        && request.resource.data.date == resource.data.date
+        && request.resource.data.time == resource.data.time
+        && slotUnchangedExceptBooking()
+      );
+    }
+
+    match /reservations/{reservationId} {
+      allow read, update, delete: if signedIn();
+      allow create: if request.resource.data.status == "pending"
+        && request.resource.data.name is string
+        && request.resource.data.contact is string
+        && request.resource.data.message is string
+        && request.resource.data.slotId is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.contact.size() > 0
+        && request.resource.data.message.size() >= 12;
+    }
+  }
+}

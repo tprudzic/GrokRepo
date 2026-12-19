@@ -187,6 +187,16 @@
     .row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
     [hidden] { display: none !important; }
 
+    .storage-pill {
+      display: inline-flex;
+      margin: 0.8rem 0 0;
+      padding: 0.18rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--faint);
+      font-size: 0.76rem;
+    }
+
     @media (max-width: 760px) {
       .kpis, .form-grid { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr; }
@@ -205,6 +215,7 @@
     <section class="card login" id="login-screen">
       <p class="kicker">Panel administracyjny</p>
       <h1>Logowanie</h1>
+      <p class="storage-pill" id="storage-mode">Tryb lokalny — wklej klucze w firebase-config.js</p>
       <form id="login-form">
         <label for="pin">PIN administracyjny
           <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
@@ -212,13 +223,25 @@
         <p class="error" id="login-error" role="alert"></p>
         <button class="btn" type="submit">Zaloguj</button>
       </form>
-      <p class="note">Domyślny PIN demonstracyjny: <code>2026</code> — dane zapisywane lokalnie w przeglądarce</p>
+      <form id="firebase-login-form" hidden>
+        <label for="admin-email">E-mail
+          <input id="admin-email" type="email" autocomplete="username" required>
+        </label>
+        <label for="admin-password">Hasło
+          <input id="admin-password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="error" id="firebase-login-error" role="alert"></p>
+        <button class="btn" type="submit">Zaloguj</button>
+      </form>
+      <p class="note" id="login-note">Domyślny PIN demonstracyjny: <code>2026</code> — dane zapisywane lokalnie w przeglądarce</p>
     </section>
 
     <div id="app" hidden>
       <p class="kicker">Gabinet</p>
       <h1>Panel administracyjny</h1>
-      <p class="lead">Rezerwacje i kalendarz zapisują się w tej przeglądarce. Zmiana w panelu od razu widać na stronie gabinetu, jeśli obie karty są otwarte.</p>
+      <p class="storage-pill" id="storage-mode-app">Tryb lokalny — wklej klucze w firebase-config.js</p>
+      <p class="lead" id="storage-lead">Rezerwacje i kalendarz zapisują się w tej przeglądarce. Zmiana w panelu od razu widać na stronie gabinetu, jeśli obie karty są otwarte.</p>
+      <p><button class="btn" id="seed-firestore" type="button" hidden>Załaduj przykładowe terminy do Firestore</button></p>
 
       <div class="kpis">
         <article class="kpi"><strong id="kpi-pending">0</strong><span>Oczekujące rezerwacje</span></article>
@@ -299,6 +322,10 @@
     </div>
   </main>
 
+  <script src="firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="logopedia-store.js"></script>
   <script>
     (function () {
@@ -308,6 +335,22 @@
       var loginScreen = document.getElementById("login-screen");
       var app = document.getElementById("app");
       var logoutBtn = document.getElementById("logout");
+
+      var firebaseMode = store.mode === "firebase";
+      var modeText = firebaseMode
+        ? "Połączono z Firebase"
+        : "Tryb lokalny — wklej klucze w firebase-config.js";
+      document.getElementById("storage-mode").textContent = modeText;
+      document.getElementById("storage-mode-app").textContent = modeText;
+      document.getElementById("login-form").hidden = firebaseMode;
+      document.getElementById("firebase-login-form").hidden = !firebaseMode;
+      document.getElementById("pin-form").hidden = firebaseMode;
+      document.getElementById("login-note").textContent = firebaseMode
+        ? "Zaloguj się kontem administratora utworzonym w Firebase Authentication."
+        : "Domyślny PIN demonstracyjny: 2026 — dane zapisywane lokalnie w przeglądarce";
+      if (firebaseMode) {
+        document.getElementById("storage-lead").textContent = "Rezerwacje i kalendarz są w Cloud Firestore i aktualizują się na żywo.";
+      }
 
       function loggedIn() {
         return sessionStorage.getItem(SESSION) === "1";
@@ -339,8 +382,14 @@
       }
 
       function render() {
-        if (!loggedIn()) return;
+        if (firebaseMode) {
+          if (app.hidden) return;
+        } else if (!loggedIn()) {
+          return;
+        }
         var state = store.getState();
+        var seedBtn = document.getElementById("seed-firestore");
+        seedBtn.hidden = !(firebaseMode && state.slots.length === 0);
         document.getElementById("kpi-pending").textContent = String(state.reservations.filter(function (item) {
           return item.status === "pending";
         }).length);
@@ -387,8 +436,9 @@
             accept.className = "btn";
             accept.textContent = "Akceptuj";
             accept.addEventListener("click", function () {
-              store.acceptReservation(item.id);
-              render();
+              Promise.resolve(store.acceptReservation(item.id)).then(function () { render(); }).catch(function (err) {
+                window.alert(err.message || "Nie udało się zaakceptować rezerwacji.");
+              });
             });
             actions.appendChild(accept);
           }
@@ -398,8 +448,9 @@
           remove.textContent = "Usuń";
           remove.addEventListener("click", function () {
             if (!window.confirm("Usunąć tę rezerwację i zwolnić powiązany termin?")) return;
-            store.deleteReservation(item.id);
-            render();
+            Promise.resolve(store.deleteReservation(item.id)).then(function () { render(); }).catch(function (err) {
+              window.alert(err.message || "Nie udało się usunąć rezerwacji.");
+            });
           });
           actions.appendChild(remove);
           card.appendChild(actions);
@@ -440,8 +491,9 @@
             del.textContent = "Usuń";
             del.addEventListener("click", function () {
               if (!window.confirm("Usunąć ten termin z kalendarza?")) return;
-              store.deleteSlot(slot.id);
-              render();
+              Promise.resolve(store.deleteSlot(slot.id)).then(function () { render(); }).catch(function (err) {
+                window.alert(err.message || "Nie udało się usunąć terminu.");
+              });
             });
             tr.children[4].appendChild(del);
             body.appendChild(tr);
@@ -467,7 +519,24 @@
         render();
       });
 
+      document.getElementById("firebase-login-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var error = document.getElementById("firebase-login-error");
+        store.signIn(
+          document.getElementById("admin-email").value.trim(),
+          document.getElementById("admin-password").value
+        ).then(function () {
+          error.textContent = "";
+        }).catch(function () {
+          error.textContent = "Nie udało się zalogować. Sprawdź e-mail i hasło.";
+        });
+      });
+
       logoutBtn.addEventListener("click", function () {
+        if (firebaseMode) {
+          store.signOut();
+          return;
+        }
         sessionStorage.removeItem(SESSION);
         showApp(false);
       });
@@ -484,23 +553,23 @@
 
       document.getElementById("slot-form").addEventListener("submit", function (event) {
         event.preventDefault();
+        var form = event.target;
         var error = document.getElementById("slot-error");
-        try {
-          store.addSlot({
-            date: document.getElementById("slot-date").value,
-            time: document.getElementById("slot-time").value,
-            status: document.getElementById("slot-type").value,
-            clientName: document.getElementById("slot-patient").value.trim(),
-            clientContact: document.getElementById("slot-contact").value.trim(),
-            service: document.getElementById("slot-service").value.trim(),
-            notes: document.getElementById("slot-service").value.trim()
-          });
+        Promise.resolve(store.addSlot({
+          date: document.getElementById("slot-date").value,
+          time: document.getElementById("slot-time").value,
+          status: document.getElementById("slot-type").value,
+          clientName: document.getElementById("slot-patient").value.trim(),
+          clientContact: document.getElementById("slot-contact").value.trim(),
+          service: document.getElementById("slot-service").value.trim(),
+          notes: document.getElementById("slot-service").value.trim()
+        })).then(function () {
           error.textContent = "";
-          event.target.reset();
+          form.reset();
           render();
-        } catch (err) {
+        }).catch(function (err) {
           error.textContent = err.message;
-        }
+        });
       });
 
       document.getElementById("export-json").addEventListener("click", function () {
@@ -520,26 +589,28 @@
         if (!file) return;
         var reader = new FileReader();
         reader.onload = function () {
-          try {
-            store.importJson(String(reader.result || ""));
+          Promise.resolve(store.importJson(String(reader.result || ""))).then(function () {
             ok.textContent = "Zaimportowano kopię zapasową.";
             error.textContent = "";
             render();
-          } catch (err) {
+          }).catch(function (err) {
             ok.textContent = "";
             error.textContent = err.message || "Nie udało się zaimportować pliku.";
-          }
+          });
         };
         reader.readAsText(file);
         event.target.value = "";
       });
 
       document.getElementById("reset-demo").addEventListener("click", function () {
-        if (!window.confirm("Przywrócić dane przykładowe? Obecne rezerwacje w tej przeglądarce zostaną zastąpione.")) return;
-        store.resetDemoData();
-        document.getElementById("settings-ok").textContent = "Przywrócono dane przykładowe.";
-        document.getElementById("settings-error").textContent = "";
-        render();
+        if (!window.confirm("Przywrócić dane przykładowe? Obecne rezerwacje zostaną zastąpione.")) return;
+        Promise.resolve(store.resetDemoData()).then(function () {
+          document.getElementById("settings-ok").textContent = "Przywrócono dane przykładowe.";
+          document.getElementById("settings-error").textContent = "";
+          render();
+        }).catch(function (err) {
+          document.getElementById("settings-error").textContent = err.message;
+        });
       });
 
       document.getElementById("pin-form").addEventListener("submit", function (event) {
@@ -553,20 +624,35 @@
           ok.textContent = "";
           return;
         }
-        try {
-          store.setPin(next);
+        Promise.resolve(store.setPin(next)).then(function () {
           event.target.reset();
           error.textContent = "";
           ok.textContent = "PIN został zmieniony.";
-        } catch (err) {
+        }).catch(function (err) {
           ok.textContent = "";
           error.textContent = err.message;
-        }
+        });
+      });
+
+      document.getElementById("seed-firestore").addEventListener("click", function () {
+        Promise.resolve(store.seedFirestoreIfEmpty()).then(function () {
+          document.getElementById("settings-ok").textContent = "Załadowano przykładowe terminy do Firestore.";
+          render();
+        }).catch(function (err) {
+          window.alert(err.message || "Nie udało się załadować przykładowych terminów.");
+        });
       });
 
       store.subscribe(function () { render(); });
-      showApp(loggedIn());
-      render();
+      if (firebaseMode) {
+        store.onAuth(function (user) {
+          showApp(!!user);
+          if (user) render();
+        });
+      } else {
+        showApp(loggedIn());
+        render();
+      }
     })();
   </script>
 </body>

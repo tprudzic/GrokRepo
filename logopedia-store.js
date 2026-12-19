@@ -361,22 +361,338 @@
     notify();
   });
 
-  load();
+  function firebaseEnabled() {
+    return typeof global.isFirebaseConfigured === "function" && global.isFirebaseConfigured();
+  }
 
-  global.LogopediaStore = {
-    KEY: KEY,
-    DEFAULT_PIN: DEFAULT_PIN,
-    getState: getState,
-    addReservation: addReservation,
-    acceptReservation: acceptReservation,
-    deleteReservation: deleteReservation,
-    addSlot: addSlot,
-    deleteSlot: deleteSlot,
-    exportJson: exportJson,
-    importJson: importJson,
-    resetDemoData: resetDemoData,
-    getPin: getPin,
-    setPin: setPin,
-    subscribe: subscribe
-  };
+  function startFirebase() {
+    if (!global.firebase || !global.firebase.initializeApp) {
+      throw new Error("Nie wczytano biblioteki Firebase.");
+    }
+    var app = global.firebase.apps && global.firebase.apps.length
+      ? global.firebase.app()
+      : global.firebase.initializeApp(global.LOGOPEDIA_FIREBASE_CONFIG);
+    var db = global.firebase.firestore(app);
+    var auth = global.firebase.auth(app);
+    var cache = { version: 1, pin: "", slots: [], reservations: [] };
+    var readySettled = false;
+    var resolveReady;
+    var rejectReady;
+    var readyPromise = new Promise(function (resolve, reject) {
+      resolveReady = resolve;
+      rejectReady = reject;
+    });
+    var stopReservations = null;
+
+    function slotFromDoc(doc) {
+      var data = doc.data() || {};
+      data.id = doc.id;
+      return data;
+    }
+
+    function requireAdmin() {
+      if (!auth.currentUser) throw new Error("Zaloguj się, aby zarządzać gabinetem.");
+    }
+
+    db.collection("slots").onSnapshot(function (snapshot) {
+      cache.slots = sortSlots(snapshot.docs.map(slotFromDoc));
+      notify();
+      if (!readySettled) {
+        readySettled = true;
+        resolveReady();
+      }
+    }, function (error) {
+      if (!readySettled) {
+        readySettled = true;
+        rejectReady(error);
+      }
+    });
+
+    auth.onAuthStateChanged(function (user) {
+      if (stopReservations) {
+        stopReservations();
+        stopReservations = null;
+      }
+      if (!user) {
+        cache.reservations = [];
+        notify();
+        return;
+      }
+      stopReservations = db.collection("reservations").onSnapshot(function (snapshot) {
+        cache.reservations = snapshot.docs.map(slotFromDoc).sort(function (a, b) {
+          return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+        });
+        notify();
+      });
+    });
+
+    function fbGetState() {
+      return clone(cache);
+    }
+
+    function fbAddReservation(input) {
+      var reservationRef = db.collection("reservations").doc();
+      return db.runTransaction(function (tx) {
+        var slotRef = input.slotId ? db.collection("slots").doc(input.slotId) : null;
+        var slotRead = slotRef ? tx.get(slotRef) : Promise.resolve(null);
+        return slotRead.then(function (slotSnap) {
+          var slot = null;
+          if (slotRef) {
+            if (!slotSnap.exists) throw new Error("Wybrany termin już nie istnieje.");
+            slot = slotSnap.data();
+            if (slot.status !== "available") throw new Error("Ten termin nie jest już wolny.");
+          }
+          var reservation = {
+            id: reservationRef.id,
+            slotId: slot ? input.slotId : "",
+            date: slot ? slot.date : (input.date || ""),
+            time: slot ? slot.time : (input.time || ""),
+            preferred: input.preferred || "",
+            name: input.name || "",
+            contact: input.contact || "",
+            service: input.service || "",
+            message: input.message || "",
+            status: "pending",
+            createdAt: new Date().toISOString()
+          };
+          if (slotRef) {
+            tx.update(slotRef, {
+              status: "pending",
+              clientName: reservation.name,
+              clientContact: reservation.contact,
+              service: reservation.service,
+              notes: reservation.message
+            });
+          }
+          tx.set(reservationRef, reservation);
+          return reservation;
+        });
+      });
+    }
+
+    function fbAcceptReservation(id) {
+      requireAdmin();
+      var reservationRef = db.collection("reservations").doc(id);
+      return db.runTransaction(function (tx) {
+        return tx.get(reservationRef).then(function (reservationSnap) {
+          if (!reservationSnap.exists) throw new Error("Nie znaleziono rezerwacji.");
+          var reservation = reservationSnap.data();
+          reservation.id = id;
+          var slotId = reservation.slotId || "";
+          var slotRef = slotId ? db.collection("slots").doc(slotId) : null;
+          var slotRead = slotRef ? tx.get(slotRef) : Promise.resolve(null);
+          return slotRead.then(function (slotSnap) {
+            reservation.status = "accepted";
+            if (slotRef && slotSnap && slotSnap.exists) {
+              tx.update(slotRef, {
+                status: "confirmed",
+                clientName: reservation.name || "",
+                clientContact: reservation.contact || "",
+                service: reservation.service || "",
+                notes: reservation.message || ""
+              });
+            } else if (reservation.date && reservation.time) {
+              var newId = uid("slot");
+              var newSlot = makeSlot(reservation.date, reservation.time, {
+                id: newId,
+                status: "confirmed",
+                clientName: reservation.name || "",
+                clientContact: reservation.contact || "",
+                service: reservation.service || "",
+                notes: reservation.message || ""
+              });
+              tx.set(db.collection("slots").doc(newId), newSlot);
+              reservation.slotId = newId;
+            }
+            tx.set(reservationRef, reservation);
+            return reservation;
+          });
+        });
+      });
+    }
+
+    function fbDeleteReservation(id) {
+      requireAdmin();
+      var reservationRef = db.collection("reservations").doc(id);
+      return db.runTransaction(function (tx) {
+        return tx.get(reservationRef).then(function (reservationSnap) {
+          if (!reservationSnap.exists) throw new Error("Nie znaleziono rezerwacji.");
+          var reservation = reservationSnap.data();
+          var slotRef = reservation.slotId ? db.collection("slots").doc(reservation.slotId) : null;
+          var slotRead = slotRef ? tx.get(slotRef) : Promise.resolve(null);
+          return slotRead.then(function (slotSnap) {
+            if (slotRef && slotSnap && slotSnap.exists) {
+              tx.update(slotRef, {
+                status: "available",
+                clientName: "",
+                clientContact: "",
+                service: "",
+                notes: ""
+              });
+            }
+            tx.delete(reservationRef);
+          });
+        });
+      });
+    }
+
+    function fbAddSlot(input) {
+      requireAdmin();
+      var date = (input.date || "").trim();
+      var time = (input.time || "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return Promise.reject(new Error("Podaj datę w formacie RRRR-MM-DD."));
+      if (!/^\d{2}:\d{2}$/.test(time)) return Promise.reject(new Error("Podaj godzinę w formacie GG:MM."));
+      var exists = cache.slots.some(function (slot) {
+        return slot.date === date && slot.time === time;
+      });
+      if (exists) return Promise.reject(new Error("Ten termin już jest w kalendarzu."));
+      var status = input.status === "confirmed" ? "confirmed" : "available";
+      var slot = makeSlot(date, time, {
+        id: uid("slot"),
+        status: status,
+        clientName: input.clientName || "",
+        clientContact: input.clientContact || "",
+        service: input.service || "",
+        notes: input.notes || ""
+      });
+      return db.collection("slots").doc(slot.id).set(slot).then(function () { return slot; });
+    }
+
+    function fbDeleteSlot(id) {
+      requireAdmin();
+      var linked = cache.reservations.filter(function (reservation) { return reservation.slotId === id; });
+      var batch = db.batch();
+      batch.delete(db.collection("slots").doc(id));
+      linked.forEach(function (reservation) {
+        batch.update(db.collection("reservations").doc(reservation.id), { slotId: "" });
+      });
+      return batch.commit();
+    }
+
+    function fbExportJson() {
+      return JSON.stringify({ version: 1, slots: cache.slots, reservations: cache.reservations }, null, 2);
+    }
+
+    function commitInChunks(writes) {
+      var chain = Promise.resolve();
+      for (var i = 0; i < writes.length; i += 400) {
+        (function (slice) {
+          chain = chain.then(function () {
+            var batch = db.batch();
+            slice.forEach(function (write) { write(batch); });
+            return batch.commit();
+          });
+        })(writes.slice(i, i + 400));
+      }
+      return chain;
+    }
+
+    function fbImportJson(text) {
+      requireAdmin();
+      var parsed = JSON.parse(text);
+      if (!validState(parsed)) return Promise.reject(new Error("Plik nie zawiera poprawnych danych gabinetu."));
+      var writes = [];
+      cache.slots.forEach(function (slot) {
+        writes.push(function (batch) { batch.delete(db.collection("slots").doc(slot.id)); });
+      });
+      cache.reservations.forEach(function (reservation) {
+        writes.push(function (batch) { batch.delete(db.collection("reservations").doc(reservation.id)); });
+      });
+      parsed.slots.forEach(function (slot) {
+        writes.push(function (batch) { batch.set(db.collection("slots").doc(slot.id), slot); });
+      });
+      parsed.reservations.forEach(function (reservation) {
+        writes.push(function (batch) { batch.set(db.collection("reservations").doc(reservation.id), reservation); });
+      });
+      return commitInChunks(writes).then(function () { return parsed; });
+    }
+
+    function fbSeedIfEmpty() {
+      requireAdmin();
+      return db.collection("slots").limit(1).get().then(function (snapshot) {
+        if (!snapshot.empty) throw new Error("Kolekcja terminów nie jest pusta.");
+        var seed = seedState();
+        var batch = db.batch();
+        seed.slots.forEach(function (slot) {
+          batch.set(db.collection("slots").doc(slot.id), slot);
+        });
+        seed.reservations.forEach(function (reservation) {
+          batch.set(db.collection("reservations").doc(reservation.id), reservation);
+        });
+        return batch.commit();
+      });
+    }
+
+    function fbResetDemoData() {
+      requireAdmin();
+      var writes = [];
+      cache.slots.forEach(function (slot) {
+        writes.push(function (batch) { batch.delete(db.collection("slots").doc(slot.id)); });
+      });
+      cache.reservations.forEach(function (reservation) {
+        writes.push(function (batch) { batch.delete(db.collection("reservations").doc(reservation.id)); });
+      });
+      var seed = seedState();
+      seed.slots.forEach(function (slot) {
+        writes.push(function (batch) { batch.set(db.collection("slots").doc(slot.id), slot); });
+      });
+      seed.reservations.forEach(function (reservation) {
+        writes.push(function (batch) { batch.set(db.collection("reservations").doc(reservation.id), reservation); });
+      });
+      return commitInChunks(writes);
+    }
+
+    global.LogopediaStore = {
+      KEY: KEY,
+      DEFAULT_PIN: DEFAULT_PIN,
+      mode: "firebase",
+      ready: function () { return readyPromise; },
+      getState: fbGetState,
+      addReservation: fbAddReservation,
+      acceptReservation: fbAcceptReservation,
+      deleteReservation: fbDeleteReservation,
+      addSlot: fbAddSlot,
+      deleteSlot: fbDeleteSlot,
+      exportJson: fbExportJson,
+      importJson: fbImportJson,
+      resetDemoData: fbResetDemoData,
+      seedFirestoreIfEmpty: fbSeedIfEmpty,
+      getPin: function () { return ""; },
+      setPin: function () { return Promise.reject(new Error("W trybie Firebase PIN nie jest używany.")); },
+      signIn: function (email, password) { return auth.signInWithEmailAndPassword(email, password); },
+      signOut: function () { return auth.signOut(); },
+      onAuth: function (callback) { return auth.onAuthStateChanged(callback); },
+      subscribe: subscribe
+    };
+  }
+
+  if (firebaseEnabled()) {
+    startFirebase();
+  } else {
+    load();
+    global.LogopediaStore = {
+      KEY: KEY,
+      DEFAULT_PIN: DEFAULT_PIN,
+      mode: "local",
+      ready: function () { return Promise.resolve(); },
+      getState: getState,
+      addReservation: addReservation,
+      acceptReservation: acceptReservation,
+      deleteReservation: deleteReservation,
+      addSlot: addSlot,
+      deleteSlot: deleteSlot,
+      exportJson: exportJson,
+      importJson: importJson,
+      resetDemoData: resetDemoData,
+      seedFirestoreIfEmpty: function () {
+        return Promise.reject(new Error("Firebase nie jest skonfigurowany."));
+      },
+      getPin: getPin,
+      setPin: setPin,
+      signIn: function () { return Promise.reject(new Error("Firebase nie jest skonfigurowany.")); },
+      signOut: function () { return Promise.resolve(); },
+      onAuth: function () { return function () {}; },
+      subscribe: subscribe
+    };
+  }
 })(window);

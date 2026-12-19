@@ -529,6 +529,16 @@
 
     footer p { margin: 0; }
 
+    .storage-pill {
+      display: inline-flex;
+      margin-top: 0.55rem;
+      padding: 0.18rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--faint);
+      font-size: 0.76rem;
+    }
+
     @media (max-width: 900px) {
       .hero-grid, .bio, .cards, .prices, .reviews, .contact-grid, .calendar-head {
         grid-template-columns: 1fr;
@@ -840,9 +850,14 @@
   <footer>
     <div class="wrap">
       <p>Profil przykładowy gabinetu logopedycznego. <a href="index.html">Wróć do F1 2027</a> · <a href="logopedia-admin.html">Panel administracyjny</a>.</p>
+      <p class="storage-pill" id="storage-mode">Tryb lokalny — wklej klucze w firebase-config.js</p>
     </div>
   </footer>
 
+  <script src="firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="logopedia-store.js"></script>
   <script>
     (function () {
@@ -984,7 +999,15 @@
         monthIndex = 1;
         renderMonth();
       });
-      renderMonth();
+      var modeEl = document.getElementById("storage-mode");
+      modeEl.textContent = store.mode === "firebase"
+        ? "Połączono z Firebase"
+        : "Tryb lokalny — wklej klucze w firebase-config.js";
+      store.ready().then(function () {
+        renderMonth();
+      }).catch(function () {
+        modeEl.textContent = "Nie udało się połączyć z Firebase";
+      });
       store.subscribe(function () { renderMonth(); });
       terminEl.addEventListener("input", function () {
         if (!selectedSlotId) return;
@@ -1016,7 +1039,7 @@
         return digits.length >= 9 && digits.length <= 15;
       }
 
-      form.addEventListener("submit", function (event) {
+      form.addEventListener("submit", async function (event) {
         event.preventDefault();
         var name = document.getElementById("imie");
         var contact = document.getElementById("kontakt-field");
@@ -1058,7 +1081,7 @@
 
         var reservation;
         try {
-          reservation = store.addReservation({
+          reservation = await store.addReservation({
             slotId: slotIdEl.value,
             preferred: terminValue,
             name: nameValue,
