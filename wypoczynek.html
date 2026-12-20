@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wypoczynek — Istria (styczeń–luty 2027): zimowa pogoda na półwyspie oraz 5 potwierdzonych całorocznych kempingów z bezpośrednimi linkami do ofert.">
+  <title>Wypoczynek — Istria (styczeń–luty 2027)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316a34a'/></svg>">
+  <style>
+    :root {
+      --bg: #07090c;
+      --panel: rgba(16, 21, 28, 0.92);
+      --panel-solid: #10151c;
+      --panel-2: #171e28;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f7fb;
+      --muted: #9aa6b5;
+      --faint: #7d8a99;
+      --accent: #34d399;
+      --accent-2: #6ee7b7;
+      --sea: #38bdf8;
+      --sea-soft: rgba(56, 189, 248, 0.14);
+      --gold: #f5d76e;
+      --green: #16a34a;
+      --green-2: #22c55e;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background:
+        radial-gradient(980px 460px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 58%),
+        radial-gradient(820px 420px at 92% 8%, rgba(52, 211, 153, 0.14), transparent 55%),
+        radial-gradient(700px 380px at 50% 100%, rgba(245, 215, 110, 0.06), transparent 50%),
+        var(--bg);
+    }
+
+    a { color: var(--accent-2); text-underline-offset: 0.18em; }
+    a:hover { color: #d1fae5; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.2rem;
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back:hover { color: var(--text); }
+
+    .hero {
+      padding: 0.4rem 0 1.4rem;
+    }
+
+    .eyebrow {
+      margin: 0.55rem 0 0.7rem;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 5.4vw, 3.15rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .lede {
+      max-width: 42rem;
+      margin: 0.95rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.3rem;
+      padding: 0.3rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    main { padding-bottom: 2.6rem; }
+
+    section {
+      margin-top: 1.15rem;
+      padding: 1.3rem 1.15rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .section-kicker {
+      margin: 0 0 0.35rem;
+      color: var(--faint);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .weather-card {
+      padding: 1rem 1rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-2);
+    }
+
+    .weather-card h3 {
+      margin-bottom: 0.55rem;
+      color: var(--accent-2);
+      font-size: 1.02rem;
+    }
+
+    .weather-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.7rem;
+    }
+
+    .stat {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.9rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      background: var(--sea-soft);
+      color: #e0f2fe;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.15rem;
+      padding: 0.28rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: #121820;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.is-active {
+      border-color: var(--accent);
+      background: rgba(52, 211, 153, 0.16);
+      color: #ecfdf5;
+    }
+
+    .compare {
+      overflow-x: auto;
+      margin: 0 0 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-solid);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #151c26;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    td.camp-name { font-weight: 700; }
+
+    .yes { color: var(--accent-2); font-weight: 700; }
+    .no { color: var(--faint); }
+
+    .cards {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .camp-card {
+      padding: 1.05rem 1.05rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-2);
+    }
+
+    .camp-card.is-hidden { display: none; }
+
+    .camp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .place {
+      margin: 0;
+      color: var(--sea);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.7rem;
+      padding: 0.1rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .camp-card p {
+      margin: 0 0 0.7rem;
+      color: var(--muted);
+    }
+
+    .prices {
+      margin: 0 0 0.9rem;
+      padding: 0.75rem 0.85rem;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      background: rgba(245, 215, 110, 0.08);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .prices strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--gold);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.45rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .cta:hover {
+      background: var(--green-2);
+      color: #fff;
+    }
+
+    .cta.secondary {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+    }
+
+    .cta.secondary:hover {
+      border-color: var(--accent);
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--text);
+    }
+
+    .empty-filter {
+      display: none;
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+    }
+
+    .empty-filter.is-visible { display: block; }
+
+    footer {
+      padding: 0 0 2.2rem;
+    }
+
+    footer p {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 1.25rem)); }
+      section { padding: 1.05rem 0.85rem 0.95rem; }
+      .weather-grid { grid-template-columns: 1fr; }
+      .compare { overflow: visible; border: 0; background: transparent; }
+      table { min-width: 0; }
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      table, tbody, tr, td { display: block; }
+      tbody tr {
+        margin: 0 0 0.6rem;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #141b24;
+      }
+      td {
+        display: grid;
+        grid-template-columns: minmax(10.6rem, 46%) 1fr;
+        gap: 0.55rem;
+        padding: 0.16rem 0;
+        border: 0;
+      }
+      td::before {
+        color: var(--faint);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      td:nth-child(1)::before { content: "Kemping"; }
+      td:nth-child(2)::before { content: "Kryty basen / SPA"; }
+      td:nth-child(3)::before { content: "Domki mobilne"; }
+      td:nth-child(4)::before { content: "Przyjazny psom"; }
+      td:nth-child(5)::before { content: "Bezpośrednio nad morzem"; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Powrót na stronę główną</a>
+    <header class="hero">
+      <p class="eyebrow">Zima 2027 · Chorwacja</p>
+      <h1>Wypoczynek — Istria (styczeń–luty 2027)</h1>
+      <p class="lede">Zestawienie zimowej pogody na półwyspie oraz 5 potwierdzonych całorocznych kempingów z bezpośrednimi linkami do ofert.</p>
+      <nav class="nav" aria-label="Na tej stronie">
+        <a href="#pogoda">Pogoda</a>
+        <a href="#porownanie">Porównanie</a>
+        <a href="#kempingi">Kempingi</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="pogoda" aria-labelledby="pogoda-heading">
+        <p class="section-kicker">01 — Klimat</p>
+        <h2 id="pogoda-heading">Pogoda na Istrii (styczeń–luty)</h2>
+        <div class="weather-grid">
+          <article class="weather-card">
+            <h3>Temperatury na wybrzeżu</h3>
+            <div class="stat-row">
+              <span class="stat">Dzień 8–10°C</span>
+              <span class="stat">Noc 2–4°C</span>
+              <span class="stat">Morze 10–12°C</span>
+            </div>
+            <p>Pula, Rovinj, Poreč: w dzień 8–10°C, w nocy 2–4°C. W głębi półwyspu częstsze przymrozki; temperatura morza 10–12°C.</p>
+          </article>
+          <article class="weather-card">
+            <h3>Opady i wiatr</h3>
+            <div class="stat-row">
+              <span class="stat">6–12 dni z opadem</span>
+              <span class="stat">64–82 mm</span>
+              <span class="stat">Wilgotność 71–74%</span>
+              <span class="stat">3–7 godz. słońca/dzień</span>
+            </div>
+            <p>6–12 dni z opadem w miesiącu (64–82 mm), wilgotność 71–74%, 3–7 godz. słońca/dzień. Wietrznie: zimna, porywista <em>bura</em> z NE oraz wilgotne <em>jugo</em> z SE.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="porownanie" aria-labelledby="porownanie-heading">
+        <p class="section-kicker">02 — Szybki przegląd</p>
+        <h2 id="porownanie-heading">Porównanie kempingów</h2>
+        <p class="lede" style="margin-top:0">Filtruj karty tagami albo zeskanuj tabelę. Wszystkie pięć obiektów jest przyjaznych psom.</p>
+        <div class="filter-bar" role="toolbar" aria-label="Filtr kempingów">
+          <button type="button" class="filter-btn is-active" data-filter="all">Wszystkie</button>
+          <button type="button" class="filter-btn" data-filter="spa">Kryty basen / SPA</button>
+          <button type="button" class="filter-btn" data-filter="mobile">Domki mobilne</button>
+          <button type="button" class="filter-btn" data-filter="dogs">Przyjazny psom</button>
+          <button type="button" class="filter-btn" data-filter="sea">Bezpośrednio nad morzem</button>
+        </div>
+        <div class="compare" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Kemping</th>
+                <th scope="col">Kryty basen / SPA</th>
+                <th scope="col">Domki mobilne</th>
+                <th scope="col">Przyjazny psom</th>
+                <th scope="col">Bezpośrednio nad morzem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="camp-name">Porto Sole</td>
+                <td class="no">—</td>
+                <td class="yes">Tak</td>
+                <td class="yes">Tak</td>
+                <td class="yes">Tak</td>
+              </tr>
+              <tr>
+                <td class="camp-name">Amarin</td>
+                <td class="yes">Tak</td>
+                <td class="yes">Tak</td>
+                <td class="yes">Tak</td>
+                <td class="no">—</td>
+              </tr>
+              <tr>
+                <td class="camp-name">Polidor</td>
+                <td class="yes">Tak</td>
+                <td class="no">—</td>
+                <td class="yes">Tak</td>
+                <td class="no">ok. 800 m</td>
+              </tr>
+              <tr>
+                <td class="camp-name">Arena Stoja</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="yes">Tak</td>
+                <td class="yes">Tak</td>
+              </tr>
+              <tr>
+                <td class="camp-name">San Servolo</td>
+                <td class="yes">Tak</td>
+                <td class="no">—</td>
+                <td class="yes">Tak</td>
+                <td class="no">w głębi lądu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="kempingi" aria-labelledby="kempingi-heading">
+        <p class="section-kicker">03 — Oferty</p>
+        <h2 id="kempingi-heading">5 potwierdzonych kempingów całorocznych na Istrii (styczeń–luty 2027)</h2>
+        <div class="cards">
+          <article class="camp-card" data-tags="mobile dogs sea">
+            <div class="camp-head">
+              <h3>Camping Porto Sole (Vrsar, Maistra)</h3>
+              <p class="place">Vrsar · wybrzeże</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Domki mobilne</span>
+              <span class="tag">Przyjazny psom</span>
+              <span class="tag">Bezpośrednio nad morzem</span>
+            </div>
+            <p>Otwarty cały rok, parcele nad morzem i domki mobilne, ogrzewane sanitariaty (opcja wynajmu prywatnej łazienki wellness), całoroczny Fresh Bar, Wi-Fi, pralnia, przyjazny psom.</p>
+            <p class="prices"><strong>Ceny</strong> Winter Special od 44 €, ryczałt zimowy (04.10.2026–23.04.2027) 2 835 € (do 4 os., prąd w cenie), pobyt 30-dniowy w domku mobilnym od 430 € (+ 30 € sprzątanie i taksa).</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.maistra.com/properties/campsite-porto-sole/" target="_blank" rel="noopener noreferrer">Strona kempingu</a>
+              <a class="cta secondary" href="https://www.maistra.com/properties/campsite-porto-sole/winter-vacation/" target="_blank" rel="noopener noreferrer">Oferta zimowa</a>
+            </div>
+          </article>
+
+          <article class="camp-card" data-tags="spa mobile dogs">
+            <div class="camp-head">
+              <h3>Amarin Campsite (Rovinj, Maistra)</h3>
+              <p class="place">Rovinj</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Kryty basen / SPA</span>
+              <span class="tag">Domki mobilne</span>
+              <span class="tag">Przyjazny psom</span>
+            </div>
+            <p>Nowość całoroczna (usługi zimowe 03.11.2026–21.03.2027), parcele i domki mobilne (Premium z zamykanym i ogrzewanym tarasem), nowy kryty basen ze zjeżdżalnią, 2 ogrzewane bloki sanitarne, Kids Club, piekarnia Rosemary Bread &amp; Deli, dostawa śniadań, darmowe ładowanie EV, przyjazny psom.</p>
+            <p class="prices"><strong>Ceny</strong> Wycena na żywo w systemie rezerwacyjnym.</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.maistra.com/properties/campsite-amarin/" target="_blank" rel="noopener noreferrer">Strona kempingu</a>
+              <a class="cta secondary" href="https://www.maistra.com/amarin-campsite-year-round-camping/" target="_blank" rel="noopener noreferrer">Info całoroczne</a>
+            </div>
+          </article>
+
+          <article class="camp-card" data-tags="spa dogs">
+            <div class="camp-head">
+              <h3>Polidor Camping Resort (Funtana)</h3>
+              <p class="place">Funtana · ok. 800 m od morza</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Kryty basen / SPA</span>
+              <span class="tag">Przyjazny psom</span>
+            </div>
+            <p>Otwarty cały rok (ok. 800 m od morza), parcele, ogrzewane domki i wille z podgrzewanym basenem, ogrzewane sanitariaty, prywatne wellness za dopłatą (64 €), pralnia, Wi-Fi, przyjazny psom.</p>
+            <p class="prices"><strong>Ceny</strong> Parcele od 17 €/noc (+ od 8 €/os.), stawka miesięczna (min. 21 dni) 16 €/dzień dla maks. 4 os. (+ prąd 0,28 €/kWh), ryczałt 01.10.2026–01.04.2027 za 2 100 €; domki Comfort/Premium (02.11.2026–15.03.2027) od 650 € (14 nocy) / 1 108 € (28 nocy), wille od 2 070 € (14 nocy).</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.campingpolidor.com/en/open-all-year" target="_blank" rel="noopener noreferrer">Strona kempingu</a>
+              <a class="cta secondary" href="https://www.campingpolidor.com/en/special-offers-detailed/polidor-winter-camping-offer-01.10.2026-01.04.2027" target="_blank" rel="noopener noreferrer">Oferta na parcele</a>
+              <a class="cta secondary" href="https://www.campingpolidor.com/en/special-offers-detailed/your-winter-escape-starts-at-650" target="_blank" rel="noopener noreferrer">Oferta na domki</a>
+            </div>
+          </article>
+
+          <article class="camp-card" data-tags="dogs sea">
+            <div class="camp-head">
+              <h3>Arena Stoja Campsite (Pula)</h3>
+              <p class="place">Pula · półwysep</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Przyjazny psom</span>
+              <span class="tag">Bezpośrednio nad morzem</span>
+            </div>
+            <p>Otwarty 365 dni w roku na półwyspie w Puli, odnowione ogrzewane sanitariaty, prąd na parcelach (woda/odpływ na wybranych), pralnia/suszarnia, całoroczny bar Ala Šu, przyjazny psom, autobus do centrum Puli spod recepcji (brak basenu).</p>
+            <p class="prices"><strong>Ceny</strong> Winter Camping (05.10.2026–24.03.2027, min. 7 lub 14 nocy) — parcele od 9,88 €/noc, ogrzewane domki Camping Homes od 68 €/noc.</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.arenacampsites.com/en/campsites-istria/camping-arena-stoja" target="_blank" rel="noopener noreferrer">Strona kempingu</a>
+              <a class="cta secondary" href="https://www.arenacampsites.com/en/special-offers/winter-camping" target="_blank" rel="noopener noreferrer">Oferta zimowa</a>
+            </div>
+          </article>
+
+          <article class="camp-card" data-tags="spa dogs">
+            <div class="camp-head">
+              <h3>San Servolo Wellness Camping &amp; Resort (Buje)</h3>
+              <p class="place">Buje · północno-zachodnia Istria</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Kryty basen / SPA</span>
+              <span class="tag">Przyjazny psom</span>
+            </div>
+            <p>Otwarty cały rok w głębi północno-zachodniej Istrii, 28 parceli (w tym XXL do 12 m i luksusowe z prywatnym wellness) oraz wille/domki, sanitariaty z ogrzewaniem podłogowym, nielimitowany dostęp do SPA i wellness w cenie parceli (kryty basen 16+, basen zewnętrzny i jacuzzi podgrzewane zimą do 32°C, 4 sauny, piątkowe rytuały Aufguss), restauracja z browarem rzemieślniczym, sklepik z pieczywem i butlami gazowymi DE, przyjazny psom.</p>
+            <p class="prices"><strong>Ceny</strong> Wycena w systemie rezerwacyjnym lub mailowo.</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.sanservoloresort.com/wellness-camping/" target="_blank" rel="noopener noreferrer">Strona kempingu</a>
+            </div>
+          </article>
+        </div>
+        <p class="empty-filter" id="empty-filter">Brak kempingów dla wybranego filtra.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ceny i terminy według ofert kempingów na sezon zimowy 2026/2027. Przed rezerwacją sprawdź aktualną dostępność na stronach obiektów.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll(".filter-btn");
+      var cards = document.querySelectorAll(".camp-card");
+      var empty = document.getElementById("empty-filter");
+
+      function applyFilter(filter) {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+          var show = filter === "all" || tags.indexOf(filter) !== -1;
+          card.classList.toggle("is-hidden", !show);
+          if (show) visible += 1;
+        });
+        empty.classList.toggle("is-visible", visible === 0);
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          buttons.forEach(function (other) { other.classList.remove("is-active"); });
+          button.classList.add("is-active");
+          applyFilter(button.getAttribute("data-filter"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
