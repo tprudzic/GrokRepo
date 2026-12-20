@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zakupy — Pomysły na prezent dla siostry: budżet do ok. 150 zł, darmowa dostawa przed Świętami (do 23 grudnia 2026) na Amazon.pl.">
+  <meta name="description" content="Zakupy — 50 pomysłów na prezent dla siostry: 25 Amazon.pl + 25 Allegro, ceny 85,95–149,99 zł, dostawa przed Świętami 21–23 grudnia 2026.">
   <title>Zakupy — Pomysły na prezent dla siostry</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316a34a'/></svg>">
   <style>
@@ -25,9 +25,11 @@
       --rose-soft: rgba(251, 113, 133, 0.14);
       --green: #16a34a;
       --green-2: #22c55e;
+      --amazon: #ffb84d;
+      --allegro: #ff7a45;
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       --radius: 20px;
-      --max: 1120px;
+      --max: 1180px;
     }
 
     * { box-sizing: border-box; }
@@ -74,9 +76,7 @@
 
     .back:hover { color: var(--text); }
 
-    .hero {
-      padding: 0.4rem 0 1.4rem;
-    }
+    .hero { padding: 0.4rem 0 1.4rem; }
 
     .eyebrow {
       margin: 0.55rem 0 0.7rem;
@@ -96,7 +96,7 @@
     }
 
     .lede {
-      max-width: 44rem;
+      max-width: 48rem;
       margin: 0.95rem 0 0;
       color: var(--muted);
       font-size: 1.05rem;
@@ -159,10 +159,10 @@
 
     h3 {
       margin: 0;
-      font-size: 1.18rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
     .summary-grid {
@@ -212,7 +212,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin: 0 0 1rem;
+      margin: 0 0 0.75rem;
     }
 
     .filter-btn {
@@ -237,6 +237,41 @@
       color: #ecfdf5;
     }
 
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin: 0 0 1rem;
+    }
+
+    .search-box {
+      flex: 1 1 16rem;
+      max-width: 22rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-height: 2.15rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: #121820;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    .search-box input::placeholder { color: var(--faint); }
+
+    .visible-count {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
     .compare {
       overflow-x: auto;
       margin: 0 0 0.2rem;
@@ -248,7 +283,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 640px;
+      min-width: 860px;
     }
 
     th, td {
@@ -278,7 +313,57 @@
       white-space: nowrap;
     }
 
-    .yes { color: var(--accent-2); font-weight: 700; }
+    td.delivery { color: var(--muted); }
+
+    .photo-cell { width: 5.4rem; }
+
+    .thumb-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #f7f4ee;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+
+    .thumb-frame img {
+      display: block;
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.7rem;
+      padding: 0.1rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .store-badge.amazon {
+      background: rgba(255, 184, 77, 0.16);
+      color: var(--amazon);
+    }
+
+    .store-badge.allegro {
+      background: rgba(255, 122, 69, 0.16);
+      color: #ffb089;
+    }
+
+    .link-cell a {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .gift-row.is-hidden,
+    .gift-card.is-hidden { display: none; }
 
     .cards {
       display: grid;
@@ -289,36 +374,44 @@
     .gift-card {
       display: flex;
       flex-direction: column;
-      padding: 1.05rem 1.05rem 1rem;
+      overflow: hidden;
+      padding: 0 0 1rem;
       border: 1px solid var(--line);
       border-radius: 16px;
       background: var(--panel-2);
     }
 
-    .gift-card.is-hidden { display: none; }
+    .card-photo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      padding: 1rem;
+      background: #f6f3ec;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .card-photo img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+    }
 
     .gift-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 0.35rem 0.8rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .place {
-      margin: 0;
-      color: var(--gold);
-      font-size: 0.86rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      gap: 0.45rem 0.8rem;
+      margin: 0.95rem 1.05rem 0.55rem;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin: 0 0 0.75rem;
+      margin: 0 1.05rem 0.75rem;
     }
 
     .tag {
@@ -338,13 +431,8 @@
       color: #fecdd3;
     }
 
-    .gift-card p {
-      margin: 0 0 0.7rem;
-      color: var(--muted);
-    }
-
     .prices {
-      margin: auto 0 0.9rem;
+      margin: auto 1.05rem 0.9rem;
       padding: 0.75rem 0.85rem;
       border-left: 3px solid var(--gold);
       border-radius: 0 12px 12px 0;
@@ -366,6 +454,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin: 0 1.05rem;
     }
 
     .cta {
@@ -395,9 +484,7 @@
 
     .empty-filter.is-visible { display: block; }
 
-    footer {
-      padding: 0 0 2.2rem;
-    }
+    footer { padding: 0 0 2.2rem; }
 
     footer p {
       margin: 0;
@@ -429,19 +516,21 @@
         border: 0;
       }
       table, tbody, tr, td { display: block; }
-      tbody tr {
+      tbody tr.gift-row {
         margin: 0 0 0.6rem;
-        padding: 0.7rem 0.85rem;
+        padding: 0.75rem 0.85rem 0.7rem;
         border: 1px solid var(--line);
         border-radius: 12px;
         background: #141b24;
       }
+      tbody tr.gift-row.is-hidden { display: none; }
       td {
         display: grid;
-        grid-template-columns: minmax(8.4rem, 42%) 1fr;
+        grid-template-columns: minmax(7.2rem, 38%) 1fr;
         gap: 0.55rem;
-        padding: 0.16rem 0;
+        padding: 0.18rem 0;
         border: 0;
+        align-items: center;
       }
       td::before {
         color: var(--faint);
@@ -450,10 +539,18 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
-      td:nth-child(1)::before { content: "Prezent"; }
-      td:nth-child(2)::before { content: "Cena"; }
-      td:nth-child(3)::before { content: "Dostawa"; }
-      td:nth-child(4)::before { content: "Amazon.pl"; }
+      td:nth-child(1)::before { content: "Zdjęcie"; }
+      td:nth-child(2)::before { content: "Prezent"; }
+      td:nth-child(3)::before { content: "Cena"; }
+      td:nth-child(4)::before { content: "Dostawa"; }
+      td:nth-child(5)::before { content: "Sklep"; }
+      td:nth-child(6)::before { content: "Link"; }
+      .photo-cell { width: auto; }
+      td .store-badge,
+      td a {
+        justify-self: start;
+        width: max-content;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -465,9 +562,9 @@
   <div class="wrap">
     <a class="back" href="index.html">← Powrót na stronę główną</a>
     <header class="hero">
-      <p class="eyebrow">Święta 2026 · Amazon.pl</p>
+      <p class="eyebrow">Święta 2026 · Amazon.pl i Allegro</p>
       <h1>Zakupy — Pomysły na prezent dla siostry</h1>
-      <p class="lede">Budżet do ok. 150 zł i darmowa dostawa przed Świętami (do 23 grudnia 2026) na Amazon.pl. Sześć zweryfikowanych ofert z dokładną ceną, terminem dostawy i bezpośrednim linkiem.</p>
+      <p class="lede">50 pomysłów na prezent: 25 ofert z Amazon.pl i 25 z Allegro. Ceny od 85,95 zł do 149,99 zł, dostawa przed Świętami 21–23 grudnia 2026. Każda pozycja ma dokładną cenę, termin dostawy, zdjęcie i bezpośredni link.</p>
       <nav class="nav" aria-label="Na tej stronie">
         <a href="#podsumowanie">Podsumowanie</a>
         <a href="#porownanie">Porównanie</a>
@@ -478,197 +575,1571 @@
     <main>
       <section id="podsumowanie" aria-labelledby="podsumowanie-heading">
         <p class="section-kicker">01 — Szybki przegląd</p>
-        <h2 id="podsumowanie-heading">Budżet, dostawa i zakres cen</h2>
+        <h2 id="podsumowanie-heading">50 pomysłów, zakres cen i dostawa</h2>
         <div class="summary-grid">
           <article class="summary-card">
-            <h3>Budżet</h3>
+            <h3>50 pomysłów na prezent</h3>
             <div class="stat-row">
-              <span class="stat">do ok. 150 zł</span>
-              <span class="stat">109–139 zł</span>
+              <span class="stat">25 Amazon.pl</span>
+              <span class="stat">25 Allegro</span>
             </div>
-            <p>Wszystkie sześć ofert mieści się w budżecie do ok. 150 zł. Najtańsza kosztuje 109,00 zł, najdroższa 138,49 zł.</p>
+            <p>Pięćdziesiąt zweryfikowanych ofert: 25 z Amazon.pl i 25 z Allegro. Lista w tabeli i na kartach jest ułożona alfabetycznie A–Z.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Zakres cen</h3>
+            <div class="stat-row">
+              <span class="stat">85,95–149,99 zł</span>
+              <span class="stat">28 poniżej 120 zł</span>
+            </div>
+            <p>Najtańsza oferta kosztuje 85,95 zł, najdroższa 149,99 zł. Wszystkie mieszczą się w budżecie do ok. 150 zł.</p>
           </article>
           <article class="summary-card">
             <h3>Dostawa przed Świętami</h3>
             <div class="stat-row">
-              <span class="stat">do 23.12.2026</span>
-              <span class="stat">darmowa dostawa</span>
+              <span class="stat">21–23 grudnia 2026</span>
             </div>
-            <p>Każda oferta ma darmową dostawę na Amazon.pl z terminem najpóźniej 23 grudnia 2026.</p>
-          </article>
-          <article class="summary-card">
-            <h3>Sześć kart</h3>
-            <div class="stat-row">
-              <span class="stat">5 pomysłów</span>
-              <span class="stat">1 bonus LEGO</span>
-            </div>
-            <p>Pięć prezentów plus bonusowy bukiet LEGO Botanicals. Filtruj karty poniżej albo zeskanuj tabelę porównawczą.</p>
+            <p>Terminy dostawy przypadają na 21, 22 albo 23 grudnia 2026. Przed zakupem sprawdź aktualną cenę i dostępność na stronie sklepu.</p>
           </article>
         </div>
       </section>
 
       <section id="porownanie" aria-labelledby="porownanie-heading">
         <p class="section-kicker">02 — Porównanie</p>
-        <h2 id="porownanie-heading">Ceny i terminy dostawy</h2>
-        <p class="lede" style="margin-top:0">Filtruj karty: wszystkie oferty, dostawa w poniedziałek 21.12 albo cena poniżej 120 zł.</p>
+        <h2 id="porownanie-heading">Zdjęcia, ceny i terminy dostawy</h2>
+        <p class="lede" style="margin-top:0">Filtruj tabelę i karty: wszystkie oferty, Amazon.pl, Allegro albo cena poniżej 120 zł. Możesz też wyszukać prezent po nazwie.</p>
         <div class="filter-bar" role="toolbar" aria-label="Filtr prezentów">
-          <button type="button" class="filter-btn is-active" data-filter="all">Wszystkie</button>
-          <button type="button" class="filter-btn" data-filter="dostawa-21">Dostawa 21.12</button>
-          <button type="button" class="filter-btn" data-filter="ponizej-120">Poniżej 120 zł</button>
+          <button type="button" class="filter-btn is-active" data-filter="all">Wszystkie (50)</button>
+          <button type="button" class="filter-btn" data-filter="amazon">Amazon.pl (25)</button>
+          <button type="button" class="filter-btn" data-filter="allegro">Allegro (25)</button>
+          <button type="button" class="filter-btn" data-filter="under120">Poniżej 120 zł</button>
+        </div>
+        <div class="toolbar-row">
+          <label class="search-box">
+            <span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Szukaj po nazwie</span>
+            <input id="search-input" type="search" placeholder="Szukaj po nazwie…" autocomplete="off">
+          </label>
+          <p class="visible-count" id="visible-count" aria-live="polite">Widoczne: 50 z 50</p>
         </div>
         <div class="compare" tabindex="0">
           <table>
             <thead>
               <tr>
+                <th scope="col">Zdjęcie</th>
                 <th scope="col">Prezent</th>
                 <th scope="col">Cena</th>
                 <th scope="col">Dostawa</th>
-                <th scope="col">Amazon.pl</th>
+                <th scope="col">Sklep</th>
+                <th scope="col">Link</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td class="gift-name">Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml</td>
-                <td class="price">109,00 zł</td>
-                <td>pon. 21.12</td>
-                <td class="yes">Darmowa dostawa</td>
+              <tr class="gift-row" data-store="Allegro" data-price="109.99" data-name="Baseus Powerbank 20000 mAh 22,5W z wbudowanymi kablami USB-C i Lightning">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/26-baseus-powerbank-20000.jpg" alt="Baseus Powerbank 20000 mAh 22,5W z wbudowanymi kablami USB-C i Lightning" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Baseus Powerbank 20000 mAh 22,5W z wbudowanymi kablami USB-C i Lightning</td>
+                <td class="price">109,99 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/19134276726" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
               </tr>
-              <tr>
-                <td class="gift-name">Owala FreeSip 710 ml</td>
-                <td class="price">115,97 zł</td>
-                <td>pon. 21.12</td>
-                <td class="yes">Darmowa dostawa</td>
+              <tr class="gift-row" data-store="Allegro" data-price="99.9" data-name="Bezprzewodowa lampka nocna dotykowa LED (3 tryby światła)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/27-bezprzewodowa-lampka-nocna-led.jpg" alt="Bezprzewodowa lampka nocna dotykowa LED (3 tryby światła)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Bezprzewodowa lampka nocna dotykowa LED (3 tryby światła)</td>
+                <td class="price">99,90 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/18358424216" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
               </tr>
-              <tr>
+              <tr class="gift-row" data-store="Allegro" data-price="129.35" data-name="Beżowy szal damski klasyczny kaszmirowy w dotyku">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/28-bezowy-szal-damski.jpg" alt="Beżowy szal damski klasyczny kaszmirowy w dotyku" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Beżowy szal damski klasyczny kaszmirowy w dotyku</td>
+                <td class="price">129,35 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/19025769283" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="117.39" data-name="Bialetti Moka Express 6 filiżanek (270 ml) — klasyczna włoska kawiarka">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/07-bialetti-moka-express-6.jpg" alt="Bialetti Moka Express 6 filiżanek (270 ml) — klasyczna włoska kawiarka" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Bialetti Moka Express 6 filiżanek (270 ml) — klasyczna włoska kawiarka</td>
+                <td class="price">117,39 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B00004RFRU" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="114" data-name="BLOOMORA zestaw do matchy (7 elementów)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/01-bloomora-zestaw-do-matchy.jpg" alt="BLOOMORA zestaw do matchy (7 elementów)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
                 <td class="gift-name">BLOOMORA zestaw do matchy (7 elementów)</td>
                 <td class="price">114,00 zł</td>
-                <td>wt. 22.12</td>
-                <td class="yes">Darmowa dostawa</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0FRGKZ2JZ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
               </tr>
-              <tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="136.99" data-name="Brelley Masażer do karku, pleców i ramion (czarny)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/08-brelley-masazer-karku.jpg" alt="Brelley Masażer do karku, pleców i ramion (czarny)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Brelley Masażer do karku, pleców i ramion (czarny)</td>
+                <td class="price">136,99 zł</td>
+                <td class="delivery">darmowa dostawa śr. 23.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0DYJ5M8F6" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="109" data-name="Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/02-creano-zestaw-6-kwitnacych-herbat.jpg" alt="Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml</td>
+                <td class="price">109,00 zł</td>
+                <td class="delivery">darmowa dostawa pon. 21.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0035G9SG8" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="130.36" data-name="DIBYS Zestaw Garncarski dla dorosłych (glina samoutwardzalna, narzędzia, farby)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/09-dibys-zestaw-garncarski.jpg" alt="DIBYS Zestaw Garncarski dla dorosłych (glina samoutwardzalna, narzędzia, farby)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">DIBYS Zestaw Garncarski dla dorosłych (glina samoutwardzalna, narzędzia, farby)</td>
+                <td class="price">130,36 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0CPD27KH3" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="135" data-name="Drewniany Rummikub Travel w etui — gra planszowa dla 4 osób">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/29-drewniany-rummikub-travel.jpg" alt="Drewniany Rummikub Travel w etui — gra planszowa dla 4 osób" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Drewniany Rummikub Travel w etui — gra planszowa dla 4 osób</td>
+                <td class="price">135,00 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/19059103195" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="129" data-name="Elektryczna kawiarka espresso 300 ml (6 filiżanek)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/30-elektryczna-kawiarka-espresso-300.jpg" alt="Elektryczna kawiarka espresso 300 ml (6 filiżanek)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Elektryczna kawiarka espresso 300 ml (6 filiżanek)</td>
+                <td class="price">129,00 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/18080551215" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="90.94" data-name="Elektryczny korkociąg do wina — zestaw prezentowy">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/10-elektryczny-korkociag-do-wina.jpg" alt="Elektryczny korkociąg do wina — zestaw prezentowy" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Elektryczny korkociąg do wina — zestaw prezentowy</td>
+                <td class="price">90,94 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B01MQVM695" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="139.9" data-name="Elektryczny młynek ostrzowy do kawy 200 W (50 g, z blokadą)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/31-elektryczny-mlynek-ostrzowy.jpg" alt="Elektryczny młynek ostrzowy do kawy 200 W (50 g, z blokadą)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Elektryczny młynek ostrzowy do kawy 200 W (50 g, z blokadą)</td>
+                <td class="price">139,90 zł</td>
+                <td class="delivery">przewidywana dostawa śr. 23.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/19090403662" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="118.95" data-name="GuKKK Mini drukarka termiczna Bluetooth z 13 rolkami papieru">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/11-gukkk-mini-drukarka-termiczna.jpg" alt="GuKKK Mini drukarka termiczna Bluetooth z 13 rolkami papieru" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">GuKKK Mini drukarka termiczna Bluetooth z 13 rolkami papieru</td>
+                <td class="price">118,95 zł</td>
+                <td class="delivery">darmowa dostawa śr. 23.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0CDCDLQG2" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="118.87" data-name="HUAWEI FreeBuds SE 3 (czarne) — słuchawki bezprzewodowe">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/32-huawei-freebuds-se-3.jpg" alt="HUAWEI FreeBuds SE 3 (czarne) — słuchawki bezprzewodowe" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">HUAWEI FreeBuds SE 3 (czarne) — słuchawki bezprzewodowe</td>
+                <td class="price">118,87 zł</td>
+                <td class="delivery">przewidywana dostawa pon. 21.12 (wybrane miasta)</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/18934125866" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="129.99" data-name="Idealife Szklarnia pokojowa — 6 mini szklarni z lampami LED do roślin i ziół">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/12-idealife-szklarnia-pokojowa.jpg" alt="Idealife Szklarnia pokojowa — 6 mini szklarni z lampami LED do roślin i ziół" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Idealife Szklarnia pokojowa — 6 mini szklarni z lampami LED do roślin i ziół</td>
+                <td class="price">129,99 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0D1KBSLX8" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="129.99" data-name="Kambukka Etna Grip 500 ml Barely Beige — kubek termiczny">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/33-kambukka-etna-grip-500.jpg" alt="Kambukka Etna Grip 500 ml Barely Beige — kubek termiczny" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Kambukka Etna Grip 500 ml Barely Beige — kubek termiczny</td>
+                <td class="price">129,99 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/17713498669" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="94.99" data-name="Kosz prezentowy z herbatą i konfiturą (box upominkowy)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/34-kosz-prezentowy-herbata-konfitura.jpg" alt="Kosz prezentowy z herbatą i konfiturą (box upominkowy)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Kosz prezentowy z herbatą i konfiturą (box upominkowy)</td>
+                <td class="price">94,99 zł</td>
+                <td class="delivery">przewidywana dostawa śr. 23.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/18339148957" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="119" data-name="Krosno Avant-Garde — komplet 6 kieliszków do wina białego">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/35-krosno-avant-garde-kieliszki.jpg" alt="Krosno Avant-Garde — komplet 6 kieliszków do wina białego" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Krosno Avant-Garde — komplet 6 kieliszków do wina białego</td>
+                <td class="price">119,00 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/8291608799" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="131.7" data-name="LEGO Botanicals Bukiet kwiatów 11507">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/03-lego-botanicals-bukiet-kwiatow-11507.jpg" alt="LEGO Botanicals Bukiet kwiatów 11507" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">LEGO Botanicals Bukiet kwiatów 11507</td>
+                <td class="price">131,70 zł</td>
+                <td class="delivery">darmowa dostawa pon. 21.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0GGSRL31C" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="129" data-name="Lexon Mina Mini — bezprzewodowa lampka LED USB-C">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/36-lexon-mina-mini.jpg" alt="Lexon Mina Mini — bezprzewodowa lampka LED USB-C" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Lexon Mina Mini — bezprzewodowa lampka LED USB-C</td>
+                <td class="price">129,00 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/19081149050" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="97.95" data-name="Mattel Scrabble — klasyczna gra planszowa słowna">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/37-mattel-scrabble.jpg" alt="Mattel Scrabble — klasyczna gra planszowa słowna" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Mattel Scrabble — klasyczna gra planszowa słowna</td>
+                <td class="price">97,95 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/19117616737" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="104.49" data-name="MERTTURM Projektor Nocy Oceanu i Galaktyki (lampka nocna z projektorem gwiazd)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/13-mertturm-projektor-nocy.jpg" alt="MERTTURM Projektor Nocy Oceanu i Galaktyki (lampka nocna z projektorem gwiazd)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">MERTTURM Projektor Nocy Oceanu i Galaktyki (lampka nocna z projektorem gwiazd)</td>
+                <td class="price">104,49 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0HC5WDG22" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="109.9" data-name="Monnari — mały rozkładany portfel damski z suwakiem i biglem">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/38-monnari-portfel-damski.jpg" alt="Monnari — mały rozkładany portfel damski z suwakiem i biglem" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Monnari — mały rozkładany portfel damski z suwakiem i biglem</td>
+                <td class="price">109,90 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/19129805115" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="99.99" data-name="Naszyjnik pozłacany Drzewko Szczęścia (srebro 925)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/39-naszyjnik-drzewko-szczescia.jpg" alt="Naszyjnik pozłacany Drzewko Szczęścia (srebro 925)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Naszyjnik pozłacany Drzewko Szczęścia (srebro 925)</td>
+                <td class="price">99,99 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/18934825415" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="96.9" data-name="Naszyjnik srebrny damski z kolibrem i literką (celebrytka, srebro 925)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/40-naszyjnik-koliber-literka.jpg" alt="Naszyjnik srebrny damski z kolibrem i literką (celebrytka, srebro 925)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Naszyjnik srebrny damski z kolibrem i literką (celebrytka, srebro 925)</td>
+                <td class="price">96,90 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/11799685588" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="115.97" data-name="Owala FreeSip 710 ml">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/04-owala-freesip-710-ml.jpg" alt="Owala FreeSip 710 ml" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Owala FreeSip 710 ml</td>
+                <td class="price">115,97 zł</td>
+                <td class="delivery">darmowa dostawa pon. 21.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0C59BYVTQ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="89.99" data-name="Personalizowany biały album na zdjęcia „Pamiętnik wspomnień”">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/41-personalizowany-album-zdjecia.jpg" alt="Personalizowany biały album na zdjęcia „Pamiętnik wspomnień”" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Personalizowany biały album na zdjęcia „Pamiętnik wspomnień”</td>
+                <td class="price">89,99 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/17656188291" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="127.05" data-name="Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/05-poligino-jedwabna-poszewka.jpg" alt="Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
                 <td class="gift-name">Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)</td>
                 <td class="price">127,05 zł</td>
-                <td>śr. 23.12</td>
-                <td class="yes">Darmowa dostawa</td>
+                <td class="delivery">darmowa dostawa śr. 23.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0DBKQ2Q7K" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
               </tr>
-              <tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="103.99" data-name="Rebel Dixit (edycja polska) — ilustrowana gra planszowa">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/14-rebel-dixit.jpg" alt="Rebel Dixit (edycja polska) — ilustrowana gra planszowa" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Rebel Dixit (edycja polska) — ilustrowana gra planszowa</td>
+                <td class="price">103,99 zł</td>
+                <td class="delivery">darmowa dostawa śr. 23.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B09J19HZ3C" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="89.98" data-name="Rebel Tajniacy: Bez cenzury — gra imprezowa (4–8 osób)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/42-rebel-tajniacy-bez-cenzury.jpg" alt="Rebel Tajniacy: Bez cenzury — gra imprezowa (4–8 osób)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Rebel Tajniacy: Bez cenzury — gra imprezowa (4–8 osób)</td>
+                <td class="price">89,98 zł</td>
+                <td class="delivery">przewidywana dostawa śr. 23.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/15046736861" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="139" data-name="Redmi Buds 6 (białe) — słuchawki bezprzewodowe douszne">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/43-redmi-buds-6.jpg" alt="Redmi Buds 6 (białe) — słuchawki bezprzewodowe douszne" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Redmi Buds 6 (białe) — słuchawki bezprzewodowe douszne</td>
+                <td class="price">139,00 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/17260584179" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="138.49" data-name="RITUALS The Ritual of Sakura zestaw prezentowy S">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/06-rituals-ritual-of-sakura-zestaw-s.jpg" alt="RITUALS The Ritual of Sakura zestaw prezentowy S" width="72" height="72" decoding="async">
+                  </span>
+                </td>
                 <td class="gift-name">RITUALS The Ritual of Sakura zestaw prezentowy S</td>
                 <td class="price">138,49 zł</td>
-                <td>22–23.12</td>
-                <td class="yes">Darmowa dostawa</td>
+                <td class="delivery">darmowa dostawa 22–23.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0FTZ7XR8Z" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
               </tr>
-              <tr>
-                <td class="gift-name">Bonus: LEGO Botanicals Bukiet kwiatów 11507</td>
-                <td class="price">131,70 zł</td>
-                <td>pon. 21.12</td>
-                <td class="yes">Darmowa dostawa</td>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="148.28" data-name="Rolife Silent Corner Study Book Nook (miniaturowy zestaw DIY z podświetleniem LED)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/15-rolife-silent-corner-study.jpg" alt="Rolife Silent Corner Study Book Nook (miniaturowy zestaw DIY z podświetleniem LED)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Rolife Silent Corner Study Book Nook (miniaturowy zestaw DIY z podświetleniem LED)</td>
+                <td class="price">148,28 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0F98DCKB3" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="110.6" data-name="Sacebeleu Przytulny koc-bluza oversize z kapturem Sherpa">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/16-sacebeleu-koc-bluza.jpg" alt="Sacebeleu Przytulny koc-bluza oversize z kapturem Sherpa" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Sacebeleu Przytulny koc-bluza oversize z kapturem Sherpa</td>
+                <td class="price">110,60 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B09KBX482T" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="139.99" data-name="SALKING Dyfuzor zapachowy i lampa solna 2 w 1 z efektem płomienia">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/17-salking-dyfuzor-lampa-solna.jpg" alt="SALKING Dyfuzor zapachowy i lampa solna 2 w 1 z efektem płomienia" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">SALKING Dyfuzor zapachowy i lampa solna 2 w 1 z efektem płomienia</td>
+                <td class="price">139,99 zł</td>
+                <td class="delivery">darmowa dostawa śr. 23.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0BGLTHBV6" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="129.99" data-name="Shaevle Kalimba 17 klawiszy (mahoniowa ze stojakiem, młoteczkiem i śpiewnikiem)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/18-shaevle-kalimba-17.jpg" alt="Shaevle Kalimba 17 klawiszy (mahoniowa ze stojakiem, młoteczkiem i śpiewnikiem)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Shaevle Kalimba 17 klawiszy (mahoniowa ze stojakiem, młoteczkiem i śpiewnikiem)</td>
+                <td class="price">129,99 zł</td>
+                <td class="delivery">darmowa dostawa śr. 23.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0H38K2JRZ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="107.99" data-name="SIMPLETASTE Elektryczny spieniacz do mleka 4 w 1 (na gorąco i na zimno)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/19-simpletaste-spieniacz-do-mleka.jpg" alt="SIMPLETASTE Elektryczny spieniacz do mleka 4 w 1 (na gorąco i na zimno)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">SIMPLETASTE Elektryczny spieniacz do mleka 4 w 1 (na gorąco i na zimno)</td>
+                <td class="price">107,99 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0F65VTWLG" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="133.99" data-name="SONGMICS Szkatułka na biżuterię BRIDIE (4 szuflady, skóra PU)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/20-songmics-szkatulka-bridie.jpg" alt="SONGMICS Szkatułka na biżuterię BRIDIE (4 szuflady, skóra PU)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">SONGMICS Szkatułka na biżuterię BRIDIE (4 szuflady, skóra PU)</td>
+                <td class="price">133,99 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0FNMTDNJ2" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="124.1" data-name="Sony SRS-XB100 — przenośny, wodoodporny głośnik Bluetooth">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/21-sony-srs-xb100.jpg" alt="Sony SRS-XB100 — przenośny, wodoodporny głośnik Bluetooth" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Sony SRS-XB100 — przenośny, wodoodporny głośnik Bluetooth</td>
+                <td class="price">124,10 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0CCYFM3DT" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="149.99" data-name="Srebrna bransoletka tenisowa z cyrkoniami (srebro 925, regulowana)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/44-srebrna-bransoletka-tenisowa.jpg" alt="Srebrna bransoletka tenisowa z cyrkoniami (srebro 925, regulowana)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Srebrna bransoletka tenisowa z cyrkoniami (srebro 925, regulowana)</td>
+                <td class="price">149,99 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/18744297033" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="85.95" data-name="Tavira — dwustronna narzuta / pled na łóżko 220×240 cm + 2 poszewki (niebieska)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/45-tavira-narzuta-pled.jpg" alt="Tavira — dwustronna narzuta / pled na łóżko 220×240 cm + 2 poszewki (niebieska)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Tavira — dwustronna narzuta / pled na łóżko 220×240 cm + 2 poszewki (niebieska)</td>
+                <td class="price">85,95 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/17981254507" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="107.01" data-name="UGEARS Puzzle 3D Złoty Znicz (drewniany model mechaniczny, 120 elementów)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/22-ugears-puzzle-3d-zloty-znicz.jpg" alt="UGEARS Puzzle 3D Złoty Znicz (drewniany model mechaniczny, 120 elementów)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">UGEARS Puzzle 3D Złoty Znicz (drewniany model mechaniczny, 120 elementów)</td>
+                <td class="price">107,01 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0D4R53HV4" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="118.67" data-name="Victorinox Swiss Card Classic (10 funkcji, czerwony transparentny)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/23-victorinox-swiss-card-classic.jpg" alt="Victorinox Swiss Card Classic (10 funkcji, czerwony transparentny)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Victorinox Swiss Card Classic (10 funkcji, czerwony transparentny)</td>
+                <td class="price">118,67 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B001U572AA" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="129.41" data-name="Wooden.City Tesseract Escape Room — drewniane puzzle 3D łamigłówka">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/46-wooden-city-tesseract.jpg" alt="Wooden.City Tesseract Escape Room — drewniane puzzle 3D łamigłówka" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Wooden.City Tesseract Escape Room — drewniane puzzle 3D łamigłówka</td>
+                <td class="price">129,41 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/17873503894" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="99.55" data-name="WoodWick Świeca zapachowa Ellipse Kryształowy imbir z trzaskającym drewnianym knotem">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/24-woodwick-swieca-ellipse-imbir.jpg" alt="WoodWick Świeca zapachowa Ellipse Kryształowy imbir z trzaskającym drewnianym knotem" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">WoodWick Świeca zapachowa Ellipse Kryształowy imbir z trzaskającym drewnianym knotem</td>
+                <td class="price">99,55 zł</td>
+                <td class="delivery">darmowa dostawa wt. 22.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0H3QLFH3F" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="108.47" data-name="WoodWick Tempest — duża świeca sojowa zapachowa z drewnianym knotem">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/47-woodwick-tempest.jpg" alt="WoodWick Tempest — duża świeca sojowa zapachowa z drewnianym knotem" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">WoodWick Tempest — duża świeca sojowa zapachowa z drewnianym knotem</td>
+                <td class="price">108,47 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/15031092788" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="113.8" data-name="Yankee Candle Signature Shimmering Christmas Tree — duża świeca zapachowa">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/48-yankee-candle-shimmering-christmas-tree.jpg" alt="Yankee Candle Signature Shimmering Christmas Tree — duża świeca zapachowa" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Yankee Candle Signature Shimmering Christmas Tree — duża świeca zapachowa</td>
+                <td class="price">113,80 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/18078530070" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Amazon.pl" data-price="120" data-name="Zestaw DIY do robienia świec sojowych (pojemnik do topienia wosku 1,8 l + 460 g wosku)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/25-zestaw-diy-swiece-sojowe.jpg" alt="Zestaw DIY do robienia świec sojowych (pojemnik do topienia wosku 1,8 l + 460 g wosku)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Zestaw DIY do robienia świec sojowych (pojemnik do topienia wosku 1,8 l + 460 g wosku)</td>
+                <td class="price">120,00 zł</td>
+                <td class="delivery">darmowa dostawa śr. 23.12</td>
+                <td><span class="store-badge amazon">Amazon.pl</span></td>
+                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0GX346GZ9" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="139.99" data-name="Zestaw do robienia świec sojowych DIY 47w1 XXL (prezentowy)">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/49-zestaw-swiece-sojowe-47w1.jpg" alt="Zestaw do robienia świec sojowych DIY 47w1 XXL (prezentowy)" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Zestaw do robienia świec sojowych DIY 47w1 XXL (prezentowy)</td>
+                <td class="price">139,99 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/19015697061" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
+              </tr>
+              <tr class="gift-row" data-store="Allegro" data-price="109.7" data-name="Zestaw do wina — korkociąg, nalewak i akcesoria barmańskie">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/zakupy/50-zestaw-do-wina-korkociag.jpg" alt="Zestaw do wina — korkociąg, nalewak i akcesoria barmańskie" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="gift-name">Zestaw do wina — korkociąg, nalewak i akcesoria barmańskie</td>
+                <td class="price">109,70 zł</td>
+                <td class="delivery">przewidywana dostawa wt. 22.12</td>
+                <td><span class="store-badge allegro">Allegro</span></td>
+                <td class="link-cell"><a href="https://allegro.pl/oferta/18736383264" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="empty-filter" id="empty-table">Brak prezentów dla wybranego filtra.</p>
       </section>
 
       <section id="prezenty" aria-labelledby="prezenty-heading">
         <p class="section-kicker">03 — Oferty</p>
-        <h2 id="prezenty-heading">6 kart prezentowych na Amazon.pl</h2>
+        <h2 id="prezenty-heading">50 kart prezentowych</h2>
         <div class="cards">
-          <article class="gift-card" data-tags="dostawa-21 ponizej-120">
+          <article class="gift-card" data-store="Allegro" data-price="109.99" data-name="Baseus Powerbank 20000 mAh 22,5W z wbudowanymi kablami USB-C i Lightning">
+            <div class="card-photo">
+              <img src="images/zakupy/26-baseus-powerbank-20000.jpg" alt="Baseus Powerbank 20000 mAh 22,5W z wbudowanymi kablami USB-C i Lightning" width="480" height="320" decoding="async">
+            </div>
             <div class="gift-head">
-              <h3>Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml</h3>
-              <p class="place">Amazon.pl</p>
+              <h3>Baseus Powerbank 20000 mAh 22,5W z wbudowanymi kablami USB-C i Lightning</h3>
+              <span class="store-badge allegro">Allegro</span>
             </div>
             <div class="tags">
-              <span class="tag">Darmowa dostawa</span>
-              <span class="tag">pon. 21.12</span>
-              <span class="tag">Poniżej 120 zł</span>
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
             </div>
-            <p>Zestaw 6 kwitnących herbat ze szklanym dzbankiem 500 ml.</p>
-            <p class="prices"><strong>Cena i dostawa</strong> 109,00 zł · darmowa dostawa — pon. 21.12 (Amazon.pl)</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 109,99 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
             <div class="cta-row">
-              <a class="cta" href="https://www.amazon.pl/dp/B0035G9SG8" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+              <a class="cta" href="https://allegro.pl/oferta/19134276726" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
             </div>
           </article>
 
-          <article class="gift-card" data-tags="dostawa-21 ponizej-120">
+          <article class="gift-card" data-store="Allegro" data-price="99.9" data-name="Bezprzewodowa lampka nocna dotykowa LED (3 tryby światła)">
+            <div class="card-photo">
+              <img src="images/zakupy/27-bezprzewodowa-lampka-nocna-led.jpg" alt="Bezprzewodowa lampka nocna dotykowa LED (3 tryby światła)" width="480" height="320" decoding="async">
+            </div>
             <div class="gift-head">
-              <h3>Owala FreeSip 710 ml</h3>
-              <p class="place">Amazon.pl</p>
+              <h3>Bezprzewodowa lampka nocna dotykowa LED (3 tryby światła)</h3>
+              <span class="store-badge allegro">Allegro</span>
             </div>
             <div class="tags">
-              <span class="tag">Darmowa dostawa</span>
-              <span class="tag">pon. 21.12</span>
-              <span class="tag">Poniżej 120 zł</span>
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
             </div>
-            <p>Butelka Owala FreeSip o pojemności 710 ml.</p>
-            <p class="prices"><strong>Cena i dostawa</strong> 115,97 zł · darmowa dostawa — pon. 21.12 (Amazon.pl)</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 99,90 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
             <div class="cta-row">
-              <a class="cta" href="https://www.amazon.pl/dp/B0C59BYVTQ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+              <a class="cta" href="https://allegro.pl/oferta/18358424216" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
             </div>
           </article>
 
-          <article class="gift-card" data-tags="ponizej-120">
+          <article class="gift-card" data-store="Allegro" data-price="129.35" data-name="Beżowy szal damski klasyczny kaszmirowy w dotyku">
+            <div class="card-photo">
+              <img src="images/zakupy/28-bezowy-szal-damski.jpg" alt="Beżowy szal damski klasyczny kaszmirowy w dotyku" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Beżowy szal damski klasyczny kaszmirowy w dotyku</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 129,35 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/19025769283" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="117.39" data-name="Bialetti Moka Express 6 filiżanek (270 ml) — klasyczna włoska kawiarka">
+            <div class="card-photo">
+              <img src="images/zakupy/07-bialetti-moka-express-6.jpg" alt="Bialetti Moka Express 6 filiżanek (270 ml) — klasyczna włoska kawiarka" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Bialetti Moka Express 6 filiżanek (270 ml) — klasyczna włoska kawiarka</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 117,39 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B00004RFRU" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="114" data-name="BLOOMORA zestaw do matchy (7 elementów)">
+            <div class="card-photo">
+              <img src="images/zakupy/01-bloomora-zestaw-do-matchy.jpg" alt="BLOOMORA zestaw do matchy (7 elementów)" width="480" height="320" decoding="async">
+            </div>
             <div class="gift-head">
               <h3>BLOOMORA zestaw do matchy (7 elementów)</h3>
-              <p class="place">Amazon.pl</p>
+              <span class="store-badge amazon">Amazon.pl</span>
             </div>
             <div class="tags">
-              <span class="tag">Darmowa dostawa</span>
-              <span class="tag">wt. 22.12</span>
-              <span class="tag">Poniżej 120 zł</span>
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
             </div>
-            <p>Zestaw do matchy BLOOMORA złożony z 7 elementów.</p>
-            <p class="prices"><strong>Cena i dostawa</strong> 114,00 zł · darmowa dostawa — wt. 22.12 (Amazon.pl)</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 114,00 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
             <div class="cta-row">
               <a class="cta" href="https://www.amazon.pl/dp/B0FRGKZ2JZ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
             </div>
           </article>
 
-          <article class="gift-card" data-tags="">
+          <article class="gift-card" data-store="Amazon.pl" data-price="136.99" data-name="Brelley Masażer do karku, pleców i ramion (czarny)">
+            <div class="card-photo">
+              <img src="images/zakupy/08-brelley-masazer-karku.jpg" alt="Brelley Masażer do karku, pleców i ramion (czarny)" width="480" height="320" decoding="async">
+            </div>
             <div class="gift-head">
-              <h3>Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)</h3>
-              <p class="place">Amazon.pl</p>
+              <h3>Brelley Masażer do karku, pleców i ramion (czarny)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
             </div>
             <div class="tags">
-              <span class="tag">Darmowa dostawa</span>
-              <span class="tag">śr. 23.12</span>
+              <span class="tag">darmowa dostawa śr. 23.12</span>
+              
             </div>
-            <p>Jedwabna poszewka Poligino: 22 momme, wymiar 50×70 cm, kolor Champagne.</p>
-            <p class="prices"><strong>Cena i dostawa</strong> 127,05 zł · darmowa dostawa — śr. 23.12 (Amazon.pl)</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 136,99 zł · darmowa dostawa śr. 23.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0DYJ5M8F6" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="109" data-name="Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml">
+            <div class="card-photo">
+              <img src="images/zakupy/02-creano-zestaw-6-kwitnacych-herbat.jpg" alt="Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa pon. 21.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 109,00 zł · darmowa dostawa pon. 21.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0035G9SG8" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="130.36" data-name="DIBYS Zestaw Garncarski dla dorosłych (glina samoutwardzalna, narzędzia, farby)">
+            <div class="card-photo">
+              <img src="images/zakupy/09-dibys-zestaw-garncarski.jpg" alt="DIBYS Zestaw Garncarski dla dorosłych (glina samoutwardzalna, narzędzia, farby)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>DIBYS Zestaw Garncarski dla dorosłych (glina samoutwardzalna, narzędzia, farby)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 130,36 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0CPD27KH3" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="135" data-name="Drewniany Rummikub Travel w etui — gra planszowa dla 4 osób">
+            <div class="card-photo">
+              <img src="images/zakupy/29-drewniany-rummikub-travel.jpg" alt="Drewniany Rummikub Travel w etui — gra planszowa dla 4 osób" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Drewniany Rummikub Travel w etui — gra planszowa dla 4 osób</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 135,00 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/19059103195" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="129" data-name="Elektryczna kawiarka espresso 300 ml (6 filiżanek)">
+            <div class="card-photo">
+              <img src="images/zakupy/30-elektryczna-kawiarka-espresso-300.jpg" alt="Elektryczna kawiarka espresso 300 ml (6 filiżanek)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Elektryczna kawiarka espresso 300 ml (6 filiżanek)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 129,00 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/18080551215" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="90.94" data-name="Elektryczny korkociąg do wina — zestaw prezentowy">
+            <div class="card-photo">
+              <img src="images/zakupy/10-elektryczny-korkociag-do-wina.jpg" alt="Elektryczny korkociąg do wina — zestaw prezentowy" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Elektryczny korkociąg do wina — zestaw prezentowy</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 90,94 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B01MQVM695" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="139.9" data-name="Elektryczny młynek ostrzowy do kawy 200 W (50 g, z blokadą)">
+            <div class="card-photo">
+              <img src="images/zakupy/31-elektryczny-mlynek-ostrzowy.jpg" alt="Elektryczny młynek ostrzowy do kawy 200 W (50 g, z blokadą)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Elektryczny młynek ostrzowy do kawy 200 W (50 g, z blokadą)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa śr. 23.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 139,90 zł · przewidywana dostawa śr. 23.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/19090403662" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="118.95" data-name="GuKKK Mini drukarka termiczna Bluetooth z 13 rolkami papieru">
+            <div class="card-photo">
+              <img src="images/zakupy/11-gukkk-mini-drukarka-termiczna.jpg" alt="GuKKK Mini drukarka termiczna Bluetooth z 13 rolkami papieru" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>GuKKK Mini drukarka termiczna Bluetooth z 13 rolkami papieru</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa śr. 23.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 118,95 zł · darmowa dostawa śr. 23.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0CDCDLQG2" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="118.87" data-name="HUAWEI FreeBuds SE 3 (czarne) — słuchawki bezprzewodowe">
+            <div class="card-photo">
+              <img src="images/zakupy/32-huawei-freebuds-se-3.jpg" alt="HUAWEI FreeBuds SE 3 (czarne) — słuchawki bezprzewodowe" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>HUAWEI FreeBuds SE 3 (czarne) — słuchawki bezprzewodowe</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa pon. 21.12 (wybrane miasta)</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 118,87 zł · przewidywana dostawa pon. 21.12 (wybrane miasta) (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/18934125866" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="129.99" data-name="Idealife Szklarnia pokojowa — 6 mini szklarni z lampami LED do roślin i ziół">
+            <div class="card-photo">
+              <img src="images/zakupy/12-idealife-szklarnia-pokojowa.jpg" alt="Idealife Szklarnia pokojowa — 6 mini szklarni z lampami LED do roślin i ziół" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Idealife Szklarnia pokojowa — 6 mini szklarni z lampami LED do roślin i ziół</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 129,99 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0D1KBSLX8" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="129.99" data-name="Kambukka Etna Grip 500 ml Barely Beige — kubek termiczny">
+            <div class="card-photo">
+              <img src="images/zakupy/33-kambukka-etna-grip-500.jpg" alt="Kambukka Etna Grip 500 ml Barely Beige — kubek termiczny" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Kambukka Etna Grip 500 ml Barely Beige — kubek termiczny</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 129,99 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/17713498669" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="94.99" data-name="Kosz prezentowy z herbatą i konfiturą (box upominkowy)">
+            <div class="card-photo">
+              <img src="images/zakupy/34-kosz-prezentowy-herbata-konfitura.jpg" alt="Kosz prezentowy z herbatą i konfiturą (box upominkowy)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Kosz prezentowy z herbatą i konfiturą (box upominkowy)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa śr. 23.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 94,99 zł · przewidywana dostawa śr. 23.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/18339148957" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="119" data-name="Krosno Avant-Garde — komplet 6 kieliszków do wina białego">
+            <div class="card-photo">
+              <img src="images/zakupy/35-krosno-avant-garde-kieliszki.jpg" alt="Krosno Avant-Garde — komplet 6 kieliszków do wina białego" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Krosno Avant-Garde — komplet 6 kieliszków do wina białego</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 119,00 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/8291608799" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="131.7" data-name="LEGO Botanicals Bukiet kwiatów 11507">
+            <div class="card-photo">
+              <img src="images/zakupy/03-lego-botanicals-bukiet-kwiatow-11507.jpg" alt="LEGO Botanicals Bukiet kwiatów 11507" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>LEGO Botanicals Bukiet kwiatów 11507</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa pon. 21.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 131,70 zł · darmowa dostawa pon. 21.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0GGSRL31C" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="129" data-name="Lexon Mina Mini — bezprzewodowa lampka LED USB-C">
+            <div class="card-photo">
+              <img src="images/zakupy/36-lexon-mina-mini.jpg" alt="Lexon Mina Mini — bezprzewodowa lampka LED USB-C" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Lexon Mina Mini — bezprzewodowa lampka LED USB-C</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 129,00 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/19081149050" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="97.95" data-name="Mattel Scrabble — klasyczna gra planszowa słowna">
+            <div class="card-photo">
+              <img src="images/zakupy/37-mattel-scrabble.jpg" alt="Mattel Scrabble — klasyczna gra planszowa słowna" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Mattel Scrabble — klasyczna gra planszowa słowna</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 97,95 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/19117616737" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="104.49" data-name="MERTTURM Projektor Nocy Oceanu i Galaktyki (lampka nocna z projektorem gwiazd)">
+            <div class="card-photo">
+              <img src="images/zakupy/13-mertturm-projektor-nocy.jpg" alt="MERTTURM Projektor Nocy Oceanu i Galaktyki (lampka nocna z projektorem gwiazd)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>MERTTURM Projektor Nocy Oceanu i Galaktyki (lampka nocna z projektorem gwiazd)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 104,49 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0HC5WDG22" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="109.9" data-name="Monnari — mały rozkładany portfel damski z suwakiem i biglem">
+            <div class="card-photo">
+              <img src="images/zakupy/38-monnari-portfel-damski.jpg" alt="Monnari — mały rozkładany portfel damski z suwakiem i biglem" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Monnari — mały rozkładany portfel damski z suwakiem i biglem</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 109,90 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/19129805115" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="99.99" data-name="Naszyjnik pozłacany Drzewko Szczęścia (srebro 925)">
+            <div class="card-photo">
+              <img src="images/zakupy/39-naszyjnik-drzewko-szczescia.jpg" alt="Naszyjnik pozłacany Drzewko Szczęścia (srebro 925)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Naszyjnik pozłacany Drzewko Szczęścia (srebro 925)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 99,99 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/18934825415" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="96.9" data-name="Naszyjnik srebrny damski z kolibrem i literką (celebrytka, srebro 925)">
+            <div class="card-photo">
+              <img src="images/zakupy/40-naszyjnik-koliber-literka.jpg" alt="Naszyjnik srebrny damski z kolibrem i literką (celebrytka, srebro 925)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Naszyjnik srebrny damski z kolibrem i literką (celebrytka, srebro 925)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 96,90 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/11799685588" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="115.97" data-name="Owala FreeSip 710 ml">
+            <div class="card-photo">
+              <img src="images/zakupy/04-owala-freesip-710-ml.jpg" alt="Owala FreeSip 710 ml" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Owala FreeSip 710 ml</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa pon. 21.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 115,97 zł · darmowa dostawa pon. 21.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0C59BYVTQ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="89.99" data-name="Personalizowany biały album na zdjęcia „Pamiętnik wspomnień”">
+            <div class="card-photo">
+              <img src="images/zakupy/41-personalizowany-album-zdjecia.jpg" alt="Personalizowany biały album na zdjęcia „Pamiętnik wspomnień”" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Personalizowany biały album na zdjęcia „Pamiętnik wspomnień”</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 89,99 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/17656188291" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="127.05" data-name="Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)">
+            <div class="card-photo">
+              <img src="images/zakupy/05-poligino-jedwabna-poszewka.jpg" alt="Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa śr. 23.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 127,05 zł · darmowa dostawa śr. 23.12 (Amazon.pl)</p>
             <div class="cta-row">
               <a class="cta" href="https://www.amazon.pl/dp/B0DBKQ2Q7K" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
             </div>
           </article>
 
-          <article class="gift-card" data-tags="">
+          <article class="gift-card" data-store="Amazon.pl" data-price="103.99" data-name="Rebel Dixit (edycja polska) — ilustrowana gra planszowa">
+            <div class="card-photo">
+              <img src="images/zakupy/14-rebel-dixit.jpg" alt="Rebel Dixit (edycja polska) — ilustrowana gra planszowa" width="480" height="320" decoding="async">
+            </div>
             <div class="gift-head">
-              <h3>RITUALS The Ritual of Sakura zestaw prezentowy S</h3>
-              <p class="place">Amazon.pl</p>
+              <h3>Rebel Dixit (edycja polska) — ilustrowana gra planszowa</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
             </div>
             <div class="tags">
-              <span class="tag">Darmowa dostawa</span>
-              <span class="tag">22–23.12</span>
+              <span class="tag">darmowa dostawa śr. 23.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
             </div>
-            <p>Zestaw prezentowy S z linii RITUALS The Ritual of Sakura.</p>
-            <p class="prices"><strong>Cena i dostawa</strong> 138,49 zł · darmowa dostawa — 22–23.12 (Amazon.pl)</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 103,99 zł · darmowa dostawa śr. 23.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B09J19HZ3C" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="89.98" data-name="Rebel Tajniacy: Bez cenzury — gra imprezowa (4–8 osób)">
+            <div class="card-photo">
+              <img src="images/zakupy/42-rebel-tajniacy-bez-cenzury.jpg" alt="Rebel Tajniacy: Bez cenzury — gra imprezowa (4–8 osób)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Rebel Tajniacy: Bez cenzury — gra imprezowa (4–8 osób)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa śr. 23.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 89,98 zł · przewidywana dostawa śr. 23.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/15046736861" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="139" data-name="Redmi Buds 6 (białe) — słuchawki bezprzewodowe douszne">
+            <div class="card-photo">
+              <img src="images/zakupy/43-redmi-buds-6.jpg" alt="Redmi Buds 6 (białe) — słuchawki bezprzewodowe douszne" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Redmi Buds 6 (białe) — słuchawki bezprzewodowe douszne</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 139,00 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/17260584179" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="138.49" data-name="RITUALS The Ritual of Sakura zestaw prezentowy S">
+            <div class="card-photo">
+              <img src="images/zakupy/06-rituals-ritual-of-sakura-zestaw-s.jpg" alt="RITUALS The Ritual of Sakura zestaw prezentowy S" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>RITUALS The Ritual of Sakura zestaw prezentowy S</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa 22–23.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 138,49 zł · darmowa dostawa 22–23.12 (Amazon.pl)</p>
             <div class="cta-row">
               <a class="cta" href="https://www.amazon.pl/dp/B0FTZ7XR8Z" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
             </div>
           </article>
 
-          <article class="gift-card" data-tags="dostawa-21">
+          <article class="gift-card" data-store="Amazon.pl" data-price="148.28" data-name="Rolife Silent Corner Study Book Nook (miniaturowy zestaw DIY z podświetleniem LED)">
+            <div class="card-photo">
+              <img src="images/zakupy/15-rolife-silent-corner-study.jpg" alt="Rolife Silent Corner Study Book Nook (miniaturowy zestaw DIY z podświetleniem LED)" width="480" height="320" decoding="async">
+            </div>
             <div class="gift-head">
-              <h3>Bonus: LEGO Botanicals Bukiet kwiatów 11507</h3>
-              <p class="place">Amazon.pl</p>
+              <h3>Rolife Silent Corner Study Book Nook (miniaturowy zestaw DIY z podświetleniem LED)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
             </div>
             <div class="tags">
-              <span class="tag bonus">Bonus</span>
-              <span class="tag">Darmowa dostawa</span>
-              <span class="tag">pon. 21.12</span>
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              
             </div>
-            <p>Bonusowy zestaw LEGO Botanicals Bukiet kwiatów 11507.</p>
-            <p class="prices"><strong>Cena i dostawa</strong> 131,70 zł · darmowa dostawa — pon. 21.12 (Amazon.pl)</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 148,28 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
             <div class="cta-row">
-              <a class="cta" href="https://www.amazon.pl/dp/B0GGSRL31C" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+              <a class="cta" href="https://www.amazon.pl/dp/B0F98DCKB3" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="110.6" data-name="Sacebeleu Przytulny koc-bluza oversize z kapturem Sherpa">
+            <div class="card-photo">
+              <img src="images/zakupy/16-sacebeleu-koc-bluza.jpg" alt="Sacebeleu Przytulny koc-bluza oversize z kapturem Sherpa" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Sacebeleu Przytulny koc-bluza oversize z kapturem Sherpa</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 110,60 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B09KBX482T" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="139.99" data-name="SALKING Dyfuzor zapachowy i lampa solna 2 w 1 z efektem płomienia">
+            <div class="card-photo">
+              <img src="images/zakupy/17-salking-dyfuzor-lampa-solna.jpg" alt="SALKING Dyfuzor zapachowy i lampa solna 2 w 1 z efektem płomienia" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>SALKING Dyfuzor zapachowy i lampa solna 2 w 1 z efektem płomienia</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa śr. 23.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 139,99 zł · darmowa dostawa śr. 23.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0BGLTHBV6" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="129.99" data-name="Shaevle Kalimba 17 klawiszy (mahoniowa ze stojakiem, młoteczkiem i śpiewnikiem)">
+            <div class="card-photo">
+              <img src="images/zakupy/18-shaevle-kalimba-17.jpg" alt="Shaevle Kalimba 17 klawiszy (mahoniowa ze stojakiem, młoteczkiem i śpiewnikiem)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Shaevle Kalimba 17 klawiszy (mahoniowa ze stojakiem, młoteczkiem i śpiewnikiem)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa śr. 23.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 129,99 zł · darmowa dostawa śr. 23.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0H38K2JRZ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="107.99" data-name="SIMPLETASTE Elektryczny spieniacz do mleka 4 w 1 (na gorąco i na zimno)">
+            <div class="card-photo">
+              <img src="images/zakupy/19-simpletaste-spieniacz-do-mleka.jpg" alt="SIMPLETASTE Elektryczny spieniacz do mleka 4 w 1 (na gorąco i na zimno)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>SIMPLETASTE Elektryczny spieniacz do mleka 4 w 1 (na gorąco i na zimno)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 107,99 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0F65VTWLG" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="133.99" data-name="SONGMICS Szkatułka na biżuterię BRIDIE (4 szuflady, skóra PU)">
+            <div class="card-photo">
+              <img src="images/zakupy/20-songmics-szkatulka-bridie.jpg" alt="SONGMICS Szkatułka na biżuterię BRIDIE (4 szuflady, skóra PU)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>SONGMICS Szkatułka na biżuterię BRIDIE (4 szuflady, skóra PU)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 133,99 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0FNMTDNJ2" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="124.1" data-name="Sony SRS-XB100 — przenośny, wodoodporny głośnik Bluetooth">
+            <div class="card-photo">
+              <img src="images/zakupy/21-sony-srs-xb100.jpg" alt="Sony SRS-XB100 — przenośny, wodoodporny głośnik Bluetooth" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Sony SRS-XB100 — przenośny, wodoodporny głośnik Bluetooth</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 124,10 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0CCYFM3DT" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="149.99" data-name="Srebrna bransoletka tenisowa z cyrkoniami (srebro 925, regulowana)">
+            <div class="card-photo">
+              <img src="images/zakupy/44-srebrna-bransoletka-tenisowa.jpg" alt="Srebrna bransoletka tenisowa z cyrkoniami (srebro 925, regulowana)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Srebrna bransoletka tenisowa z cyrkoniami (srebro 925, regulowana)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 149,99 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/18744297033" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="85.95" data-name="Tavira — dwustronna narzuta / pled na łóżko 220×240 cm + 2 poszewki (niebieska)">
+            <div class="card-photo">
+              <img src="images/zakupy/45-tavira-narzuta-pled.jpg" alt="Tavira — dwustronna narzuta / pled na łóżko 220×240 cm + 2 poszewki (niebieska)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Tavira — dwustronna narzuta / pled na łóżko 220×240 cm + 2 poszewki (niebieska)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 85,95 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/17981254507" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="107.01" data-name="UGEARS Puzzle 3D Złoty Znicz (drewniany model mechaniczny, 120 elementów)">
+            <div class="card-photo">
+              <img src="images/zakupy/22-ugears-puzzle-3d-zloty-znicz.jpg" alt="UGEARS Puzzle 3D Złoty Znicz (drewniany model mechaniczny, 120 elementów)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>UGEARS Puzzle 3D Złoty Znicz (drewniany model mechaniczny, 120 elementów)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 107,01 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0D4R53HV4" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="118.67" data-name="Victorinox Swiss Card Classic (10 funkcji, czerwony transparentny)">
+            <div class="card-photo">
+              <img src="images/zakupy/23-victorinox-swiss-card-classic.jpg" alt="Victorinox Swiss Card Classic (10 funkcji, czerwony transparentny)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Victorinox Swiss Card Classic (10 funkcji, czerwony transparentny)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 118,67 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B001U572AA" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="129.41" data-name="Wooden.City Tesseract Escape Room — drewniane puzzle 3D łamigłówka">
+            <div class="card-photo">
+              <img src="images/zakupy/46-wooden-city-tesseract.jpg" alt="Wooden.City Tesseract Escape Room — drewniane puzzle 3D łamigłówka" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Wooden.City Tesseract Escape Room — drewniane puzzle 3D łamigłówka</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 129,41 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/17873503894" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="99.55" data-name="WoodWick Świeca zapachowa Ellipse Kryształowy imbir z trzaskającym drewnianym knotem">
+            <div class="card-photo">
+              <img src="images/zakupy/24-woodwick-swieca-ellipse-imbir.jpg" alt="WoodWick Świeca zapachowa Ellipse Kryształowy imbir z trzaskającym drewnianym knotem" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>WoodWick Świeca zapachowa Ellipse Kryształowy imbir z trzaskającym drewnianym knotem</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 99,55 zł · darmowa dostawa wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0H3QLFH3F" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="108.47" data-name="WoodWick Tempest — duża świeca sojowa zapachowa z drewnianym knotem">
+            <div class="card-photo">
+              <img src="images/zakupy/47-woodwick-tempest.jpg" alt="WoodWick Tempest — duża świeca sojowa zapachowa z drewnianym knotem" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>WoodWick Tempest — duża świeca sojowa zapachowa z drewnianym knotem</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 108,47 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/15031092788" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="113.8" data-name="Yankee Candle Signature Shimmering Christmas Tree — duża świeca zapachowa">
+            <div class="card-photo">
+              <img src="images/zakupy/48-yankee-candle-shimmering-christmas-tree.jpg" alt="Yankee Candle Signature Shimmering Christmas Tree — duża świeca zapachowa" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Yankee Candle Signature Shimmering Christmas Tree — duża świeca zapachowa</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 113,80 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/18078530070" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Amazon.pl" data-price="120" data-name="Zestaw DIY do robienia świec sojowych (pojemnik do topienia wosku 1,8 l + 460 g wosku)">
+            <div class="card-photo">
+              <img src="images/zakupy/25-zestaw-diy-swiece-sojowe.jpg" alt="Zestaw DIY do robienia świec sojowych (pojemnik do topienia wosku 1,8 l + 460 g wosku)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Zestaw DIY do robienia świec sojowych (pojemnik do topienia wosku 1,8 l + 460 g wosku)</h3>
+              <span class="store-badge amazon">Amazon.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag">darmowa dostawa śr. 23.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 120,00 zł · darmowa dostawa śr. 23.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0GX346GZ9" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="139.99" data-name="Zestaw do robienia świec sojowych DIY 47w1 XXL (prezentowy)">
+            <div class="card-photo">
+              <img src="images/zakupy/49-zestaw-swiece-sojowe-47w1.jpg" alt="Zestaw do robienia świec sojowych DIY 47w1 XXL (prezentowy)" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Zestaw do robienia świec sojowych DIY 47w1 XXL (prezentowy)</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 139,99 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/19015697061" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-store="Allegro" data-price="109.7" data-name="Zestaw do wina — korkociąg, nalewak i akcesoria barmańskie">
+            <div class="card-photo">
+              <img src="images/zakupy/50-zestaw-do-wina-korkociag.jpg" alt="Zestaw do wina — korkociąg, nalewak i akcesoria barmańskie" width="480" height="320" decoding="async">
+            </div>
+            <div class="gift-head">
+              <h3>Zestaw do wina — korkociąg, nalewak i akcesoria barmańskie</h3>
+              <span class="store-badge allegro">Allegro</span>
+            </div>
+            <div class="tags">
+              <span class="tag">przewidywana dostawa wt. 22.12</span>
+              <span class="tag bonus">Poniżej 120 zł</span>
+            </div>
+            <p class="prices"><strong>Cena i dostawa</strong> 109,70 zł · przewidywana dostawa wt. 22.12 (Allegro)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://allegro.pl/oferta/18736383264" target="_blank" rel="noopener noreferrer">Zobacz na Allegro</a>
             </div>
           </article>
         </div>
@@ -677,33 +2148,62 @@
     </main>
 
     <footer>
-      <p>Ceny i terminy dostawy według zweryfikowanych ofert Amazon.pl. Przed zakupem sprawdź aktualną cenę i dostępność na stronie produktu.</p>
+      <p>Ceny i terminy dostawy według zweryfikowanych ofert Amazon.pl i Allegro. Przed zakupem sprawdź aktualną cenę i dostępność na stronie produktu.</p>
     </footer>
   </div>
   <script>
     (function () {
       var buttons = document.querySelectorAll(".filter-btn");
+      var rows = document.querySelectorAll(".gift-row");
       var cards = document.querySelectorAll(".gift-card");
-      var empty = document.getElementById("empty-filter");
+      var emptyCards = document.getElementById("empty-filter");
+      var emptyTable = document.getElementById("empty-table");
+      var countEl = document.getElementById("visible-count");
+      var searchInput = document.getElementById("search-input");
+      var currentFilter = "all";
 
-      function applyFilter(filter) {
+      function matchesFilter(el, filter) {
+        var store = el.getAttribute("data-store");
+        var price = parseFloat(el.getAttribute("data-price"));
+        if (filter === "amazon") return store === "Amazon.pl";
+        if (filter === "allegro") return store === "Allegro";
+        if (filter === "under120") return price < 120;
+        return true;
+      }
+
+      function matchesSearch(el, query) {
+        if (!query) return true;
+        var name = (el.getAttribute("data-name") || "").toLocaleLowerCase("pl");
+        return name.indexOf(query) !== -1;
+      }
+
+      function applyFilter() {
+        var query = (searchInput.value || "").trim().toLocaleLowerCase("pl");
         var visible = 0;
-        cards.forEach(function (card) {
-          var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
-          var show = filter === "all" || tags.indexOf(filter) !== -1;
-          card.classList.toggle("is-hidden", !show);
+        rows.forEach(function (row) {
+          var show = matchesFilter(row, currentFilter) && matchesSearch(row, query);
+          row.classList.toggle("is-hidden", !show);
           if (show) visible += 1;
         });
-        empty.classList.toggle("is-visible", visible === 0);
+        cards.forEach(function (card) {
+          var show = matchesFilter(card, currentFilter) && matchesSearch(card, query);
+          card.classList.toggle("is-hidden", !show);
+        });
+        emptyCards.classList.toggle("is-visible", visible === 0);
+        emptyTable.classList.toggle("is-visible", visible === 0);
+        countEl.textContent = "Widoczne: " + visible + " z 50";
       }
 
       buttons.forEach(function (button) {
         button.addEventListener("click", function () {
           buttons.forEach(function (other) { other.classList.remove("is-active"); });
           button.classList.add("is-active");
-          applyFilter(button.getAttribute("data-filter"));
+          currentFilter = button.getAttribute("data-filter");
+          applyFilter();
         });
       });
+
+      searchInput.addEventListener("input", applyFilter);
     })();
   </script>
 </body>
