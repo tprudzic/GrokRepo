@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zakupy — Pomysły na prezent dla siostry: budżet do ok. 150 zł, darmowa dostawa przed Świętami (do 23 grudnia 2026) na Amazon.pl.">
+  <title>Zakupy — Pomysły na prezent dla siostry</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316a34a'/></svg>">
+  <style>
+    :root {
+      --bg: #07090c;
+      --panel: rgba(16, 21, 28, 0.92);
+      --panel-solid: #10151c;
+      --panel-2: #171e28;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f7fb;
+      --muted: #9aa6b5;
+      --faint: #7d8a99;
+      --accent: #34d399;
+      --accent-2: #6ee7b7;
+      --gold: #f5d76e;
+      --gold-soft: rgba(245, 215, 110, 0.12);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --green: #16a34a;
+      --green-2: #22c55e;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background:
+        radial-gradient(980px 460px at 12% -8%, rgba(251, 113, 133, 0.14), transparent 58%),
+        radial-gradient(820px 420px at 92% 8%, rgba(52, 211, 153, 0.14), transparent 55%),
+        radial-gradient(700px 380px at 50% 100%, rgba(245, 215, 110, 0.08), transparent 50%),
+        var(--bg);
+    }
+
+    a { color: var(--accent-2); text-underline-offset: 0.18em; }
+    a:hover { color: #d1fae5; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.2rem;
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back:hover { color: var(--text); }
+
+    .hero {
+      padding: 0.4rem 0 1.4rem;
+    }
+
+    .eyebrow {
+      margin: 0.55rem 0 0.7rem;
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 5.4vw, 3.15rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .lede {
+      max-width: 44rem;
+      margin: 0.95rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.3rem;
+      padding: 0.3rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    main { padding-bottom: 2.6rem; }
+
+    section {
+      margin-top: 1.15rem;
+      padding: 1.3rem 1.15rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .section-kicker {
+      margin: 0 0 0.35rem;
+      color: var(--faint);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .summary-card {
+      padding: 1rem 1rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-2);
+    }
+
+    .summary-card h3 {
+      margin-bottom: 0.45rem;
+      color: var(--accent-2);
+      font-size: 1.02rem;
+    }
+
+    .summary-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.7rem;
+    }
+
+    .stat {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.9rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #fef3c7;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.15rem;
+      padding: 0.28rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: #121820;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.is-active {
+      border-color: var(--accent);
+      background: rgba(52, 211, 153, 0.16);
+      color: #ecfdf5;
+    }
+
+    .compare {
+      overflow-x: auto;
+      margin: 0 0 0.2rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-solid);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #151c26;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    td.gift-name { font-weight: 700; }
+
+    td.price {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .yes { color: var(--accent-2); font-weight: 700; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .gift-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.05rem 1.05rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-2);
+    }
+
+    .gift-card.is-hidden { display: none; }
+
+    .gift-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .place {
+      margin: 0;
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.7rem;
+      padding: 0.1rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tag.bonus {
+      background: var(--rose-soft);
+      color: #fecdd3;
+    }
+
+    .gift-card p {
+      margin: 0 0 0.7rem;
+      color: var(--muted);
+    }
+
+    .prices {
+      margin: auto 0 0.9rem;
+      padding: 0.75rem 0.85rem;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      background: rgba(245, 215, 110, 0.08);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .prices strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--gold);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.45rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .cta:hover {
+      background: var(--green-2);
+      color: #fff;
+    }
+
+    .empty-filter {
+      display: none;
+      margin: 0.8rem 0 0;
+      color: var(--muted);
+    }
+
+    .empty-filter.is-visible { display: block; }
+
+    footer {
+      padding: 0 0 2.2rem;
+    }
+
+    footer p {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .summary-grid,
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 1.25rem)); }
+      section { padding: 1.05rem 0.85rem 0.95rem; }
+      .compare { overflow: visible; border: 0; background: transparent; }
+      table { min-width: 0; }
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      table, tbody, tr, td { display: block; }
+      tbody tr {
+        margin: 0 0 0.6rem;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #141b24;
+      }
+      td {
+        display: grid;
+        grid-template-columns: minmax(8.4rem, 42%) 1fr;
+        gap: 0.55rem;
+        padding: 0.16rem 0;
+        border: 0;
+      }
+      td::before {
+        color: var(--faint);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      td:nth-child(1)::before { content: "Prezent"; }
+      td:nth-child(2)::before { content: "Cena"; }
+      td:nth-child(3)::before { content: "Dostawa"; }
+      td:nth-child(4)::before { content: "Amazon.pl"; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Powrót na stronę główną</a>
+    <header class="hero">
+      <p class="eyebrow">Święta 2026 · Amazon.pl</p>
+      <h1>Zakupy — Pomysły na prezent dla siostry</h1>
+      <p class="lede">Budżet do ok. 150 zł i darmowa dostawa przed Świętami (do 23 grudnia 2026) na Amazon.pl. Sześć zweryfikowanych ofert z dokładną ceną, terminem dostawy i bezpośrednim linkiem.</p>
+      <nav class="nav" aria-label="Na tej stronie">
+        <a href="#podsumowanie">Podsumowanie</a>
+        <a href="#porownanie">Porównanie</a>
+        <a href="#prezenty">Prezenty</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="podsumowanie" aria-labelledby="podsumowanie-heading">
+        <p class="section-kicker">01 — Szybki przegląd</p>
+        <h2 id="podsumowanie-heading">Budżet, dostawa i zakres cen</h2>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Budżet</h3>
+            <div class="stat-row">
+              <span class="stat">do ok. 150 zł</span>
+              <span class="stat">109–139 zł</span>
+            </div>
+            <p>Wszystkie sześć ofert mieści się w budżecie do ok. 150 zł. Najtańsza kosztuje 109,00 zł, najdroższa 138,49 zł.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Dostawa przed Świętami</h3>
+            <div class="stat-row">
+              <span class="stat">do 23.12.2026</span>
+              <span class="stat">darmowa dostawa</span>
+            </div>
+            <p>Każda oferta ma darmową dostawę na Amazon.pl z terminem najpóźniej 23 grudnia 2026.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Sześć kart</h3>
+            <div class="stat-row">
+              <span class="stat">5 pomysłów</span>
+              <span class="stat">1 bonus LEGO</span>
+            </div>
+            <p>Pięć prezentów plus bonusowy bukiet LEGO Botanicals. Filtruj karty poniżej albo zeskanuj tabelę porównawczą.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="porownanie" aria-labelledby="porownanie-heading">
+        <p class="section-kicker">02 — Porównanie</p>
+        <h2 id="porownanie-heading">Ceny i terminy dostawy</h2>
+        <p class="lede" style="margin-top:0">Filtruj karty: wszystkie oferty, dostawa w poniedziałek 21.12 albo cena poniżej 120 zł.</p>
+        <div class="filter-bar" role="toolbar" aria-label="Filtr prezentów">
+          <button type="button" class="filter-btn is-active" data-filter="all">Wszystkie</button>
+          <button type="button" class="filter-btn" data-filter="dostawa-21">Dostawa 21.12</button>
+          <button type="button" class="filter-btn" data-filter="ponizej-120">Poniżej 120 zł</button>
+        </div>
+        <div class="compare" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Prezent</th>
+                <th scope="col">Cena</th>
+                <th scope="col">Dostawa</th>
+                <th scope="col">Amazon.pl</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="gift-name">Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml</td>
+                <td class="price">109,00 zł</td>
+                <td>pon. 21.12</td>
+                <td class="yes">Darmowa dostawa</td>
+              </tr>
+              <tr>
+                <td class="gift-name">Owala FreeSip 710 ml</td>
+                <td class="price">115,97 zł</td>
+                <td>pon. 21.12</td>
+                <td class="yes">Darmowa dostawa</td>
+              </tr>
+              <tr>
+                <td class="gift-name">BLOOMORA zestaw do matchy (7 elementów)</td>
+                <td class="price">114,00 zł</td>
+                <td>wt. 22.12</td>
+                <td class="yes">Darmowa dostawa</td>
+              </tr>
+              <tr>
+                <td class="gift-name">Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)</td>
+                <td class="price">127,05 zł</td>
+                <td>śr. 23.12</td>
+                <td class="yes">Darmowa dostawa</td>
+              </tr>
+              <tr>
+                <td class="gift-name">RITUALS The Ritual of Sakura zestaw prezentowy S</td>
+                <td class="price">138,49 zł</td>
+                <td>22–23.12</td>
+                <td class="yes">Darmowa dostawa</td>
+              </tr>
+              <tr>
+                <td class="gift-name">Bonus: LEGO Botanicals Bukiet kwiatów 11507</td>
+                <td class="price">131,70 zł</td>
+                <td>pon. 21.12</td>
+                <td class="yes">Darmowa dostawa</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="prezenty" aria-labelledby="prezenty-heading">
+        <p class="section-kicker">03 — Oferty</p>
+        <h2 id="prezenty-heading">6 kart prezentowych na Amazon.pl</h2>
+        <div class="cards">
+          <article class="gift-card" data-tags="dostawa-21 ponizej-120">
+            <div class="gift-head">
+              <h3>Creano zestaw 6 kwitnących herbat + szklany dzbanek 500 ml</h3>
+              <p class="place">Amazon.pl</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Darmowa dostawa</span>
+              <span class="tag">pon. 21.12</span>
+              <span class="tag">Poniżej 120 zł</span>
+            </div>
+            <p>Zestaw 6 kwitnących herbat ze szklanym dzbankiem 500 ml.</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 109,00 zł · darmowa dostawa — pon. 21.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0035G9SG8" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-tags="dostawa-21 ponizej-120">
+            <div class="gift-head">
+              <h3>Owala FreeSip 710 ml</h3>
+              <p class="place">Amazon.pl</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Darmowa dostawa</span>
+              <span class="tag">pon. 21.12</span>
+              <span class="tag">Poniżej 120 zł</span>
+            </div>
+            <p>Butelka Owala FreeSip o pojemności 710 ml.</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 115,97 zł · darmowa dostawa — pon. 21.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0C59BYVTQ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-tags="ponizej-120">
+            <div class="gift-head">
+              <h3>BLOOMORA zestaw do matchy (7 elementów)</h3>
+              <p class="place">Amazon.pl</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Darmowa dostawa</span>
+              <span class="tag">wt. 22.12</span>
+              <span class="tag">Poniżej 120 zł</span>
+            </div>
+            <p>Zestaw do matchy BLOOMORA złożony z 7 elementów.</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 114,00 zł · darmowa dostawa — wt. 22.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0FRGKZ2JZ" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-tags="">
+            <div class="gift-head">
+              <h3>Poligino jedwabna poszewka na poduszkę (22 momme, 50×70 cm, Champagne)</h3>
+              <p class="place">Amazon.pl</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Darmowa dostawa</span>
+              <span class="tag">śr. 23.12</span>
+            </div>
+            <p>Jedwabna poszewka Poligino: 22 momme, wymiar 50×70 cm, kolor Champagne.</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 127,05 zł · darmowa dostawa — śr. 23.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0DBKQ2Q7K" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-tags="">
+            <div class="gift-head">
+              <h3>RITUALS The Ritual of Sakura zestaw prezentowy S</h3>
+              <p class="place">Amazon.pl</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Darmowa dostawa</span>
+              <span class="tag">22–23.12</span>
+            </div>
+            <p>Zestaw prezentowy S z linii RITUALS The Ritual of Sakura.</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 138,49 zł · darmowa dostawa — 22–23.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0FTZ7XR8Z" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+
+          <article class="gift-card" data-tags="dostawa-21">
+            <div class="gift-head">
+              <h3>Bonus: LEGO Botanicals Bukiet kwiatów 11507</h3>
+              <p class="place">Amazon.pl</p>
+            </div>
+            <div class="tags">
+              <span class="tag bonus">Bonus</span>
+              <span class="tag">Darmowa dostawa</span>
+              <span class="tag">pon. 21.12</span>
+            </div>
+            <p>Bonusowy zestaw LEGO Botanicals Bukiet kwiatów 11507.</p>
+            <p class="prices"><strong>Cena i dostawa</strong> 131,70 zł · darmowa dostawa — pon. 21.12 (Amazon.pl)</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.amazon.pl/dp/B0GGSRL31C" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
+            </div>
+          </article>
+        </div>
+        <p class="empty-filter" id="empty-filter">Brak prezentów dla wybranego filtra.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ceny i terminy dostawy według zweryfikowanych ofert Amazon.pl. Przed zakupem sprawdź aktualną cenę i dostępność na stronie produktu.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll(".filter-btn");
+      var cards = document.querySelectorAll(".gift-card");
+      var empty = document.getElementById("empty-filter");
+
+      function applyFilter(filter) {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+          var show = filter === "all" || tags.indexOf(filter) !== -1;
+          card.classList.toggle("is-hidden", !show);
+          if (show) visible += 1;
+        });
+        empty.classList.toggle("is-visible", visible === 0);
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          buttons.forEach(function (other) { other.classList.remove("is-active"); });
+          button.classList.add("is-active");
+          applyFilter(button.getAttribute("data-filter"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
