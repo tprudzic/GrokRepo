@@ -535,8 +535,118 @@
       tr.bronze { border-left: 3px solid var(--bronze); }
     }
 
+    #drivers table tbody tr {
+      cursor: pointer;
+    }
+
+    #drivers table tbody tr:hover td,
+    #drivers table tbody tr:focus-visible td,
+    #drivers table tbody tr.is-previewing td {
+      background: rgba(225, 6, 0, 0.12);
+    }
+
+    #drivers table tbody tr:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: -2px;
+    }
+
+    .driver-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 0.85rem;
+      width: min(328px, calc(100vw - 24px));
+      padding: 0.72rem;
+      border: 1px solid rgba(225, 6, 0, 0.5);
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(225, 6, 0, 0.18), rgba(10, 10, 12, 0.97)),
+        #101012;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 8px, 0) scale(0.96);
+      transform-origin: top left;
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+
+    .driver-preview.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .driver-preview-photo {
+      overflow: hidden;
+      width: 118px;
+      height: 148px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: #1a1a1e;
+    }
+
+    .driver-preview-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .driver-preview-kicker {
+      margin: 0.1rem 0 0;
+      color: var(--red);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .driver-preview-name {
+      margin: 0.28rem 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .driver-preview-team,
+    .driver-preview-points {
+      margin: 0.28rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .driver-preview-points {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      #drivers table tbody tr:hover td,
+      #drivers table tbody tr:focus-visible td,
+      #drivers table tbody tr.is-previewing td {
+        background: transparent;
+      }
+
+      #drivers table tbody tr:hover,
+      #drivers table tbody tr:focus-visible,
+      #drivers table tbody tr.is-previewing {
+        border-color: rgba(225, 6, 0, 0.55);
+        background: rgba(225, 6, 0, 0.1);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .driver-preview {
+        transition: none;
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -1074,6 +1184,192 @@
 
       render();
       setInterval(render, 1000);
+    })();
+  </script>
+  <aside id="driver-preview" class="driver-preview" hidden aria-hidden="true">
+    <div class="driver-preview-photo">
+      <img id="driver-preview-photo" alt="" width="118" height="148">
+    </div>
+    <div class="driver-preview-copy">
+      <p class="driver-preview-kicker" id="driver-preview-pos"></p>
+      <p class="driver-preview-name" id="driver-preview-name"></p>
+      <p class="driver-preview-team" id="driver-preview-team"></p>
+      <p class="driver-preview-points" id="driver-preview-points"></p>
+    </div>
+  </aside>
+  <script>
+    (function () {
+      var photos = {
+        "Kimi Antonelli": "images/drivers/kimi-antonelli.jpg",
+        "Max Verstappen": "images/drivers/max-verstappen.jpg",
+        "George Russell": "images/drivers/george-russell.jpg",
+        "Lando Norris": "images/drivers/lando-norris.jpg",
+        "Lewis Hamilton": "images/drivers/lewis-hamilton.jpg",
+        "Charles Leclerc": "images/drivers/charles-leclerc.jpg",
+        "Oscar Piastri": "images/drivers/oscar-piastri.jpg",
+        "Isack Hadjar": "images/drivers/isack-hadjar.jpg",
+        "Liam Lawson": "images/drivers/liam-lawson.jpg",
+        "Pierre Gasly": "images/drivers/pierre-gasly.jpg",
+        "Arvid Lindblad": "images/drivers/arvid-lindblad.jpg",
+        "Franco Colapinto": "images/drivers/franco-colapinto.jpg",
+        "Oliver Bearman": "images/drivers/oliver-bearman.jpg",
+        "Gabriel Bortoleto": "images/drivers/gabriel-bortoleto.jpg",
+        "Nico Hulkenberg": "images/drivers/nico-hulkenberg.jpg",
+        "Carlos Sainz": "images/drivers/carlos-sainz.jpg",
+        "Esteban Ocon": "images/drivers/esteban-ocon.jpg",
+        "Fernando Alonso": "images/drivers/fernando-alonso.jpg",
+        "Alexander Albon": "images/drivers/alexander-albon.jpg",
+        "Yuki Tsunoda": "images/drivers/yuki-tsunoda.jpg",
+        "Ryo Hirakawa": "images/drivers/ryo-hirakawa.jpg",
+        "Lance Stroll": "images/drivers/lance-stroll.jpg",
+        "Valtteri Bottas": "images/drivers/valtteri-bottas.jpg",
+        "Sergio Perez": "images/drivers/sergio-perez.jpg",
+        "Rafael Camara": "images/drivers/rafael-camara.jpg"
+      };
+
+      var table = document.querySelector("#drivers table");
+      var card = document.getElementById("driver-preview");
+      var photoEl = document.getElementById("driver-preview-photo");
+      var posEl = document.getElementById("driver-preview-pos");
+      var nameEl = document.getElementById("driver-preview-name");
+      var teamEl = document.getElementById("driver-preview-team");
+      var pointsEl = document.getElementById("driver-preview-points");
+      if (!table || !card || !photoEl) return;
+
+      var rows = table.querySelectorAll("tbody tr");
+      var activeRow = null;
+      var hideTimer = 0;
+      var lastPoint = { x: 24, y: 24 };
+
+      function textOf(row, selector) {
+        var cell = row.querySelector(selector);
+        return cell ? cell.textContent.trim() : "";
+      }
+
+      function decorate(row) {
+        var name = textOf(row, "td.driver");
+        row.setAttribute("tabindex", "0");
+        row.setAttribute("data-driver", name);
+        row.setAttribute("data-team", textOf(row, "td.team"));
+        row.setAttribute("data-pos", textOf(row, "td.pos"));
+        row.setAttribute("data-points", textOf(row, "td.points"));
+        row.setAttribute("data-photo", photos[name] || "");
+      }
+
+      function fill(row) {
+        var name = row.getAttribute("data-driver") || "";
+        var photo = row.getAttribute("data-photo") || "";
+        photoEl.src = photo;
+        photoEl.alt = name ? name + " portrait" : "";
+        posEl.textContent = "P" + (row.getAttribute("data-pos") || "");
+        nameEl.textContent = name;
+        teamEl.textContent = row.getAttribute("data-team") || "";
+        pointsEl.textContent = (row.getAttribute("data-points") || "0") + " pts";
+      }
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(value, max));
+      }
+
+      function place(x, y) {
+        var pad = 12;
+        var gap = 18;
+        var rect = card.getBoundingClientRect();
+        var width = rect.width || 328;
+        var height = rect.height || 176;
+        var left = x + gap;
+        var top = y + gap;
+        if (left + width > window.innerWidth - pad) left = x - width - gap;
+        if (top + height > window.innerHeight - pad) top = y - height - gap;
+        left = clamp(left, pad, Math.max(pad, window.innerWidth - width - pad));
+        top = clamp(top, pad, Math.max(pad, window.innerHeight - height - pad));
+        card.style.left = left + "px";
+        card.style.top = top + "px";
+      }
+
+      function show(row, point) {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = 0;
+        }
+        if (activeRow && activeRow !== row) activeRow.classList.remove("is-previewing");
+        activeRow = row;
+        row.classList.add("is-previewing");
+        fill(row);
+        card.hidden = false;
+        card.setAttribute("aria-hidden", "false");
+        card.classList.add("is-visible");
+        if (point) lastPoint = point;
+        place(lastPoint.x, lastPoint.y);
+      }
+
+      function hide() {
+        if (activeRow) activeRow.classList.remove("is-previewing");
+        activeRow = null;
+        card.classList.remove("is-visible");
+        card.setAttribute("aria-hidden", "true");
+        hideTimer = setTimeout(function () {
+          if (!card.classList.contains("is-visible")) card.hidden = true;
+        }, 180);
+      }
+
+      function pointFromEvent(event) {
+        if (event.touches && event.touches[0]) {
+          return { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        }
+        if (typeof event.clientX === "number") {
+          return { x: event.clientX, y: event.clientY };
+        }
+        return lastPoint;
+      }
+
+      function pointFromRow(row) {
+        var rect = row.getBoundingClientRect();
+        return {
+          x: Math.min(rect.right - 24, window.innerWidth - 24),
+          y: rect.top + rect.height / 2
+        };
+      }
+
+      Array.prototype.forEach.call(rows, function (row) {
+        decorate(row);
+
+        row.addEventListener("mouseenter", function (event) {
+          show(row, pointFromEvent(event));
+        });
+        row.addEventListener("mousemove", function (event) {
+          if (activeRow === row) {
+            lastPoint = pointFromEvent(event);
+            place(lastPoint.x, lastPoint.y);
+          }
+        });
+        row.addEventListener("mouseleave", hide);
+        row.addEventListener("focus", function () {
+          show(row, pointFromRow(row));
+        });
+        row.addEventListener("blur", hide);
+        row.addEventListener("touchstart", function (event) {
+          show(row, pointFromEvent(event));
+        }, { passive: true });
+      });
+
+      document.addEventListener("touchstart", function (event) {
+        if (!activeRow) return;
+        if (event.target.closest && event.target.closest("#drivers table tbody tr")) return;
+        hide();
+      }, { passive: true });
+
+      window.addEventListener("scroll", function () {
+        if (activeRow) place(lastPoint.x, lastPoint.y);
+      }, { passive: true });
+
+      window.addEventListener("resize", function () {
+        if (activeRow) place(lastPoint.x, lastPoint.y);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") hide();
+      });
     })();
   </script>
 </body>
