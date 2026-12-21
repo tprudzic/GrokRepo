@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Perfumy — 10 oryginalnych ofert przed Świętami: 9 światowych klasyków i 1 polska marka, ceny 17,90–386,49 zł, dostawa najpóźniej do środy 23 grudnia 2026.">
-  <title>Perfumy — 10 oryginalnych ofert przed Świętami</title>
+  <meta name="description" content="Perfumy damskie — 10 oryginalnych ofert przed Świętami: 9 damskich + 1 unisex, 1 polska marka, ceny 17,90–369,99 zł, dostawa najpóźniej do środy 23 grudnia 2026.">
+  <title>Perfumy damskie — 10 oryginalnych ofert przed Świętami</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316a34a'/></svg>">
   <style>
     :root {
@@ -259,7 +259,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1080px;
+      min-width: 1240px;
     }
 
     th, td {
@@ -327,6 +327,41 @@
       height: 64px;
       object-fit: contain;
     }
+
+    .rating-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.12rem;
+      min-width: 7.4rem;
+      padding: 0.38rem 0.62rem 0.42rem;
+      border: 1px solid rgba(245, 215, 110, 0.28);
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: #fef3c7;
+    }
+
+    .rating-badge .score {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+    }
+
+    .rating-badge .reviews {
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .rating-badge .source {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    td.rating-cell { min-width: 9.2rem; }
 
     .store-badge {
       display: inline-flex;
@@ -433,11 +468,6 @@
       color: #fecdd3;
     }
 
-    .tag.men {
-      background: rgba(125, 211, 252, 0.14);
-      color: #bae6fd;
-    }
-
     .tag.unisex {
       background: var(--violet-soft);
       color: var(--violet);
@@ -446,6 +476,29 @@
     .tag.polish {
       background: var(--gold-soft);
       color: #fde68a;
+    }
+
+    .card-rating {
+      margin: 0 1.05rem 0.7rem;
+    }
+
+    .why-liked {
+      margin: 0 1.05rem 0.75rem;
+      padding: 0.75rem 0.85rem;
+      border-left: 3px solid var(--rose);
+      border-radius: 0 12px 12px 0;
+      background: var(--rose-soft);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .why-liked strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: #fecdd3;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .meta {
@@ -565,14 +618,16 @@
       td:nth-child(1)::before { content: "Zdjęcie"; }
       td:nth-child(2)::before { content: "Perfumy / Pojemność"; }
       td:nth-child(3)::before { content: "Kategoria"; }
-      td:nth-child(4)::before { content: "Cena i sklep"; }
-      td:nth-child(5)::before { content: "Dostawa"; }
-      td:nth-child(6)::before { content: "Porównanie cen"; }
-      td:nth-child(7)::before { content: "Oferta"; }
+      td:nth-child(4)::before { content: "Ocena i opinie"; }
+      td:nth-child(5)::before { content: "Cena i sklep"; }
+      td:nth-child(6)::before { content: "Dostawa"; }
+      td:nth-child(7)::before { content: "Porównanie cen"; }
+      td:nth-child(8)::before { content: "Oferta"; }
       .photo-cell { width: auto; }
       td.compare-note { max-width: none; }
       td .store-badge,
-      td a {
+      td a,
+      td .rating-badge {
         justify-self: start;
         width: max-content;
       }
@@ -587,9 +642,9 @@
   <div class="wrap">
     <a class="back" href="index.html">← Powrót na stronę główną</a>
     <header class="hero">
-      <p class="eyebrow">Święta 2026 · Notino.pl, Amazon.pl, Super-Pharm.pl, Empik.com</p>
-      <h1>Perfumy — 10 oryginalnych ofert przed Świętami</h1>
-      <p class="lede">10 zweryfikowanych oryginalnych perfum (9 światowych klasyków + 1 polska marka: Miraculum Pani Walewska). Przedział cenowy <strong>17,90–386,49 zł</strong>. Potwierdzona dostawa najpóźniej <strong>do środy 23 grudnia 2026</strong> z zaufanych polskich sklepów (Notino.pl, Amazon.pl, Super-Pharm.pl, Empik.com). Data weryfikacji: <strong>21 grudnia 2026</strong>.</p>
+      <p class="eyebrow">Święta 2026 · Notino.pl, Super-Pharm.pl</p>
+      <h1>Perfumy damskie — 10 oryginalnych ofert przed Świętami</h1>
+      <p class="lede">10 zweryfikowanych oryginalnych perfum: <strong>9 damskich + 1 unisex</strong>, w tym 1 polska marka (Miraculum Pani Walewska). Przedział cenowy <strong>17,90–369,99 zł</strong>. Potwierdzona dostawa najpóźniej <strong>do środy 23 grudnia 2026</strong> z zaufanych polskich sklepów (Notino.pl, Super-Pharm.pl). Data weryfikacji: <strong>21 grudnia 2026</strong>.</p>
       <nav class="nav" aria-label="Na tej stronie">
         <a href="#podsumowanie">Podsumowanie</a>
         <a href="#porownanie">Porównanie</a>
@@ -605,17 +660,17 @@
           <article class="summary-card">
             <h3>10 zweryfikowanych ofert</h3>
             <div class="stat-row">
-              <span class="stat">9 światowych klasyków</span>
+              <span class="stat">9 damskich + 1 unisex</span>
               <span class="stat">1 polska marka</span>
             </div>
-            <p>Dziesięć oryginalnych perfum: 5 damskich, 4 męskie i 1 unisex. Polska marka to Miraculum Pani Walewska Classic Eau de Parfum.</p>
+            <p>Dziesięć oryginalnych perfum: 9 damskich i 1 unisex. Polska marka to Miraculum Pani Walewska Classic Eau de Parfum.</p>
           </article>
           <article class="summary-card">
             <h3>Zakres cen</h3>
             <div class="stat-row">
-              <span class="stat">17,90–386,49 zł</span>
+              <span class="stat">17,90–369,99 zł</span>
             </div>
-            <p>Najtańsza oferta kosztuje 17,90 zł (Pani Walewska Classic 30 ml EDP w Notino.pl), najdroższa 386,49 zł (Acqua di Giò Homme 200 ml EDP na Amazon.pl).</p>
+            <p>Najtańsza oferta kosztuje 17,90 zł (Pani Walewska Classic 30 ml EDP w Notino.pl), najdroższa 369,99 zł (Versace Bright Crystal Absolu 90 ml EDP w Super-Pharm.pl).</p>
           </article>
           <article class="summary-card">
             <h3>Dostawa przed Świętami</h3>
@@ -623,19 +678,18 @@
               <span class="stat">do środy 23.12.2026</span>
               <span class="stat">weryfikacja 21.12.2026</span>
             </div>
-            <p>Potwierdzona dostawa najpóźniej do środy 23 grudnia 2026 z Notino.pl, Amazon.pl, Super-Pharm.pl i Empik.com. Przed zakupem sprawdź aktualną cenę i dostępność na stronie sklepu.</p>
+            <p>Potwierdzona dostawa najpóźniej do środy 23 grudnia 2026 z Notino.pl i Super-Pharm.pl. Przed zakupem sprawdź aktualną cenę i dostępność na stronie sklepu.</p>
           </article>
         </div>
       </section>
 
       <section id="porownanie" aria-labelledby="porownanie-heading">
         <p class="section-kicker">02 — Porównanie</p>
-        <h2 id="porownanie-heading">Zdjęcia, ceny, dostawa i porównanie ofert</h2>
-        <p class="lede" style="margin-top:0">Filtruj tabelę i karty: wszystkie oferty, damskie, męskie, unisex albo polska marka.</p>
+        <h2 id="porownanie-heading">Zdjęcia, oceny, ceny, dostawa i porównanie ofert</h2>
+        <p class="lede" style="margin-top:0">Filtruj tabelę i karty: wszystkie oferty, damskie, unisex albo polska marka.</p>
         <div class="filter-bar" role="toolbar" aria-label="Filtr perfum">
           <button type="button" class="filter-btn is-active" data-filter="all">Wszystkie (10)</button>
-          <button type="button" class="filter-btn" data-filter="damskie">Damskie (5)</button>
-          <button type="button" class="filter-btn" data-filter="meskie">Męskie (4)</button>
+          <button type="button" class="filter-btn" data-filter="damskie">Damskie (9)</button>
           <button type="button" class="filter-btn" data-filter="unisex">Unisex (1)</button>
           <button type="button" class="filter-btn" data-filter="polska">Polska marka (1)</button>
         </div>
@@ -647,6 +701,7 @@
                 <th scope="col">Zdjęcie</th>
                 <th scope="col">Perfumy / Pojemność</th>
                 <th scope="col">Kategoria</th>
+                <th scope="col">Ocena i opinie</th>
                 <th scope="col">Cena i sklep</th>
                 <th scope="col">Dostawa</th>
                 <th scope="col">Porównanie cen</th>
@@ -654,122 +709,131 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="perfume-row" data-category="meskie" data-tags="meskie">
-                <td class="photo-cell">
-                  <span class="thumb-frame">
-                    <img src="images/perfumy/01-armani-acqua-di-gio.jpg" alt="Giorgio Armani Acqua di Giò Homme Eau de Parfum 200 ml" width="72" height="72" decoding="async">
-                  </span>
-                </td>
-                <td class="perfume-name">Giorgio Armani Acqua di Giò Homme Eau de Parfum<span class="volume">200 ml / EDP</span></td>
-                <td>Męskie</td>
-                <td class="price">386,49 zł<span class="store-line"><span class="store-badge amazon">Amazon.pl</span></span></td>
-                <td class="delivery">środa, 23.12.2026 (najszybsza: wtorek, 22.12.2026)</td>
-                <td class="compare-note">386,49 zł za 200 ml EDP (katalog 649,00 zł); 50 ml kosztuje 365,69–439,00 zł.</td>
-                <td class="link-cell"><a href="https://www.amazon.pl/dp/B0D883V66F" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
-              </tr>
               <tr class="perfume-row" data-category="damskie" data-tags="damskie">
                 <td class="photo-cell">
                   <span class="thumb-frame">
-                    <img src="images/perfumy/02-armani-si.jpg" alt="Giorgio Armani Sì Eau de Parfum 30 ml" width="72" height="72" decoding="async">
+                    <img src="images/perfumy/01-armani-si.jpg" alt="Giorgio Armani Sì Eau de Parfum 30 ml" width="72" height="72" decoding="async">
                   </span>
                 </td>
                 <td class="perfume-name">Giorgio Armani Sì Eau de Parfum<span class="volume">30 ml / EDP</span></td>
                 <td>Damskie</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">4,7/5</span><span class="reviews">1 061 opinii</span><span class="source">Notino.pl</span></span></td>
                 <td class="price">233,50 zł<span class="store-line"><span class="store-badge notino">Notino.pl</span></span></td>
                 <td class="delivery">wtorek, 22.12.2026 (zamówienie do 13:00)</td>
-                <td class="compare-note">233,50 zł vs 234,99 zł na Amazon.pl; cena zalecana 409,00 zł.</td>
+                <td class="compare-note">233,50 zł w Notino.pl vs 234,99 zł na Amazon.pl (tam czas wysyłki wynosi 6–7 miesięcy) oraz cena zalecana 409,00 zł (50 ml kosztuje 339,00 zł w Douglas.pl i 389,99 zł w Hebe.pl).</td>
                 <td class="link-cell"><a href="https://www.notino.pl/armani/si-woda-perfumowana-dla-kobiet/p-405451/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
               </tr>
               <tr class="perfume-row" data-category="unisex" data-tags="unisex">
                 <td class="photo-cell">
                   <span class="thumb-frame">
-                    <img src="images/perfumy/03-ck-one.jpg" alt="Calvin Klein CK One Eau de Toilette 200 ml" width="72" height="72" decoding="async">
+                    <img src="images/perfumy/02-ck-one.jpg" alt="Calvin Klein CK One Eau de Toilette 200 ml" width="72" height="72" decoding="async">
                   </span>
                 </td>
                 <td class="perfume-name">Calvin Klein CK One Eau de Toilette<span class="volume">200 ml / EDT</span></td>
                 <td>Unisex</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">4,7/5</span><span class="reviews">1 028 opinii</span><span class="source">Notino.pl</span></span></td>
                 <td class="price">128,90 zł<span class="store-line"><span class="store-badge notino">Notino.pl</span></span></td>
                 <td class="delivery">wtorek, 22.12.2026 (zamówienie do 13:00)</td>
-                <td class="compare-note">128,90 zł / 200 ml (64,45 zł/100 ml) vs 128,99 zł w Super-Pharm.pl.</td>
+                <td class="compare-note">128,90 zł za 200 ml w Notino.pl vs 128,99 zł za 200 ml w Super-Pharm.pl — najkorzystniejsza cena za 100 ml (64,45 zł/100 ml; 100 ml w Notino.pl to 95,50 zł, w Flaconi.pl 107,83 zł, a w Rossmann.pl 84,99 zł z dłuższą dostawą 2–3 dni robocze).</td>
                 <td class="link-cell"><a href="https://www.notino.pl/calvin-klein/ck-one-woda-toaletowa-unisex/p-60117/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
               </tr>
               <tr class="perfume-row" data-category="damskie" data-tags="damskie">
                 <td class="photo-cell">
                   <span class="thumb-frame">
-                    <img src="images/perfumy/04-dolce-gabbana-the-one.jpg" alt="Dolce &amp; Gabbana The One Eau de Parfum 50 ml" width="72" height="72" decoding="async">
+                    <img src="images/perfumy/03-dolce-gabbana-the-one.jpg" alt="Dolce &amp; Gabbana The One Eau de Parfum 50 ml" width="72" height="72" decoding="async">
                   </span>
                 </td>
                 <td class="perfume-name">Dolce &amp; Gabbana The One Eau de Parfum<span class="volume">50 ml / EDP</span></td>
                 <td>Damskie</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">4,6/5</span><span class="reviews">224 opinie</span><span class="source">Notino.pl</span></span></td>
                 <td class="price">294,01 zł<span class="store-line"><span class="store-badge notino">Notino.pl</span></span></td>
                 <td class="delivery">wtorek, 22.12.2026 (zamówienie do 13:00)</td>
-                <td class="compare-note">294,01 zł z rabatem -15% vs 319,99 zł w Hebe.pl i 333,99 zł w Super-Pharm.pl.</td>
+                <td class="compare-note">294,01 zł w Notino.pl (z rabatem -15%) vs 319,99 zł w Hebe.pl i 333,99 zł w Super-Pharm.pl (wariant The Only One Intense 50 ml); Flaconi.pl ma 251,93 zł, ale bez potwierdzonej dostawy przed 23.12.</td>
                 <td class="link-cell"><a href="https://www.notino.pl/dolce-gabbana/the-one-woda-perfumowana-dla-kobiet/p-62437/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
-              </tr>
-              <tr class="perfume-row" data-category="meskie" data-tags="meskie">
-                <td class="photo-cell">
-                  <span class="thumb-frame">
-                    <img src="images/perfumy/05-dior-sauvage.jpg" alt="Dior Sauvage Eau de Toilette 60 ml" width="72" height="72" decoding="async">
-                  </span>
-                </td>
-                <td class="perfume-name">Dior Sauvage Eau de Toilette<span class="volume">60 ml / EDT</span></td>
-                <td>Męskie</td>
-                <td class="price">336,90 zł<span class="store-line"><span class="store-badge notino">Notino.pl</span></span></td>
-                <td class="delivery">wtorek, 22.12.2026 (zamówienie do 13:00)</td>
-                <td class="compare-note">336,90 zł — tyle samo co w Douglas.pl; o 112,10 zł taniej niż w Sephora.pl.</td>
-                <td class="link-cell"><a href="https://www.notino.pl/dior/sauvage2015-woda-toaletowa-dla-mczyzn/p-513974/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
               </tr>
               <tr class="perfume-row" data-category="damskie" data-tags="damskie">
                 <td class="photo-cell">
                   <span class="thumb-frame">
-                    <img src="images/perfumy/06-ysl-libre.jpg" alt="Yves Saint Laurent Libre Eau de Toilette 50 ml" width="72" height="72" decoding="async">
+                    <img src="images/perfumy/04-ysl-libre.jpg" alt="Yves Saint Laurent Libre Eau de Toilette 50 ml" width="72" height="72" decoding="async">
                   </span>
                 </td>
                 <td class="perfume-name">Yves Saint Laurent Libre Eau de Toilette<span class="volume">50 ml / EDT</span></td>
                 <td>Damskie</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">1 opinia</span><span class="reviews">sklep nie podaje średniej</span><span class="source">Super-Pharm.pl</span></span></td>
                 <td class="price">338,99 zł<span class="store-line"><span class="store-badge superpharm">Super-Pharm.pl</span></span></td>
                 <td class="delivery">wtorek–środa, 22–23.12.2026 (1–2 dni robocze)</td>
-                <td class="compare-note">338,99 zł z darmową dostawą vs 384,72 zł za EDP w Notino.pl.</td>
+                <td class="compare-note">338,99 zł z darmową dostawą w Super-Pharm.pl — korzystniej niż YSL Libre 50 ml w Notino.pl (384,72 zł za EDP + 12,90 zł wysyłka), na Allegro.pl (389,57 zł) i w Douglas.pl (539,00 zł).</td>
                 <td class="link-cell"><a href="https://www.superpharm.pl/yves-saint-laurent-libre-woda-toaletowa-dla-kobiet-50ml-163519" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
-              </tr>
-              <tr class="perfume-row" data-category="meskie" data-tags="meskie">
-                <td class="photo-cell">
-                  <span class="thumb-frame">
-                    <img src="images/perfumy/07-versace-eros.jpg" alt="Versace Eros Eau de Toilette 100 ml" width="72" height="72" decoding="async">
-                  </span>
-                </td>
-                <td class="perfume-name">Versace Eros Eau de Toilette<span class="volume">100 ml / EDT</span></td>
-                <td>Męskie</td>
-                <td class="price">215,14 zł<span class="store-line"><span class="store-badge amazon">Amazon.pl</span></span></td>
-                <td class="delivery">środa, 23.12.2026 (najszybsza: wtorek, 22.12.2026)</td>
-                <td class="compare-note">215,14 zł za 100 ml vs 231,80 zł za mniejszy flakon 50 ml u innych sprzedawców.</td>
-                <td class="link-cell"><a href="https://www.amazon.pl/dp/B00B4TR3KG" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
-              </tr>
-              <tr class="perfume-row" data-category="meskie" data-tags="meskie">
-                <td class="photo-cell">
-                  <span class="thumb-frame">
-                    <img src="images/perfumy/08-hugo-boss-bottled.webp" alt="Hugo Boss Bottled Eau de Toilette 50 ml" width="72" height="72" decoding="async">
-                  </span>
-                </td>
-                <td class="perfume-name">Hugo Boss Bottled Eau de Toilette<span class="volume">50 ml / EDT</span></td>
-                <td>Męskie</td>
-                <td class="price">116,99 zł<span class="store-line"><span class="store-badge empik">Empik.com</span></span></td>
-                <td class="delivery">wtorek–środa, 22–23.12.2026 (wysyłka 1 dzień roboczy)</td>
-                <td class="compare-note">116,99 zł — najniższa cena wśród zaufanych sklepów (Allegro.pl od 140,99 zł).</td>
-                <td class="link-cell"><a href="https://www.empik.com/hugo-boss-boss-bottled-woda-toaletowa-50-ml-hugo-boss,p1045742595,perfumy-p" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
               </tr>
               <tr class="perfume-row" data-category="damskie" data-tags="damskie">
                 <td class="photo-cell">
                   <span class="thumb-frame">
-                    <img src="images/perfumy/09-lancome-la-vie-est-belle.jpg" alt="Lancôme La Vie Est Belle L'Éclat Eau de Parfum 30 ml" width="72" height="72" decoding="async">
+                    <img src="images/perfumy/05-lancome-la-vie-est-belle-leclat.jpg" alt="Lancôme La Vie Est Belle L'Éclat Eau de Parfum 30 ml" width="72" height="72" decoding="async">
                   </span>
                 </td>
                 <td class="perfume-name">Lancôme La Vie Est Belle L'Éclat Eau de Parfum<span class="volume">30 ml / EDP</span></td>
                 <td>Damskie</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">4,8/5</span><span class="reviews">19 opinii</span><span class="source">Super-Pharm.pl</span></span></td>
                 <td class="price">264,99 zł<span class="store-line"><span class="store-badge superpharm">Super-Pharm.pl</span></span></td>
                 <td class="delivery">wtorek–środa, 22–23.12.2026 (1–2 dni robocze)</td>
-                <td class="compare-note">264,99 zł z darmową dostawą vs 269,80 zł w Notino.pl z wysyłką.</td>
+                <td class="compare-note">264,99 zł z darmową dostawą w Super-Pharm.pl vs regularna cena 30 ml La Vie Est Belle w Notino.pl 256,90 zł (+ 12,90 zł wysyłka = 269,80 zł) oraz Hebe.pl 346,96 zł (za 50 ml).</td>
                 <td class="link-cell"><a href="https://www.superpharm.pl/lancome-la-vie-est-belle-l-eclat-woda-perfumowana-dla-kobiet-156700" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+              </tr>
+              <tr class="perfume-row" data-category="damskie" data-tags="damskie">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/perfumy/06-carolina-herrera-good-girl.jpg" alt="Carolina Herrera Good Girl Eau de Parfum 50 ml" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="perfume-name">Carolina Herrera Good Girl Eau de Parfum<span class="volume">50 ml / EDP</span></td>
+                <td>Damskie</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">4,7/5</span><span class="reviews">675 opinii</span><span class="source">Notino.pl</span></span></td>
+                <td class="price">307,50 zł<span class="store-line"><span class="store-badge notino">Notino.pl</span></span></td>
+                <td class="delivery">wtorek, 22.12.2026 (zamówienie do 13:00)</td>
+                <td class="compare-note">307,50 zł w Notino.pl z gwarantowaną dostawą na 22.12 vs Douglas.pl 305,00 zł, Allegro.pl 469,00 zł i cena katalogowa 565,00 zł (Flaconi.pl 272,09 zł, ale bez potwierdzonej dostawy przed Świętami).</td>
+                <td class="link-cell"><a href="https://www.notino.pl/carolina-herrera/good-girl-woda-perfumowana-dla-kobiet/p-573590/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+              </tr>
+              <tr class="perfume-row" data-category="damskie" data-tags="damskie">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/perfumy/07-chloe-chloe.jpg" alt="Chloé Chloé Eau de Parfum 75 ml" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="perfume-name">Chloé Chloé Eau de Parfum<span class="volume">75 ml / EDP</span></td>
+                <td>Damskie</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">4,8/5</span><span class="reviews">10 opinii</span><span class="source">Super-Pharm.pl</span></span></td>
+                <td class="price">279,99 zł<span class="store-line"><span class="store-badge superpharm">Super-Pharm.pl</span></span></td>
+                <td class="delivery">wtorek–środa, 22–23.12.2026 (1–2 dni robocze)</td>
+                <td class="compare-note">279,99 zł za duży flakon 75 ml z darmową dostawą w Super-Pharm.pl — taniej niż w Hebe.pl (297,00 zł) i wyraźnie poniżej ceny katalogowej (551,40 zł na Notino.pl przed rabatem).</td>
+                <td class="link-cell"><a href="https://www.superpharm.pl/chloe-chloe-woda-perfumowana-dla-kobiet-75-ml-113443" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+              </tr>
+              <tr class="perfume-row" data-category="damskie" data-tags="damskie">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/perfumy/08-paco-rabanne-olympea.jpg" alt="Paco Rabanne Olympéa Eau de Parfum 50 ml" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="perfume-name">Paco Rabanne Olympéa Eau de Parfum<span class="volume">50 ml / EDP</span></td>
+                <td>Damskie</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">4,8/5</span><span class="reviews">454 opinie</span><span class="source">Notino.pl</span></span></td>
+                <td class="price">249,90 zł<span class="store-line"><span class="store-badge notino">Notino.pl</span></span></td>
+                <td class="delivery">wtorek, 22.12.2026 (zamówienie do 13:00)</td>
+                <td class="compare-note">249,90 zł w Notino.pl — taniej niż w Hebe.pl (279,34 zł), na Allegro.pl (279,50 zł) i aż o 100 zł taniej niż w Rossmann.pl (349,99 zł).</td>
+                <td class="link-cell"><a href="https://www.notino.pl/paco-rabanne/olympea-woda-perfumowana-dla-kobiet/p-497980/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+              </tr>
+              <tr class="perfume-row" data-category="damskie" data-tags="damskie">
+                <td class="photo-cell">
+                  <span class="thumb-frame">
+                    <img src="images/perfumy/09-versace-bright-crystal-absolu.jpg" alt="Versace Bright Crystal Absolu Eau de Parfum 90 ml" width="72" height="72" decoding="async">
+                  </span>
+                </td>
+                <td class="perfume-name">Versace Bright Crystal Absolu Eau de Parfum<span class="volume">90 ml / EDP</span></td>
+                <td>Damskie</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">5,0/5</span><span class="reviews">4 opinie</span><span class="source">Super-Pharm.pl</span></span></td>
+                <td class="price">369,99 zł<span class="store-line"><span class="store-badge superpharm">Super-Pharm.pl</span></span></td>
+                <td class="delivery">wtorek–środa, 22–23.12.2026 (1–2 dni robocze)</td>
+                <td class="compare-note">369,99 zł za duży flakon 90 ml EDP z darmową dostawą w Super-Pharm.pl — najniższa znaleziona cena vs Flaconi.pl (400,35 zł), Hebe.pl (441,77 zł) i Sephora.pl (669,00 zł).</td>
+                <td class="link-cell"><a href="https://www.superpharm.pl/versace-bright-crystal-absolu-woda-perfumowana-dla-kobiet-108255" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
               </tr>
               <tr class="perfume-row" data-category="damskie" data-tags="damskie polska">
                 <td class="photo-cell">
@@ -779,9 +843,10 @@
                 </td>
                 <td class="perfume-name">Miraculum Pani Walewska Classic Eau de Parfum<span class="volume">30 ml / EDP</span></td>
                 <td>Damskie · Polska marka</td>
+                <td class="rating-cell"><span class="rating-badge"><span class="score">4,4/5</span><span class="reviews">22 opinie</span><span class="source">Notino.pl</span></span></td>
                 <td class="price">17,90 zł<span class="store-line"><span class="store-badge notino">Notino.pl</span></span></td>
                 <td class="delivery">wtorek, 22.12.2026 (zamówienie do 13:00)</td>
-                <td class="compare-note">17,90 zł vs 34,90 zł w Miraculum.pl i 23,89 zł w Hebe.pl.</td>
+                <td class="compare-note">17,90 zł w Notino.pl — prawie o połowę taniej niż w oficjalnym sklepie producenta Miraculum.pl (34,90 zł) i taniej niż w Hebe.pl (23,89 zł).</td>
                 <td class="link-cell"><a href="https://www.notino.pl/pani-walewska/classic-woda-perfumowana-dla-kobiet/p-16085668/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
               </tr>
             </tbody>
@@ -794,29 +859,9 @@
         <p class="section-kicker">03 — Oferty</p>
         <h2 id="oferty-heading">10 kart oryginalnych perfum</h2>
         <div class="cards">
-          <article class="perfume-card" data-category="meskie" data-tags="meskie">
-            <div class="card-photo">
-              <img src="images/perfumy/01-armani-acqua-di-gio.jpg" alt="Giorgio Armani Acqua di Giò Homme Eau de Parfum 200 ml" width="480" height="320" decoding="async">
-            </div>
-            <div class="perfume-head">
-              <h3>Giorgio Armani Acqua di Giò Homme Eau de Parfum</h3>
-              <span class="store-badge amazon">Amazon.pl</span>
-            </div>
-            <div class="tags">
-              <span class="tag men">Męskie</span>
-              <span class="tag">200 ml / EDP</span>
-              <span class="tag">środa, 23.12.2026</span>
-            </div>
-            <p class="meta">Marka: Giorgio Armani. Sprzedawca i wysyłka: Amazon; darmowa dostawa. Najszybsza dostawa: wtorek, 22.12.2026.</p>
-            <p class="prices"><strong>Cena i porównanie</strong> 386,49 zł — Amazon.pl. 386,49 zł za duży flakon 200 ml EDP (cena katalogowa 649,00 zł) — dla porównania mniejsze flakony 50 ml Acqua di Giò Parfum/EDP kosztują 365,69 zł w Douglas.pl i 429,99 zł w Rossmann.pl, a 50 ml EDT w Sephora.pl to 439,00 zł.</p>
-            <div class="cta-row">
-              <a class="cta" href="https://www.amazon.pl/dp/B0D883V66F" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
-            </div>
-          </article>
-
           <article class="perfume-card" data-category="damskie" data-tags="damskie">
             <div class="card-photo">
-              <img src="images/perfumy/02-armani-si.jpg" alt="Giorgio Armani Sì Eau de Parfum 30 ml" width="480" height="320" decoding="async">
+              <img src="images/perfumy/01-armani-si.jpg" alt="Giorgio Armani Sì Eau de Parfum 30 ml" width="480" height="320" decoding="async">
             </div>
             <div class="perfume-head">
               <h3>Giorgio Armani Sì Eau de Parfum</h3>
@@ -827,8 +872,10 @@
               <span class="tag">30 ml / EDP</span>
               <span class="tag">wtorek, 22.12.2026</span>
             </div>
-            <p class="meta">Marka: Giorgio Armani. Dostawa od 12,90 zł; cena zalecana 409,00 zł. Zamówienie do 13:00.</p>
-            <p class="prices"><strong>Cena i porównanie</strong> 233,50 zł — Notino.pl. 233,50 zł w Notino.pl vs 234,99 zł na Amazon.pl (gdzie czas wysyłki wynosi 6–7 miesięcy) oraz cena zalecana 409,00 zł (dla porównania 50 ml kosztuje 339,00 zł w Douglas.pl i 389,99 zł w Hebe.pl).</p>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 4,7/5</span><span class="reviews">1 061 opinii</span><span class="source">Notino.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Ponadczasowa, elegancka kompozycja owocowo-kwiatowo-szyprowa z wyrazistą czarną porzeczką, frezją i różą, ceniona za kobiecy charakter i uniwersalność zarówno na co dzień, jak i na wieczór.</p>
+            <p class="meta">Marka: Giorgio Armani. Kategoria: damskie; markowe. 233,50 zł — Notino.pl (+ dostawa od 12,90 zł; cena zalecana 409,00 zł). Dostawa: wtorek, 22.12.2026 (zamówienie do 13:00).</p>
+            <p class="prices"><strong>Cena i porównanie</strong> 233,50 zł — Notino.pl. 233,50 zł w Notino.pl vs 234,99 zł na Amazon.pl (tam czas wysyłki wynosi 6–7 miesięcy) oraz cena zalecana 409,00 zł (50 ml kosztuje 339,00 zł w Douglas.pl i 389,99 zł w Hebe.pl).</p>
             <div class="cta-row">
               <a class="cta" href="https://www.notino.pl/armani/si-woda-perfumowana-dla-kobiet/p-405451/" target="_blank" rel="noopener noreferrer">Zobacz na Notino.pl</a>
             </div>
@@ -836,7 +883,7 @@
 
           <article class="perfume-card" data-category="unisex" data-tags="unisex">
             <div class="card-photo">
-              <img src="images/perfumy/03-ck-one.jpg" alt="Calvin Klein CK One Eau de Toilette 200 ml" width="480" height="320" decoding="async">
+              <img src="images/perfumy/02-ck-one.jpg" alt="Calvin Klein CK One Eau de Toilette 200 ml" width="480" height="320" decoding="async">
             </div>
             <div class="perfume-head">
               <h3>Calvin Klein CK One Eau de Toilette</h3>
@@ -847,8 +894,10 @@
               <span class="tag">200 ml / EDT</span>
               <span class="tag">wtorek, 22.12.2026</span>
             </div>
-            <p class="meta">Marka: Calvin Klein. 64,45 zł / 100 ml; cena zalecana 344,00 zł. Zamówienie do 13:00.</p>
-            <p class="prices"><strong>Cena i porównanie</strong> 128,90 zł — Notino.pl. 128,90 zł za 200 ml w Notino.pl vs 128,99 zł za 200 ml w Super-Pharm.pl — najniższa cena w przeliczeniu na 100 ml (64,45 zł/100 ml; dla porównania 100 ml w Notino.pl to 95,50 zł, w Flaconi.pl 107,83 zł, a w Rossmann.pl 84,99 zł z dłuższą dostawą 2–3 dni robocze).</p>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 4,7/5</span><span class="reviews">1 028 opinii</span><span class="source">Notino.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Kultowy, lekki i orzeźwiający zapach cytrusowo-aromatyczny z nutami ananasa, mandarynki, jaśminu i fiołka, uwielbiany jako świeży, niezobowiązujący prezent na co dzień.</p>
+            <p class="meta">Marka: Calvin Klein. Kategoria: unisex; markowe. 128,90 zł — Notino.pl (64,45 zł / 100 ml; cena zalecana 344,00 zł). Dostawa: wtorek, 22.12.2026 (zamówienie do 13:00).</p>
+            <p class="prices"><strong>Cena i porównanie</strong> 128,90 zł — Notino.pl. 128,90 zł za 200 ml w Notino.pl vs 128,99 zł za 200 ml w Super-Pharm.pl — najkorzystniejsza cena za 100 ml (64,45 zł/100 ml; 100 ml w Notino.pl to 95,50 zł, w Flaconi.pl 107,83 zł, a w Rossmann.pl 84,99 zł z dłuższą dostawą 2–3 dni robocze).</p>
             <div class="cta-row">
               <a class="cta" href="https://www.notino.pl/calvin-klein/ck-one-woda-toaletowa-unisex/p-60117/" target="_blank" rel="noopener noreferrer">Zobacz na Notino.pl</a>
             </div>
@@ -856,7 +905,7 @@
 
           <article class="perfume-card" data-category="damskie" data-tags="damskie">
             <div class="card-photo">
-              <img src="images/perfumy/04-dolce-gabbana-the-one.jpg" alt="Dolce &amp; Gabbana The One Eau de Parfum 50 ml" width="480" height="320" decoding="async">
+              <img src="images/perfumy/03-dolce-gabbana-the-one.jpg" alt="Dolce &amp; Gabbana The One Eau de Parfum 50 ml" width="480" height="320" decoding="async">
             </div>
             <div class="perfume-head">
               <h3>Dolce &amp; Gabbana The One Eau de Parfum</h3>
@@ -867,36 +916,18 @@
               <span class="tag">50 ml / EDP</span>
               <span class="tag">wtorek, 22.12.2026</span>
             </div>
-            <p class="meta">Marka: Dolce &amp; Gabbana. Z rabatem -15% na stronie; cena regularna 345,90 zł. Zamówienie do 13:00.</p>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 4,6/5</span><span class="reviews">224 opinie</span><span class="source">Notino.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Ciepła, zmysłowa klasyka orientalno-kwiatowa z otulającymi nutami brzoskwini, liczi, lilii i wanilii, od lat wybierana na wyjątkowe okazje i zimowe wieczory.</p>
+            <p class="meta">Marka: Dolce &amp; Gabbana. Kategoria: damskie; markowe. 294,01 zł (z rabatem -15% na stronie; cena regularna 345,90 zł) — Notino.pl. Dostawa: wtorek, 22.12.2026 (zamówienie do 13:00).</p>
             <p class="prices"><strong>Cena i porównanie</strong> 294,01 zł — Notino.pl. 294,01 zł w Notino.pl (z rabatem -15%) vs 319,99 zł w Hebe.pl i 333,99 zł w Super-Pharm.pl (wariant The Only One Intense 50 ml); Flaconi.pl ma 251,93 zł, ale bez potwierdzonej dostawy przed 23.12.</p>
             <div class="cta-row">
               <a class="cta" href="https://www.notino.pl/dolce-gabbana/the-one-woda-perfumowana-dla-kobiet/p-62437/" target="_blank" rel="noopener noreferrer">Zobacz na Notino.pl</a>
             </div>
           </article>
 
-          <article class="perfume-card" data-category="meskie" data-tags="meskie">
-            <div class="card-photo">
-              <img src="images/perfumy/05-dior-sauvage.jpg" alt="Dior Sauvage Eau de Toilette 60 ml" width="480" height="320" decoding="async">
-            </div>
-            <div class="perfume-head">
-              <h3>Dior Sauvage Eau de Toilette</h3>
-              <span class="store-badge notino">Notino.pl</span>
-            </div>
-            <div class="tags">
-              <span class="tag men">Męskie</span>
-              <span class="tag">60 ml / EDT</span>
-              <span class="tag">wtorek, 22.12.2026</span>
-            </div>
-            <p class="meta">Marka: Dior. Zamówienie do 13:00.</p>
-            <p class="prices"><strong>Cena i porównanie</strong> 336,90 zł — Notino.pl. 336,90 zł w Notino.pl (tyle samo co w Douglas.pl: 336,90 zł) — aż o 112,10 zł taniej niż w Sephora.pl (449,00 zł) i o 59,10 zł taniej niż w Fragisse.pl (396,00 zł).</p>
-            <div class="cta-row">
-              <a class="cta" href="https://www.notino.pl/dior/sauvage2015-woda-toaletowa-dla-mczyzn/p-513974/" target="_blank" rel="noopener noreferrer">Zobacz na Notino.pl</a>
-            </div>
-          </article>
-
           <article class="perfume-card" data-category="damskie" data-tags="damskie">
             <div class="card-photo">
-              <img src="images/perfumy/06-ysl-libre.jpg" alt="Yves Saint Laurent Libre Eau de Toilette 50 ml" width="480" height="320" decoding="async">
+              <img src="images/perfumy/04-ysl-libre.jpg" alt="Yves Saint Laurent Libre Eau de Toilette 50 ml" width="480" height="320" decoding="async">
             </div>
             <div class="perfume-head">
               <h3>Yves Saint Laurent Libre Eau de Toilette</h3>
@@ -907,56 +938,18 @@
               <span class="tag">50 ml / EDT</span>
               <span class="tag">22–23.12.2026</span>
             </div>
-            <p class="meta">Marka: Yves Saint Laurent. Darmowa dostawa od 199 zł. Dostawa: wtorek–środa, 22–23.12.2026 (1–2 dni robocze).</p>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 1 opinia</span><span class="reviews">sklep nie podaje średniej</span><span class="source">Super-Pharm.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Nowoczesne, świetliste połączenie francuskiej lawendy, kwiatu pomarańczy i delikatnej białej herbaty — lżejsza, pełna klasy odsłona bestsellerowej linii YSL Libre.</p>
+            <p class="meta">Marka: Yves Saint Laurent. Kategoria: damskie; markowe. 338,99 zł — Super-Pharm.pl (darmowa dostawa od 199 zł). Dostawa: wtorek–środa, 22–23.12.2026 (1–2 dni robocze).</p>
             <p class="prices"><strong>Cena i porównanie</strong> 338,99 zł — Super-Pharm.pl. 338,99 zł z darmową dostawą w Super-Pharm.pl — korzystniej niż YSL Libre 50 ml w Notino.pl (384,72 zł za EDP + 12,90 zł wysyłka), na Allegro.pl (389,57 zł) i w Douglas.pl (539,00 zł).</p>
             <div class="cta-row">
               <a class="cta" href="https://www.superpharm.pl/yves-saint-laurent-libre-woda-toaletowa-dla-kobiet-50ml-163519" target="_blank" rel="noopener noreferrer">Zobacz na Super-Pharm.pl</a>
             </div>
           </article>
 
-          <article class="perfume-card" data-category="meskie" data-tags="meskie">
-            <div class="card-photo">
-              <img src="images/perfumy/07-versace-eros.jpg" alt="Versace Eros Eau de Toilette 100 ml" width="480" height="320" decoding="async">
-            </div>
-            <div class="perfume-head">
-              <h3>Versace Eros Eau de Toilette</h3>
-              <span class="store-badge amazon">Amazon.pl</span>
-            </div>
-            <div class="tags">
-              <span class="tag men">Męskie</span>
-              <span class="tag">100 ml / EDT</span>
-              <span class="tag">środa, 23.12.2026</span>
-            </div>
-            <p class="meta">Marka: Versace. Sprzedawca i wysyłka: Amazon; darmowa dostawa. Najszybsza dostawa: wtorek, 22.12.2026.</p>
-            <p class="prices"><strong>Cena i porównanie</strong> 215,14 zł — Amazon.pl. 215,14 zł za pełny flakon 100 ml EDT z wysyłką Amazon — taniej niż mniejszy flakon 50 ml u innych sprzedawców na Amazon.pl (231,80 zł z dostawą dopiero 7–8 stycznia) i wyraźnie taniej niż w drogeriach stacjonarnych (zwykle 270–350 zł za 100 ml).</p>
-            <div class="cta-row">
-              <a class="cta" href="https://www.amazon.pl/dp/B00B4TR3KG" target="_blank" rel="noopener noreferrer">Zobacz na Amazon.pl</a>
-            </div>
-          </article>
-
-          <article class="perfume-card" data-category="meskie" data-tags="meskie">
-            <div class="card-photo">
-              <img src="images/perfumy/08-hugo-boss-bottled.webp" alt="Hugo Boss Bottled Eau de Toilette 50 ml" width="480" height="320" decoding="async">
-            </div>
-            <div class="perfume-head">
-              <h3>Hugo Boss Bottled Eau de Toilette</h3>
-              <span class="store-badge empik">Empik.com</span>
-            </div>
-            <div class="tags">
-              <span class="tag men">Męskie</span>
-              <span class="tag">50 ml / EDT</span>
-              <span class="tag">22–23.12.2026</span>
-            </div>
-            <p class="meta">Marka: Hugo Boss. Sprzedaje bezpośrednio firma Empik; darmowa dostawa do salonu Empik. Wysyłka 1 dzień roboczy.</p>
-            <p class="prices"><strong>Cena i porównanie</strong> 116,99 zł — Empik.com. 116,99 zł w Empik.com — najniższa znaleziona cena wśród zaufanych sklepów vs Allegro.pl (140,99–180,77 zł), Notino.pl (od 145,50 zł), Flaconi.pl (152,01 zł) i Hebe.pl (154,89 zł).</p>
-            <div class="cta-row">
-              <a class="cta" href="https://www.empik.com/hugo-boss-boss-bottled-woda-toaletowa-50-ml-hugo-boss,p1045742595,perfumy-p" target="_blank" rel="noopener noreferrer">Zobacz na Empik.com</a>
-            </div>
-          </article>
-
           <article class="perfume-card" data-category="damskie" data-tags="damskie">
             <div class="card-photo">
-              <img src="images/perfumy/09-lancome-la-vie-est-belle.jpg" alt="Lancôme La Vie Est Belle L'Éclat Eau de Parfum 30 ml" width="480" height="320" decoding="async">
+              <img src="images/perfumy/05-lancome-la-vie-est-belle-leclat.jpg" alt="Lancôme La Vie Est Belle L'Éclat Eau de Parfum 30 ml" width="480" height="320" decoding="async">
             </div>
             <div class="perfume-head">
               <h3>Lancôme La Vie Est Belle L'Éclat Eau de Parfum</h3>
@@ -967,10 +960,100 @@
               <span class="tag">30 ml / EDP</span>
               <span class="tag">22–23.12.2026</span>
             </div>
-            <p class="meta">Marka: Lancôme. Darmowa dostawa od 199 zł. Dostawa: wtorek–środa, 22–23.12.2026 (1–2 dni robocze).</p>
-            <p class="prices"><strong>Cena i porównanie</strong> 264,99 zł — Super-Pharm.pl. 264,99 zł z darmową dostawą w Super-Pharm.pl vs regularna cena 30 ml La Vie Est Belle w Notino.pl 256,90 zł (+ 12,90 zł wysyłka = 269,80 zł; z kodem 205,52 zł + wysyłka) oraz Hebe.pl 346,96 zł (za 50 ml).</p>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 4,8/5</span><span class="reviews">19 opinii</span><span class="source">Super-Pharm.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Promienna, radosna wariacja na temat bestsellerowego La Vie Est Belle, łącząca słodki kwiat pomarańczy z wanilią i irysem — chwalona za elegancką słodycz i świetną trwałość.</p>
+            <p class="meta">Marka: Lancôme. Kategoria: damskie; markowe. 264,99 zł — Super-Pharm.pl (darmowa dostawa od 199 zł). Dostawa: wtorek–środa, 22–23.12.2026 (1–2 dni robocze).</p>
+            <p class="prices"><strong>Cena i porównanie</strong> 264,99 zł — Super-Pharm.pl. 264,99 zł z darmową dostawą w Super-Pharm.pl vs regularna cena 30 ml La Vie Est Belle w Notino.pl 256,90 zł (+ 12,90 zł wysyłka = 269,80 zł) oraz Hebe.pl 346,96 zł (za 50 ml).</p>
             <div class="cta-row">
               <a class="cta" href="https://www.superpharm.pl/lancome-la-vie-est-belle-l-eclat-woda-perfumowana-dla-kobiet-156700" target="_blank" rel="noopener noreferrer">Zobacz na Super-Pharm.pl</a>
+            </div>
+          </article>
+
+          <article class="perfume-card" data-category="damskie" data-tags="damskie">
+            <div class="card-photo">
+              <img src="images/perfumy/06-carolina-herrera-good-girl.jpg" alt="Carolina Herrera Good Girl Eau de Parfum 50 ml" width="480" height="320" decoding="async">
+            </div>
+            <div class="perfume-head">
+              <h3>Carolina Herrera Good Girl Eau de Parfum</h3>
+              <span class="store-badge notino">Notino.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag women">Damskie</span>
+              <span class="tag">50 ml / EDP</span>
+              <span class="tag">wtorek, 22.12.2026</span>
+            </div>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 4,7/5</span><span class="reviews">675 opinii</span><span class="source">Notino.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Charakterystyczna, zmysłowa kompozycja orientalno-kwiatowa z migdałem, kawą, jaśminem i bobem tonka w ikonicznym flakonie w kształcie szpilki — jeden z najbardziej rozpoznawalnych i komplementowanych prezentów.</p>
+            <p class="meta">Marka: Carolina Herrera. Kategoria: damskie; markowe. 307,50 zł — Notino.pl (cena zalecana 565,00 zł — 45% taniej). Dostawa: wtorek, 22.12.2026 (zamówienie do 13:00).</p>
+            <p class="prices"><strong>Cena i porównanie</strong> 307,50 zł — Notino.pl. 307,50 zł w Notino.pl z gwarantowaną dostawą na 22.12 vs Douglas.pl 305,00 zł, Allegro.pl 469,00 zł i cena katalogowa 565,00 zł (Flaconi.pl 272,09 zł, ale bez potwierdzonej dostawy przed Świętami).</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.notino.pl/carolina-herrera/good-girl-woda-perfumowana-dla-kobiet/p-573590/" target="_blank" rel="noopener noreferrer">Zobacz na Notino.pl</a>
+            </div>
+          </article>
+
+          <article class="perfume-card" data-category="damskie" data-tags="damskie">
+            <div class="card-photo">
+              <img src="images/perfumy/07-chloe-chloe.jpg" alt="Chloé Chloé Eau de Parfum 75 ml" width="480" height="320" decoding="async">
+            </div>
+            <div class="perfume-head">
+              <h3>Chloé Chloé Eau de Parfum</h3>
+              <span class="store-badge superpharm">Super-Pharm.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag women">Damskie</span>
+              <span class="tag">75 ml / EDP</span>
+              <span class="tag">22–23.12.2026</span>
+            </div>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 4,8/5</span><span class="reviews">10 opinii</span><span class="source">Super-Pharm.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Romantyczna, niezwykle czysta i kobieca kompozycja z piwonią, różą, liczi i frezją — uwielbiana za subtelny, „pudrowo-świeży” urok, który pasuje niemal każdej kobiecie.</p>
+            <p class="meta">Marka: Chloé. Kategoria: damskie; markowe. 279,99 zł — Super-Pharm.pl (darmowa dostawa od 199 zł; najniższa cena z 30 dni przed obniżką: 299,99 zł). Dostawa: wtorek–środa, 22–23.12.2026 (1–2 dni robocze).</p>
+            <p class="prices"><strong>Cena i porównanie</strong> 279,99 zł — Super-Pharm.pl. 279,99 zł za duży flakon 75 ml z darmową dostawą w Super-Pharm.pl — taniej niż w Hebe.pl (297,00 zł) i wyraźnie poniżej ceny katalogowej (551,40 zł na Notino.pl przed rabatem).</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.superpharm.pl/chloe-chloe-woda-perfumowana-dla-kobiet-75-ml-113443" target="_blank" rel="noopener noreferrer">Zobacz na Super-Pharm.pl</a>
+            </div>
+          </article>
+
+          <article class="perfume-card" data-category="damskie" data-tags="damskie">
+            <div class="card-photo">
+              <img src="images/perfumy/08-paco-rabanne-olympea.jpg" alt="Paco Rabanne Olympéa Eau de Parfum 50 ml" width="480" height="320" decoding="async">
+            </div>
+            <div class="perfume-head">
+              <h3>Paco Rabanne Olympéa Eau de Parfum</h3>
+              <span class="store-badge notino">Notino.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag women">Damskie</span>
+              <span class="tag">50 ml / EDP</span>
+              <span class="tag">wtorek, 22.12.2026</span>
+            </div>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 4,8/5</span><span class="reviews">454 opinie</span><span class="source">Notino.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Niezwykle oryginalna, uwodzicielska mieszanka słonej wanilii, zielonej mandarynki i jaśminu wodnego — bardzo wysoko oceniana za magnetyczny ogon i długotrwałość na skórze.</p>
+            <p class="meta">Marka: Paco Rabanne. Kategoria: damskie; markowe. 249,90 zł — Notino.pl (cena zalecana 530,00 zł). Dostawa: wtorek, 22.12.2026 (zamówienie do 13:00).</p>
+            <p class="prices"><strong>Cena i porównanie</strong> 249,90 zł — Notino.pl. 249,90 zł w Notino.pl — taniej niż w Hebe.pl (279,34 zł), na Allegro.pl (279,50 zł) i aż o 100 zł taniej niż w Rossmann.pl (349,99 zł).</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.notino.pl/paco-rabanne/olympea-woda-perfumowana-dla-kobiet/p-497980/" target="_blank" rel="noopener noreferrer">Zobacz na Notino.pl</a>
+            </div>
+          </article>
+
+          <article class="perfume-card" data-category="damskie" data-tags="damskie">
+            <div class="card-photo">
+              <img src="images/perfumy/09-versace-bright-crystal-absolu.jpg" alt="Versace Bright Crystal Absolu Eau de Parfum 90 ml" width="480" height="320" decoding="async">
+            </div>
+            <div class="perfume-head">
+              <h3>Versace Bright Crystal Absolu Eau de Parfum</h3>
+              <span class="store-badge superpharm">Super-Pharm.pl</span>
+            </div>
+            <div class="tags">
+              <span class="tag women">Damskie</span>
+              <span class="tag">90 ml / EDP</span>
+              <span class="tag">22–23.12.2026</span>
+            </div>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 5,0/5</span><span class="reviews">4 opinie</span><span class="source">Super-Pharm.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Intensywniejsza, trwalsza wersja uwielbianego Bright Crystal z soczystym granatem, yuzu, maliną i piwonią — chwalona za świeżość połączoną z wyrazistą kobiecą energią.</p>
+            <p class="meta">Marka: Versace. Kategoria: damskie; markowe. 369,99 zł — Super-Pharm.pl (darmowa dostawa od 199 zł; najniższa cena z 30 dni przed obniżką: 385,99 zł). Dostawa: wtorek–środa, 22–23.12.2026 (1–2 dni robocze).</p>
+            <p class="prices"><strong>Cena i porównanie</strong> 369,99 zł — Super-Pharm.pl. 369,99 zł za duży flakon 90 ml EDP z darmową dostawą w Super-Pharm.pl — najniższa znaleziona cena vs Flaconi.pl (400,35 zł), Hebe.pl (441,77 zł) i Sephora.pl (669,00 zł).</p>
+            <div class="cta-row">
+              <a class="cta" href="https://www.superpharm.pl/versace-bright-crystal-absolu-woda-perfumowana-dla-kobiet-108255" target="_blank" rel="noopener noreferrer">Zobacz na Super-Pharm.pl</a>
             </div>
           </article>
 
@@ -988,7 +1071,9 @@
               <span class="tag">30 ml / EDP</span>
               <span class="tag">wtorek, 22.12.2026</span>
             </div>
-            <p class="meta">Marka: Miraculum (polska marka perfumiarska, kultowa linia Pani Walewska). Zamówienie do 13:00.</p>
+            <div class="card-rating"><span class="rating-badge"><span class="score">Ocena i opinie: 4,4/5</span><span class="reviews">22 opinie</span><span class="source">Notino.pl</span></span></div>
+            <p class="why-liked"><strong>Dlaczego zapach jest lubiany</strong> Legendarny polski klasyk kwiatowy (konwalia, róża, jaśmin) w rozpoznawalnym kobaltowym flakonie — ceniony za sentymentalny urok, elegancję i wyjątkowo przystępną cenę.</p>
+            <p class="meta">Marka: Miraculum (polska marka perfumiarska, kultowa linia Pani Walewska). Kategoria: damskie; polskie. 17,90 zł — Notino.pl (15,21 zł z kodem promocyjnym na stronie). Dostawa: wtorek, 22.12.2026 (zamówienie do 13:00).</p>
             <p class="prices"><strong>Cena i porównanie</strong> 17,90 zł — Notino.pl. 17,90 zł w Notino.pl — prawie o połowę taniej niż w oficjalnym sklepie producenta Miraculum.pl (34,90 zł) i taniej niż w Hebe.pl (23,89 zł).</p>
             <div class="cta-row">
               <a class="cta" href="https://www.notino.pl/pani-walewska/classic-woda-perfumowana-dla-kobiet/p-16085668/" target="_blank" rel="noopener noreferrer">Zobacz na Notino.pl</a>
@@ -1000,7 +1085,7 @@
     </main>
 
     <footer>
-      <p>Ceny, terminy dostawy i porównania według zweryfikowanych ofert z 21 grudnia 2026. Przed zakupem sprawdź aktualną cenę i dostępność na stronie sklepu.</p>
+      <p>Ceny, oceny, terminy dostawy i porównania według zweryfikowanych ofert z 21 grudnia 2026. Przed zakupem sprawdź aktualną cenę i dostępność na stronie sklepu.</p>
     </footer>
   </div>
   <script>
