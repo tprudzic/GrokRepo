@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Komputer gamingowy pod GTA 6 — sama skrzynka: 8 podzespołów, łącznie 7 870,42 zł bez dostawy. Weryfikacja 24.12.2026.">
+  <title>Komputer — zestaw gamingowy pod GTA 6</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316a34a'/></svg>">
+  <style>
+    :root {
+      --bg: #07090c;
+      --panel: rgba(16, 21, 28, 0.92);
+      --panel-solid: #10151c;
+      --panel-2: #171e28;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f7fb;
+      --muted: #9aa6b5;
+      --faint: #7d8a99;
+      --accent: #34d399;
+      --accent-2: #6ee7b7;
+      --gold: #f5d76e;
+      --gold-soft: rgba(245, 215, 110, 0.12);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --green: #16a34a;
+      --green-2: #22c55e;
+      --morele: #7dd3fc;
+      --krsystem: #fdba74;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background:
+        radial-gradient(980px 460px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 58%),
+        radial-gradient(820px 420px at 92% 8%, rgba(52, 211, 153, 0.14), transparent 55%),
+        radial-gradient(700px 380px at 50% 100%, rgba(245, 215, 110, 0.08), transparent 50%),
+        var(--bg);
+    }
+
+    a { color: var(--accent-2); text-underline-offset: 0.18em; }
+    a:hover { color: #d1fae5; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.2rem;
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back:hover { color: var(--text); }
+
+    .hero { padding: 0.4rem 0 1.4rem; }
+
+    .eyebrow {
+      margin: 0.55rem 0 0.7rem;
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 5.4vw, 3.15rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .lede {
+      max-width: 52rem;
+      margin: 0.95rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.3rem;
+      padding: 0.3rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    main { padding-bottom: 2.6rem; }
+
+    section {
+      margin-top: 1.15rem;
+      padding: 1.3rem 1.15rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .section-kicker {
+      margin: 0 0 0.35rem;
+      color: var(--faint);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .summary-card {
+      padding: 1rem 1rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-2);
+    }
+
+    .summary-card h3 {
+      margin-bottom: 0.45rem;
+      color: var(--accent-2);
+      font-size: 1.02rem;
+    }
+
+    .summary-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      display: block;
+      margin: 0 0 0.45rem;
+      color: var(--text);
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.7rem;
+    }
+
+    .stat {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.9rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #fef3c7;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .reveal-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.85rem;
+    }
+
+    #toggle-parts-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3.35rem;
+      padding: 0.95rem 1.4rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: #ffffff;
+      font: inherit;
+      font-size: clamp(1.02rem, 2.2vw, 1.22rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.28);
+    }
+
+    #toggle-parts-btn:hover { background: var(--green-2); }
+
+    #toggle-parts-btn:focus-visible {
+      outline: 2px solid #d1fae5;
+      outline-offset: 3px;
+    }
+
+    #parts-panel[hidden] { display: none; }
+
+    .compare {
+      overflow-x: auto;
+      margin: 0 0 0.2rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-solid);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    th, td {
+      padding: 0.78rem 0.85rem;
+      text-align: left;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #151c26;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    td.num,
+    th.num {
+      width: 1%;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    td.part-name { font-weight: 700; white-space: nowrap; }
+
+    td.spec { color: var(--muted); font-size: 0.92rem; max-width: 28rem; }
+
+    td.price {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.7rem;
+      padding: 0.1rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .store-badge.morele {
+      background: rgba(125, 211, 252, 0.16);
+      color: var(--morele);
+    }
+
+    .store-badge.krsystem {
+      background: rgba(253, 186, 116, 0.16);
+      color: var(--krsystem);
+    }
+
+    .offer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.25rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .offer-btn:hover {
+      background: var(--green-2);
+      color: #fff;
+    }
+
+    tfoot td {
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 0;
+      background: rgba(52, 211, 153, 0.1);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    tfoot .total-label { font-weight: 800; }
+
+    tfoot .total-price {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+    }
+
+    .compat-box {
+      margin: 1rem 0 0;
+      padding: 1rem 1.05rem 0.95rem;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 14px 14px 0;
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .compat-box h3 {
+      margin: 0 0 0.55rem;
+      color: var(--accent-2);
+      font-size: 1.02rem;
+    }
+
+    .compat-box p {
+      margin: 0 0 0.65rem;
+      color: var(--muted);
+    }
+
+    .compat-box p:last-child { margin-bottom: 0; }
+
+    footer { padding: 0 0 2.2rem; }
+
+    footer p {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 980px) {
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 1.25rem)); }
+      section { padding: 1.05rem 0.85rem 0.95rem; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .compare { overflow: visible; border: 0; background: transparent; }
+      table { min-width: 0; }
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      table, tbody, tfoot, tr, td { display: block; }
+      tbody tr.part-row,
+      tfoot tr.total-row {
+        margin: 0 0 0.6rem;
+        padding: 0.75rem 0.85rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #141b24;
+      }
+      tfoot tr.total-row {
+        border-color: rgba(52, 211, 153, 0.35);
+        background: rgba(52, 211, 153, 0.1);
+      }
+      td {
+        display: grid;
+        grid-template-columns: minmax(7.4rem, 40%) 1fr;
+        gap: 0.55rem;
+        padding: 0.18rem 0;
+        border: 0;
+        align-items: center;
+      }
+      td::before {
+        color: var(--faint);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      td:nth-child(1)::before { content: "#"; }
+      td:nth-child(2)::before { content: "Podzespół"; }
+      td:nth-child(3)::before { content: "Model i specyfikacja"; }
+      td:nth-child(4)::before { content: "Sklep"; }
+      td:nth-child(5)::before { content: "Cena (zł)"; }
+      td:nth-child(6)::before { content: "Oferta"; }
+      tfoot td:nth-child(1)::before { content: "Suma"; }
+      tfoot td:nth-child(2)::before { content: ""; }
+      tfoot td:nth-child(2) { display: none; }
+      td.num,
+      td.price { text-align: left; }
+      td.spec { max-width: none; }
+      td .store-badge,
+      td .offer-btn {
+        justify-self: start;
+        width: max-content;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Wróć do F1 2027</a>
+    <header class="hero">
+      <p class="eyebrow">Zestaw PC · GTA 6 · sama skrzynka</p>
+      <h1>Komputer gamingowy pod GTA 6 — sama skrzynka</h1>
+      <p class="lede">Osiem zweryfikowanych podzespołów na platformie AM5, złożonych jako kompletna jednostka bez monitora, klawiatury, myszy i systemu operacyjnego. Łączna cena części: <strong>7 870,42 zł</strong> bez kosztów dostawy. Data weryfikacji ofert: <strong>24.12.2026</strong>.</p>
+      <nav class="nav" aria-label="Na tej stronie">
+        <a href="#podsumowanie">Podsumowanie</a>
+        <a href="#komponenty">Komponenty</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="podsumowanie" aria-labelledby="podsumowanie-heading">
+        <p class="section-kicker">01 — Szybki przegląd</p>
+        <h2 id="podsumowanie-heading">Skrzynka pod wymagające granie 1080p i 1440p</h2>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Podzespoły</h3>
+            <span class="kpi-value">8 podzespołów</span>
+            <p>Procesor, chłodzenie, płyta główna, pamięć RAM, karta graficzna, dysk SSD, zasilacz i obudowa — kompletna jednostka gotowa do złożenia.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Łączna cena</h3>
+            <span class="kpi-value">7 870,42 zł</span>
+            <div class="stat-row">
+              <span class="stat">bez dostawy</span>
+            </div>
+            <p>Suma ośmiu aktualnych ofert z Morele.net i KR System. Koszty wysyłki nie są wliczone.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Zakres zestawu</h3>
+            <span class="kpi-value">Sama skrzynka</span>
+            <div class="stat-row">
+              <span class="stat">brak monitora</span>
+              <span class="stat">brak klawiatury</span>
+              <span class="stat">brak myszy</span>
+              <span class="stat">brak systemu</span>
+            </div>
+            <p>W zestawie nie ma monitora, klawiatury, myszy ani systemu operacyjnego — tylko sama skrzynka.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Weryfikacja</h3>
+            <span class="kpi-value">24.12.2026</span>
+            <p>Ceny, dostępność i adresy ofert sprawdzone 24 grudnia 2026. Przed zakupem potwierdź aktualną cenę na stronie sklepu.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="komponenty" aria-labelledby="komponenty-heading">
+        <p class="section-kicker">02 — Lista części</p>
+        <h2 id="komponenty-heading">Osiem komponentów zestawu</h2>
+        <p class="lede" style="margin-top:0">Pełna lista modeli, specyfikacji, sklepów i cen pojawia się po kliknięciu przycisku poniżej.</p>
+        <div class="reveal-wrap">
+          <button type="button" id="toggle-parts-btn" aria-expanded="false" aria-controls="parts-panel">Pokaż listę komponentów (8 części — 7 870,42 zł)</button>
+          <div id="parts-panel" hidden>
+            <div class="compare" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num" scope="col">#</th>
+                    <th scope="col">Podzespół</th>
+                    <th scope="col">Model i specyfikacja</th>
+                    <th scope="col">Sklep</th>
+                    <th class="num" scope="col">Cena (zł)</th>
+                    <th scope="col">Oferta</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="part-row">
+                    <td class="num">1</td>
+                    <td class="part-name">Procesor (CPU)</td>
+                    <td class="spec">Procesor AMD Ryzen 5 7500F, 3.7 GHz, 32 MB, OEM (100-000000597) — AM5, 6 rdzeni / 12 wątków, Zen 4, boost do 5.0 GHz (wersja OEM bez chłodzenia)</td>
+                    <td><span class="store-badge morele">Morele.net</span></td>
+                    <td class="price">589,00 zł</td>
+                    <td><a class="offer-btn" href="https://www.morele.net/procesor-amd-ryzen-5-7500f-3-7-ghz-32-mb-oem-100-000000597-13113437/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+                  </tr>
+                  <tr class="part-row">
+                    <td class="num">2</td>
+                    <td class="part-name">Chłodzenie CPU</td>
+                    <td class="spec">Chłodzenie CPU Thermalright Peerless Assassin 120 SE — dwuwieżowe, 2x 120 mm, wsparcie AM5, wysokość 155 mm</td>
+                    <td><span class="store-badge morele">Morele.net</span></td>
+                    <td class="price">98,00 zł</td>
+                    <td><a class="offer-btn" href="https://www.morele.net/chlodzenie-cpu-thermalright-peerless-assassin-120-se-14181482/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+                  </tr>
+                  <tr class="part-row">
+                    <td class="num">3</td>
+                    <td class="part-name">Płyta główna</td>
+                    <td class="spec">Płyta główna ASRock B650M-H/M.2+ — AM5, chipset B650, DDR5 (2 sloty), Micro ATX, 2x M.2 (PCIe 5.0 + 4.0)</td>
+                    <td><span class="store-badge morele">Morele.net</span></td>
+                    <td class="price">402,30 zł</td>
+                    <td><a class="offer-btn" href="https://www.morele.net/plyta-glowna-asrock-b650m-h-m-2-13097380/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+                  </tr>
+                  <tr class="part-row">
+                    <td class="num">4</td>
+                    <td class="part-name">Pamięć RAM</td>
+                    <td class="spec">Pamięć GoodRam IRDM, DDR5, 32 GB, 6000MHz, CL30 (IR-6000D564L30S/32GDC) — 2x16 GB, AMD EXPO, niski profil</td>
+                    <td><span class="store-badge morele">Morele.net</span></td>
+                    <td class="price">2 399,00 zł</td>
+                    <td><a class="offer-btn" href="https://www.morele.net/pamiec-goodram-irdm-ddr5-32-gb-6000mhz-cl30-ir-6000d564l30s-32gdc-13115327/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+                  </tr>
+                  <tr class="part-row">
+                    <td class="num">5</td>
+                    <td class="part-name">Karta graficzna (GPU)</td>
+                    <td class="spec">ASRock Radeon RX 9060 XT Challenger 16GB GDDR6 128bit 2DP/HDMI — RDNA 4, 16 GB VRAM, długość 249 mm, 1x 8-pin, rekomendowany zasilacz 550 W</td>
+                    <td><span class="store-badge krsystem">KR System</span></td>
+                    <td class="price">3 299,00 zł</td>
+                    <td><a class="offer-btn" href="https://www.krsystem.pl/asrock_karta_graficzna_radeon_rx_9060_xt_challenger_16gb_gddr6-item-78768.html" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+                  </tr>
+                  <tr class="part-row">
+                    <td class="num">6</td>
+                    <td class="part-name">Dysk SSD NVMe</td>
+                    <td class="spec">Dysk SSD Kingston SNV3S 1TB M.2 2280 PCI-E x4 Gen4 NVMe (SNV3S/1000G) — 1 TB, M.2 2280, PCIe 4.0, odczyt do 6000 MB/s</td>
+                    <td><span class="store-badge morele">Morele.net</span></td>
+                    <td class="price">665,12 zł</td>
+                    <td><a class="offer-btn" href="https://www.morele.net/dysk-ssd-kingston-snv3s-1tb-m-2-2280-pci-e-x4-gen4-nvme-snv3s-1000g-13812568/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+                  </tr>
+                  <tr class="part-row">
+                    <td class="num">7</td>
+                    <td class="part-name">Zasilacz (PSU)</td>
+                    <td class="spec">Zasilacz PREYON Eagle Power GOLD 750W PCI-E 5.1, ATX 3.1, 80 Plus Gold (PEPG750W) — 750 W, 80+ Gold, ATX 3.1, w pełni modularny, 5 lat gwarancji</td>
+                    <td><span class="store-badge morele">Morele.net</span></td>
+                    <td class="price">234,00 zł</td>
+                    <td><a class="offer-btn" href="https://www.morele.net/zasilacz-preyon-eagle-power-gold-750w-pci-e-5-1-atx-3-1-80-plus-gold-pepg750w-14136852/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+                  </tr>
+                  <tr class="part-row">
+                    <td class="num">8</td>
+                    <td class="part-name">Obudowa</td>
+                    <td class="spec">Obudowa Endorfy Ventum 200 Air (EY2A002) — front mesh, ATX / Micro ATX, 4 wentylatory w zestawie, GPU do 315 mm, chłodzenie do 161 mm</td>
+                    <td><span class="store-badge morele">Morele.net</span></td>
+                    <td class="price">184,00 zł</td>
+                    <td><a class="offer-btn" href="https://www.morele.net/obudowa-endorfy-ventum-200-air-ey2a002-11788477/" target="_blank" rel="noopener noreferrer">Zobacz ofertę</a></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="total-row">
+                    <td class="total-label" colspan="4"><strong>Razem: 7 870,42 zł</strong> (bez kosztów dostawy)</td>
+                    <td class="price total-price"><strong>7 870,42 zł</strong></td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <aside class="compat-box" aria-labelledby="compat-heading">
+              <h3 id="compat-heading">Kompatybilność i kontekst rynkowy</h3>
+              <p>Wszystkie 8 części jest zweryfikowanych jako kompatybilne: procesor AM5, płyta B650M AM5, pamięć 2x16 GB DDR5 EXPO, dysk M.2 PCIe 4.0, chłodzenie o wysokości 155 mm w obudowie z limitem 161 mm, karta graficzna o długości 249 mm w obudowie z limitem 315 mm oraz zasilacz 750 W 80+ Gold ATX 3.1 z wtyczką 8-pin PCIe.</p>
+              <p>GTA 6 zadebiutowało na konsolach 19 listopada 2026 i nie ma jeszcze oficjalnych wymagań na PC. Ten zestaw jest więc złożony pod wymagające, współczesne granie AAA w 1080p i 1440p.</p>
+              <p>Obecne polskie ceny 32 GB DDR5 (około 2 399 zł) oraz kart z 16 GB VRAM (około 3 299 zł) stanowią większość łącznej kwoty 7 870,42 zł.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ceny i dostępność według zweryfikowanych ofert z 24 grudnia 2026. Przed zakupem sprawdź aktualną cenę i dostępność na stronie sklepu. Zestaw nie obejmuje monitora, klawiatury, myszy, systemu operacyjnego ani kosztów dostawy.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var button = document.getElementById("toggle-parts-btn");
+      var panel = document.getElementById("parts-panel");
+      if (!button || !panel) return;
+
+      var showLabel = "Pokaż listę komponentów (8 części — 7 870,42 zł)";
+      var hideLabel = "Ukryj listę komponentów";
+
+      button.addEventListener("click", function () {
+        var expanded = button.getAttribute("aria-expanded") === "true";
+        if (expanded) {
+          panel.hidden = true;
+          button.setAttribute("aria-expanded", "false");
+          button.textContent = showLabel;
+        } else {
+          panel.hidden = false;
+          button.setAttribute("aria-expanded", "true");
+          button.textContent = hideLabel;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
