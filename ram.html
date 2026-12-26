@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Historia cen detalicznych pamięci RAM 32 GB (zestawy 2×16 GB) DDR4 i DDR5 od stycznia 2020 do grudnia 2026 — wykres miesięczny w PLN i USD.">
+  <title>RAM 32 GB — historia cen DDR4 i DDR5 (2020–2026)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316a34a'/><rect x='3' y='5' width='10' height='6' rx='1' fill='%23070b10'/><rect x='4.2' y='6.2' width='1.4' height='3.6' fill='%2334d399'/><rect x='6.4' y='6.2' width='1.4' height='3.6' fill='%2334d399'/><rect x='8.6' y='6.2' width='1.4' height='3.6' fill='%2334d399'/><rect x='10.8' y='6.2' width='1.4' height='3.6' fill='%2334d399'/></svg>">
+  <style>
+    :root {
+      --bg: #07090c;
+      --panel: rgba(16, 21, 28, 0.92);
+      --panel-solid: #10151c;
+      --panel-2: #171e28;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f7fb;
+      --muted: #9aa6b5;
+      --faint: #7d8a99;
+      --accent: #34d399;
+      --accent-2: #6ee7b7;
+      --gold: #f5d76e;
+      --gold-soft: rgba(245, 215, 110, 0.12);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --ddr4: #38bdf8;
+      --ddr5: #f5d76e;
+      --green: #16a34a;
+      --green-2: #22c55e;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+      --max: 1680px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background:
+        radial-gradient(980px 460px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 58%),
+        radial-gradient(820px 420px at 92% 8%, rgba(52, 211, 153, 0.14), transparent 55%),
+        radial-gradient(700px 380px at 50% 100%, rgba(245, 215, 110, 0.08), transparent 50%),
+        var(--bg);
+    }
+
+    a { color: var(--accent-2); text-underline-offset: 0.18em; }
+    a:hover { color: #d1fae5; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.2rem;
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back:hover { color: var(--text); }
+
+    .hero { padding: 0.4rem 0 1.2rem; }
+
+    .eyebrow {
+      margin: 0.55rem 0 0.7rem;
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4.6vw, 3.05rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .lede {
+      max-width: 58rem;
+      margin: 0.95rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.3rem;
+      padding: 0.3rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    main { padding-bottom: 2.6rem; }
+
+    section {
+      margin-top: 1.15rem;
+      padding: 1.3rem 1.15rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .section-kicker {
+      margin: 0 0 0.35rem;
+      color: var(--faint);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.15rem;
+      align-items: flex-end;
+      margin: 0 0 1rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .control-label {
+      color: var(--faint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .seg {
+      display: inline-flex;
+      padding: 0.18rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .seg button,
+    .toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg button {
+      min-height: 2.15rem;
+      padding: 0.28rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .seg button:hover { color: var(--text); }
+    .seg button[aria-pressed="true"]:hover { color: #fff; background: var(--green-2); }
+
+    .series-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.35rem;
+      padding: 0.28rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .toggle[aria-pressed="true"] {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .toggle[aria-pressed="false"] { opacity: 0.62; }
+
+    .swatch {
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 999px;
+    }
+
+    .swatch.ddr4 { background: var(--ddr4); }
+    .swatch.ddr5 { background: var(--ddr5); }
+    .swatch.interp {
+      background: repeating-linear-gradient(90deg, var(--ddr4) 0 4px, transparent 4px 7px);
+      border: 1px solid var(--ddr4);
+    }
+
+    .chart-shell {
+      position: relative;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-solid);
+    }
+
+    .chart-scroll-hint {
+      margin: 0.55rem 0 0;
+      color: var(--faint);
+      font-size: 0.86rem;
+    }
+
+    #price-chart {
+      display: block;
+      width: 100%;
+      min-width: 1560px;
+      height: auto;
+      aspect-ratio: 1680 / 520;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.15rem;
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 1.6rem;
+      height: 0;
+      border-top: 3px solid currentColor;
+    }
+
+    .legend .ddr4 { color: var(--ddr4); }
+    .legend .ddr5 { color: var(--ddr5); }
+    .legend .interp { color: var(--ddr4); }
+    .legend .interp i { border-top-style: dashed; }
+
+    .tooltip {
+      position: absolute;
+      z-index: 5;
+      min-width: 240px;
+      max-width: min(320px, calc(100% - 16px));
+      padding: 0.7rem 0.8rem 0.75rem;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 12px;
+      background: rgba(8, 12, 16, 0.96);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .tooltip.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .tooltip-date {
+      margin: 0 0 0.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .tooltip p { margin: 0.18rem 0; font-size: 0.95rem; }
+    .tooltip .muted { color: var(--muted); }
+    .tooltip .ddr4 { color: var(--ddr4); font-weight: 700; }
+    .tooltip .ddr5 { color: var(--ddr5); font-weight: 700; }
+
+    .status-pill {
+      display: inline-flex;
+      margin-top: 0.35rem;
+      padding: 0.08rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-pill.observed {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--accent-2);
+    }
+
+    .status-pill.interpolated {
+      background: rgba(245, 215, 110, 0.16);
+      color: var(--gold);
+    }
+
+    .kpi-block + .kpi-block { margin-top: 1.15rem; }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 0.7rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .kpi-card {
+      padding: 1rem 1rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-2);
+    }
+
+    .kpi-card h3 {
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      display: block;
+      color: var(--text);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-meta {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--faint);
+      font-size: 0.86rem;
+    }
+
+    .events {
+      display: grid;
+      gap: 0.7rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 6.4rem minmax(0, 1fr);
+      gap: 0.85rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-2);
+    }
+
+    .event time {
+      color: var(--gold);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .event p { margin: 0; color: var(--muted); }
+
+    .event button {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sources {
+      display: grid;
+      gap: 0.7rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sources li {
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-2);
+    }
+
+    .sources a { font-weight: 700; }
+    .sources .note {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .method {
+      margin: 1rem 0 0;
+      padding: 1rem 1.05rem 0.95rem;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 14px 14px 0;
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .method h3 {
+      margin: 0 0 0.55rem;
+      color: var(--accent-2);
+      font-size: 1.02rem;
+    }
+
+    .method p {
+      margin: 0 0 0.65rem;
+      color: var(--muted);
+    }
+
+    .method p:last-child { margin-bottom: 0; }
+
+    footer { padding: 0 0 2.2rem; }
+
+    footer p {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 1.25rem)); }
+      section { padding: 1.05rem 0.85rem 0.95rem; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .event { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Wróć do F1 2027</a>
+    <header class="hero">
+      <p class="eyebrow">Pamięć RAM · 32 GB · 2×16 GB</p>
+      <h1>Historia cen RAM 32 GB — DDR4 i DDR5</h1>
+      <p class="lede">Miesięczne ceny detaliczne zestawów 32 GB (2×16 GB) od stycznia 2020 do grudnia 2026. Domyślnie pokazujemy średnią kategorii w złotówkach; możesz przełączyć walutę, serie oraz średnią najtańszych ofert Pangoly.</p>
+      <nav class="nav" aria-label="Na tej stronie">
+        <a href="#wykres">Wykres</a>
+        <a href="#wydarzenia">Wydarzenia</a>
+        <a href="#kpi">Podsumowanie</a>
+        <a href="#zrodla">Źródła</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="wykres" aria-labelledby="wykres-heading">
+        <p class="section-kicker">01 — Wykres miesięczny</p>
+        <h2 id="wykres-heading">Ceny RAM 32 GB, styczeń 2020 – grudzień 2026</h2>
+
+        <div class="controls">
+          <div class="control-group">
+            <span class="control-label" id="currency-label">Waluta</span>
+            <div class="seg" role="group" aria-labelledby="currency-label">
+              <button type="button" id="btn-pln" data-currency="pln" aria-pressed="true">PLN</button>
+              <button type="button" id="btn-usd" data-currency="usd" aria-pressed="false">USD</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="metric-label">Miara ceny</span>
+            <div class="seg" role="group" aria-labelledby="metric-label">
+              <button type="button" id="btn-category" data-metric="category" aria-pressed="true">Średnia kategorii</button>
+              <button type="button" id="btn-cheapest" data-metric="cheapest" aria-pressed="false">Średnia najtańszych ofert</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Serie</span>
+            <div class="series-toggles">
+              <button type="button" class="toggle" id="btn-ddr4" aria-pressed="true"><span class="swatch ddr4" aria-hidden="true"></span>DDR4</button>
+              <button type="button" class="toggle" id="btn-ddr5" aria-pressed="true"><span class="swatch ddr5" aria-hidden="true"></span>DDR5</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-shell" id="chart-shell">
+          <svg id="price-chart" viewBox="0 0 1680 520" role="img" aria-labelledby="chart-title chart-desc"></svg>
+          <div class="tooltip" id="tooltip" hidden></div>
+        </div>
+        <p class="chart-scroll-hint">Oś X pokazuje każdy miesiąc: znacznik siatki oraz etykietę roku i numer miesiąca. Najedź kursorem albo kliknij miesiąc, aby zobaczyć szczegóły.</p>
+        <div class="legend" id="chart-legend">
+          <span class="ddr4"><i aria-hidden="true"></i>DDR4 32 GB — dane obserwowane</span>
+          <span class="interp"><i aria-hidden="true"></i>DDR4 2021-05–2021-11 — interpolacja liniowa (linia przerywana)</span>
+          <span class="ddr5"><i aria-hidden="true"></i>DDR5 32 GB — od maja 2022</span>
+        </div>
+        <p class="sr-only" id="chart-title">Wykres miesięcznych cen RAM 32 GB</p>
+        <p class="sr-only" id="chart-desc">84 punkty DDR4 od 2020-01 do 2026-12 oraz 56 punktów DDR5 od 2022-05 do 2026-12.</p>
+        <div class="sr-only" id="live-status" aria-live="polite"></div>
+      </section>
+
+      <section id="wydarzenia" aria-labelledby="events-heading">
+        <p class="section-kicker">02 — Rynek</p>
+        <h2 id="events-heading">Kluczowe wydarzenia cenowe</h2>
+        <ol class="events" id="events-list"></ol>
+      </section>
+
+      <section id="kpi" aria-labelledby="kpi-heading">
+        <p class="section-kicker">03 — Podsumowanie</p>
+        <h2 id="kpi-heading">Karty KPI dla DDR4 i DDR5</h2>
+        <div class="kpi-block">
+          <div class="kpi-head"><span class="swatch ddr4" aria-hidden="true"></span><h3>DDR4 32 GB (2×16 GB)</h3></div>
+          <div class="kpi-grid" id="kpi-ddr4"></div>
+        </div>
+        <div class="kpi-block">
+          <div class="kpi-head"><span class="swatch ddr5" aria-hidden="true"></span><h3>DDR5 32 GB (2×16 GB)</h3></div>
+          <div class="kpi-grid" id="kpi-ddr5"></div>
+        </div>
+      </section>
+
+      <section id="zrodla" aria-labelledby="sources-heading">
+        <p class="section-kicker">04 — Dane</p>
+        <h2 id="sources-heading">Źródła i metodologia</h2>
+        <ul class="sources" id="sources-list"></ul>
+        <div class="method">
+          <h3>Nota metodologiczna</h3>
+          <p>Ceny USD pochodzą z Pangoly (kategoria 32 GB DDR4 / DDR5, region US) oraz — dla DDR4 w okresie 2020-01–2021-04 — z odczytu zarchiwizowanych wykresów PCPartPicker „Average RAM Price (USD) DDR4-3200 2x16GB” w Wayback Machine. Są to przybliżenia rzędu ±3 USD.</p>
+          <p>Ceny PLN: od listopada 2023 bezpośrednie średnie Pangoly dla regionu Polska; wcześniej przeliczenie USD średnim miesięcznym kursem NBP (tabela A) za lata 2020–2023. Średnia najtańszych ofert to miesięczna średnia dziennego minimum w kategorii Pangoly i jest dostępna od grudnia 2021 dla DDR4 oraz od maja 2022 dla DDR5.</p>
+          <p>Miesiące DDR4 2021-05–2021-11 nie mają zweryfikowanego źródła i zostały uzupełnione interpolacją liniową między kwietniem 2021 (PCPartPicker) a grudniem 2021 (Pangoly). Na wykresie ten odcinek jest linią przerywaną. Koszyki PCPartPicker i Pangoly różnią się, więc na styku 2021-04/2021-12 może wystąpić różnica metodologiczna. Grudzień 2021 w Pangoly obejmuje tylko 7 dni, maj 2022 dla DDR5 tylko 10 dni, a grudzień 2026 dane do 25.12.2026.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Dane osadzone lokalnie w tej stronie. <a href="index.html">Wróć do strony głównej F1 2027</a>.</p>
+    </footer>
+  </div>
+
+  <script type="application/json" id="ram-data">{"metadata":{"title":"Ceny detaliczne pamieci RAM 32 GB (zestawy 2x16 GB) DDR4 i DDR5, 2020-01 do 2026-12","title_en":"Retail prices of 32 GB RAM (2x16 GB kits), DDR4 and DDR5, 2020-01 to 2026-12","date_range":{"from":"2020-01","to":"2026-12"},"currency":{"usd":"USD, rynek USA (Pangoly US; PCPartPicker US dla 2020-01..2021-04)","pln":"PLN. 2023-11..2026-12: rzeczywiste srednie ceny Pangoly dla regionu Polska (PLN). 2020-01..2020-12: USD z wykresu PCPartPicker przeliczone srednim miesiecznym kursem NBP (tabela A). 2021-01..2023-10: null (brak pobranego kursu NBP i brak polskich danych Pangoly)."},"price_basis":"Srednia cena kategorii (average of all products in the category), nie najtanszy zestaw. Pole *_cheapest_avg to srednia miesieczna dziennej ceny minimalnej w kategorii Pangoly (najtansza oferta).","methodology_pl":"DDR4 2021-12..2026-12 oraz DDR5 2022-05..2026-12: srednia miesieczna z dziennych srednich cen kategorii \"32GB DDR4\" / \"32GB DDR5\" w Pangoly (region US, USD; region PL, PLN od 2023-11), pobrane z publicznego endpointu danych wykresu Pangoly. DDR4 2020-01..2021-04: wartosci odczytane pikselowo z zarchiwizowanych wykresow PCPartPicker \"Average RAM Price (USD) DDR4-3200 288-pin DIMM 2x16GB\" (migawki Wayback Machine z 2020-06-29, 2021-03-02 i 2021-05-07); tam gdzie wykresy sie pokrywaja, wzieto srednia odczytow (zgodnosc w granicach ok. 3 USD). Sa to przyblizenia, nie dokladne liczby. DDR4 2021-05..2021-11: brak zweryfikowanego zrodla, wiec interpolacja liniowa, oznaczona type=\"interpolated\". PLN: od 2023-11 bezposrednie ceny Pangoly PL; w 2020 przeliczenie USD x sredni miesieczny kurs NBP; dla 2021-01..2023-10 pole pln = null, bo kursow NBP dla tych lat nie pobrano (nie uzupelniano ich szacunkami). Grudzien 2021 w Pangoly obejmuje tylko 7 dni (od 25.12.2021), maj 2022 dla DDR5 tylko 10 dni (od 22.05.2022), grudzien 2026 do 25.12.2026. Uwaga o porownywalnosci: PCPartPicker (DDR4-3200 2x16GB) i Pangoly (cala kategoria 32GB DDR4) to rozne koszyki produktow, wiec na styku 2021-04/2021-12 moze wystepowac roznica metodologiczna. Dane pomocnicze: MemRadar (historia cen Amazon.com z Keepa) dla pojedynczych zestawow - tylko kontrola krzyzowa, punkty sprzed 12.2025 sa przerzedzone (znaczniki podsumowan kwartalnych/miesiecznych).","methodology_en":"DDR4 2021-12..2026-12 and DDR5 2022-05..2026-12: monthly mean of Pangoly daily category-average prices for \"32GB DDR4\" / \"32GB DDR5\" (US region in USD; PL region in PLN from 2023-11), taken from the public data endpoint behind the Pangoly trend chart. DDR4 2020-01..2021-04: values digitized pixel-by-pixel from archived PCPartPicker charts \"Average RAM Price (USD) DDR4-3200 288-pin DIMM 2x16GB\" (Wayback Machine snapshots 2020-06-29, 2021-03-02, 2021-05-07); where charts overlap, readings were averaged (they agree within about 3 USD). These are approximations, not exact figures. DDR4 2021-05..2021-11: no verified source, so linearly interpolated and flagged type=\"interpolated\". PLN: direct Pangoly PL prices from 2023-11; for 2020, USD converted at the NBP monthly average mid rate; for 2021-01..2023-10 pln = null because NBP rates for those years were not retrieved (not estimated). Pangoly December 2021 covers only 7 days (from 2021-12-25), DDR5 May 2022 only 10 days (from 2022-05-22), December 2026 through 2026-12-25. Comparability caveat: PCPartPicker (DDR4-3200 2x16GB) and Pangoly (whole 32GB DDR4 category) are different product baskets, so the 2021-04/2021-12 junction may carry a methodology difference. Supplementary: MemRadar (Amazon.com price history licensed from Keepa) for single kits, cross-check only; points before Dec 2025 are thinned summary markers.","generated_at":"2026-12-26T00:51:21+01:00"},"sources":[{"id":"pangoly_us_ddr4","name":"Pangoly - 32GB DDR4 price trends (US, USD)","url":"https://pangoly.com/en/price-trends/ram/32gb-ddr4","data_url":"https://pangoly.com/en/price-trends/data/ram/32gb-ddr4 (cookie pangoly_store=US)","accessed_date":"2026-12-26","notes":"Daily avg/min/max, 2021-12-25 to 2026-12-25. Category average of all 32GB DDR4 products."},{"id":"pangoly_us_ddr5","name":"Pangoly - 32GB DDR5 price trends (US, USD)","url":"https://pangoly.com/en/price-trends/ram/32gb-ddr5","data_url":"https://pangoly.com/en/price-trends/data/ram/32gb-ddr5 (cookie pangoly_store=US)","accessed_date":"2026-12-26","notes":"Daily avg/min/max, 2022-05-22 to 2026-12-25."},{"id":"pangoly_pl_ddr4","name":"Pangoly - 32GB DDR4 price trends (Poland, PLN)","url":"https://pangoly.com/en/price-trends/ram/32gb-ddr4","data_url":"https://pangoly.com/en/price-trends/data/ram/32gb-ddr4 (region PL)","accessed_date":"2026-12-26","notes":"Daily data 2023-11-02 to 2026-12-25, prices in PLN."},{"id":"pangoly_pl_ddr5","name":"Pangoly - 32GB DDR5 price trends (Poland, PLN)","url":"https://pangoly.com/en/price-trends/ram/32gb-ddr5","data_url":"https://pangoly.com/en/price-trends/data/ram/32gb-ddr5 (region PL)","accessed_date":"2026-12-26","notes":"Daily data 2023-11-02 to 2026-12-25, prices in PLN."},{"id":"pcpp_wayback","name":"PCPartPicker Memory Price Trends (DDR4-3200 2x16GB), archived by Wayback Machine","url":"https://web.archive.org/web/20200629091404/https://pcpartpicker.com/trends/memory/","accessed_date":"2026-12-26","notes":"Chart images from snapshots 2020-06-29, 2021-03-02 (https://web.archive.org/web/20210302093721/https://pcpartpicker.com/trends/memory/) and 2021-05-07 (https://web.archive.org/web/20210507203409/https://pcpartpicker.com/trends/memory/). Values digitized from the black average line; approx +/-3 USD. Amazon excluded from PCPartPicker trends."},{"id":"nbp","name":"NBP tabela A, kurs sredni USD/PLN","url":"https://api.nbp.pl/api/exchangerates/rates/a/usd/2020-01-01/2020-12-31/?format=json","accessed_date":"2026-12-26","notes":"Only 2020 retrieved. Monthly average of daily mid rates used."},{"id":"memradar_ddr4","name":"MemRadar - CORSAIR Vengeance LPX DDR4 32GB 3200 price history (Amazon.com via Keepa)","url":"https://memradar.com/ram/corsair-vengeance-lpx-ddr4-ram-32gb-3200mhz/","accessed_date":"2026-12-26","notes":"Single kit; cross-check only. Page lists yearly averages 2020 $160.62, 2021 $159.13, 2022 $114.91, 2023 $71.88, 2024 $61.09; all-time low $47.49 May 2025."},{"id":"memradar_ddr5","name":"MemRadar - CORSAIR Vengeance RGB DDR5 32GB 6000 CL30 price history (Amazon.com via Keepa)","url":"https://memradar.com/ram/corsair-vengeance-rgb-ddr5-ram-32gb-6000mhz-3/","accessed_date":"2026-12-26","notes":"Single kit from 2022-12; cross-check only."},{"id":"memradar_index","name":"MemRadar Memory Price Index, November 2026","url":"https://memradar.com/price-index/","accessed_date":"2026-12-26","notes":"Median of 24 matched 32GB DDR5 kits rose from about $270 (Nov 2025) to about $600 (Nov 2026)."}],"key_events":[{"month":"2020-03","description_pl":"Poczatek pandemii COVID-19; srednia cena DDR4-3200 2x16GB wg PCPartPicker ok. 183-185 USD w marcu-kwietniu 2020."},{"month":"2020-09","description_pl":"Spadek sredniej ceny DDR4-3200 2x16GB do ok. 160 USD (PCPartPicker, wrzesien-listopad 2020)."},{"month":"2021-04","description_pl":"Wzrost cen: srednia DDR4-3200 2x16GB ok. 222 USD w kwietniu 2021 (PCPartPicker), po ok. 173 USD w styczniu 2021."},{"month":"2022-05","description_pl":"Poczatek danych Pangoly dla 32GB DDR5 (srednia ok. 324 USD w maju 2022); DDR5 wyraznie drozsze od DDR4 (ok. 214 USD)."},{"month":"2022-06","description_pl":"Poczatek wyraznych spadkow cen: DDR4 32GB z ok. 214 USD (maj 2022) do ok. 163 USD (grudzien 2022); DDR5 z ok. 290 do ok. 205 USD."},{"month":"2023-09","description_pl":"DDR5 32GB na dnie: srednia ok. 115 USD (wrzesien 2023)."},{"month":"2023-10","description_pl":"DDR4 32GB lokalne minimum ok. 93 USD (pazdziernik 2023), potem lekki wzrost na przelomie 2023/2024."},{"month":"2025-02","description_pl":"Najnizsza srednia DDR4 32GB w calym okresie: ok. 78 USD (luty-marzec 2025, Pangoly US); DDR5 ok. 120 USD."},{"month":"2025-06","description_pl":"Poczatek wzrostu cen pamieci w 2025 r.: DDR4 z ok. 80 USD (maj) do ok. 106 USD (lipiec)."},{"month":"2025-11","description_pl":"Gwaltowny skok cen: DDR5 32GB srednio ok. 283 USD (z ok. 181 USD w pazdzierniku), DDR4 ok. 162 USD."},{"month":"2026-04","description_pl":"DDR4 32GB srednio ok. 291 USD (kwiecien 2026), najwyzszy poziom DDR4 w serii Pangoly."},{"month":"2026-11","description_pl":"Wg MemRadar mediana 24 zestawow 32GB DDR5 wzrosla z ok. 270 USD (listopad 2025) do ok. 600 USD (listopad 2026)."},{"month":"2026-12","description_pl":"DDR5 32GB nadal drozeje: srednia Pangoly US ok. 661 USD, w Polsce ok. 3359 zl; DDR4 ok. 289 USD / ok. 1562 zl."}],"series":{"ddr4_32gb":[{"month":"2020-01","usd":173.3,"pln":664.07,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.8319},{"month":"2020-02","usd":177.2,"pln":694.84,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.9212},{"month":"2020-03","usd":183.6,"pln":736.9,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":4.0136},{"month":"2020-04","usd":182.8,"pln":764.41,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":4.1817},{"month":"2020-05","usd":178.9,"pln":744.21,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":4.1599},{"month":"2020-06","usd":176.1,"pln":694.77,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.9453},{"month":"2020-07","usd":170.8,"pln":663.76,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.8862},{"month":"2020-08","usd":165.8,"pln":616.78,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.72},{"month":"2020-09","usd":160.8,"pln":609.9,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.7929},{"month":"2020-10","usd":159.2,"pln":614.62,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.8607},{"month":"2020-11","usd":160.8,"pln":611.3,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.8016},{"month":"2020-12","usd":170.0,"pln":625.72,"type":"observed","source_ids":["pcpp_wayback","nbp"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD.","pln_method":"converted_usd_x_nbp_monthly_avg","usd_pln_rate":3.6807},{"month":"2021-01","usd":174.2,"pln":649.51,"type":"observed","source_ids":["pcpp_wayback"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD. PLN: brak pobranego kursu NBP dla 2021. / PLN: NBP rate for 2021 not retrieved.","pln_method":"usd_x_nbp_monthly_avg","nbp_usd_pln":3.7286},{"month":"2021-02","usd":185.8,"pln":690.72,"type":"observed","source_ids":["pcpp_wayback"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD. PLN: brak pobranego kursu NBP dla 2021. / PLN: NBP rate for 2021 not retrieved.","pln_method":"usd_x_nbp_monthly_avg","nbp_usd_pln":3.7176},{"month":"2021-03","usd":210.0,"pln":811.43,"type":"observed","source_ids":["pcpp_wayback"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD. PLN: brak pobranego kursu NBP dla 2021. / PLN: NBP rate for 2021 not retrieved.","pln_method":"usd_x_nbp_monthly_avg","nbp_usd_pln":3.8639},{"month":"2021-04","usd":221.7,"pln":845.96,"type":"observed","source_ids":["pcpp_wayback"],"usd_method":"chart_digitized","note":"Odczyt z wykresu PCPartPicker (srednia DDR4-3200 2x16GB, archiwum Wayback); dokladnosc ok. +/-3 USD. / Read off the archived PCPartPicker chart (average DDR4-3200 2x16GB); accuracy about +/-3 USD. PLN: brak pobranego kursu NBP dla 2021. / PLN: NBP rate for 2021 not retrieved.","pln_method":"usd_x_nbp_monthly_avg","nbp_usd_pln":3.8158},{"month":"2021-05","usd":221.48,"pln":825.29,"type":"interpolated","source_ids":[],"note":"Brak zweryfikowanego zrodla dla tego miesiaca; interpolacja liniowa miedzy 2021-04 (PCPartPicker) a 2021-12 (Pangoly US). / No verified source; linear interpolation between 2021-04 (PCPartPicker) and 2021-12 (Pangoly US).","nbp_usd_pln":3.7262,"pln_method":"usd_x_nbp_monthly_avg"},{"month":"2021-06","usd":221.25,"pln":827.39,"type":"interpolated","source_ids":[],"note":"Brak zweryfikowanego zrodla dla tego miesiaca; interpolacja liniowa miedzy 2021-04 (PCPartPicker) a 2021-12 (Pangoly US). / No verified source; linear interpolation between 2021-04 (PCPartPicker) and 2021-12 (Pangoly US).","nbp_usd_pln":3.7396,"pln_method":"usd_x_nbp_monthly_avg"},{"month":"2021-07","usd":221.03,"pln":853.23,"type":"interpolated","source_ids":[],"note":"Brak zweryfikowanego zrodla dla tego miesiaca; interpolacja liniowa miedzy 2021-04 (PCPartPicker) a 2021-12 (Pangoly US). / No verified source; linear interpolation between 2021-04 (PCPartPicker) and 2021-12 (Pangoly US).","nbp_usd_pln":3.8602,"pln_method":"usd_x_nbp_monthly_avg"},{"month":"2021-08","usd":220.81,"pln":857.16,"type":"interpolated","source_ids":[],"note":"Brak zweryfikowanego zrodla dla tego miesiaca; interpolacja liniowa miedzy 2021-04 (PCPartPicker) a 2021-12 (Pangoly US). / No verified source; linear interpolation between 2021-04 (PCPartPicker) and 2021-12 (Pangoly US).","nbp_usd_pln":3.8819,"pln_method":"usd_x_nbp_monthly_avg"},{"month":"2021-09","usd":220.59,"pln":855.83,"type":"interpolated","source_ids":[],"note":"Brak zweryfikowanego zrodla dla tego miesiaca; interpolacja liniowa miedzy 2021-04 (PCPartPicker) a 2021-12 (Pangoly US). / No verified source; linear interpolation between 2021-04 (PCPartPicker) and 2021-12 (Pangoly US).","nbp_usd_pln":3.8797,"pln_method":"usd_x_nbp_monthly_avg"},{"month":"2021-10","usd":220.36,"pln":872.64,"type":"interpolated","source_ids":[],"note":"Brak zweryfikowanego zrodla dla tego miesiaca; interpolacja liniowa miedzy 2021-04 (PCPartPicker) a 2021-12 (Pangoly US). / No verified source; linear interpolation between 2021-04 (PCPartPicker) and 2021-12 (Pangoly US).","nbp_usd_pln":3.96,"pln_method":"usd_x_nbp_monthly_avg"},{"month":"2021-11","usd":220.14,"pln":898.03,"type":"interpolated","source_ids":[],"note":"Brak zweryfikowanego zrodla dla tego miesiaca; interpolacja liniowa miedzy 2021-04 (PCPartPicker) a 2021-12 (Pangoly US). / No verified source; linear interpolation between 2021-04 (PCPartPicker) and 2021-12 (Pangoly US).","nbp_usd_pln":4.0794,"pln_method":"usd_x_nbp_monthly_avg"},{"month":"2021-12","usd":219.92,"pln":898.27,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":95.26,"note":"Pangoly US: tylko 7 dni danych (25-31 dnia miesiaca). / Pangoly US: only 7 days of data. PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","pln_method":"usd_x_nbp_monthly_avg","nbp_usd_pln":4.0845,"pln_cheapest_avg":389.09},{"month":"2022-01","usd":224.49,"pln":902.5,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":90.92,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.0202,"pln_cheapest_avg":365.52},{"month":"2022-02","usd":224.43,"pln":900.83,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":95.42,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.0139,"pln_cheapest_avg":383.0},{"month":"2022-03","usd":223.32,"pln":963.71,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":99.83,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3154,"pln_cheapest_avg":430.8},{"month":"2022-04","usd":224.54,"pln":964.48,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":97.38,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.2954,"pln_cheapest_avg":418.28},{"month":"2022-05","usd":213.74,"pln":939.21,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":87.89,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3942,"pln_cheapest_avg":386.2},{"month":"2022-06","usd":184.59,"pln":809.69,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":75.0,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3864,"pln_cheapest_avg":328.98},{"month":"2022-07","usd":182.18,"pln":853.83,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":68.35,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.6867,"pln_cheapest_avg":320.34},{"month":"2022-08","usd":182.64,"pln":852.13,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":69.05,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.6657,"pln_cheapest_avg":322.16},{"month":"2022-09","usd":179.61,"pln":860.02,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":62.66,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.7882,"pln_cheapest_avg":300.03},{"month":"2022-10","usd":172.28,"pln":842.35,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":61.8,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.8894,"pln_cheapest_avg":302.17},{"month":"2022-11","usd":166.06,"pln":764.37,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":59.84,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.603,"pln_cheapest_avg":275.44},{"month":"2022-12","usd":162.79,"pln":720.32,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":55.21,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.4249,"pln_cheapest_avg":244.3},{"month":"2023-01","usd":155.39,"pln":676.82,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":49.89,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3556,"pln_cheapest_avg":217.3},{"month":"2023-02","usd":149.44,"pln":661.55,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":48.87,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.4268,"pln_cheapest_avg":216.34},{"month":"2023-03","usd":143.73,"pln":630.06,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":44.83,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3837,"pln_cheapest_avg":196.52},{"month":"2023-04","usd":137.9,"pln":583.33,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":39.76,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.2301,"pln_cheapest_avg":168.19},{"month":"2023-05","usd":121.43,"pln":507.14,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.21,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.1764,"pln_cheapest_avg":151.23},{"month":"2023-06","usd":101.68,"pln":418.56,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":34.63,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.1164,"pln_cheapest_avg":142.55},{"month":"2023-07","usd":105.26,"pln":423.04,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":34.99,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.019,"pln_cheapest_avg":140.62},{"month":"2023-08","usd":99.63,"pln":407.28,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":31.99,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.088,"pln_cheapest_avg":130.77},{"month":"2023-09","usd":94.4,"pln":406.24,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":33.83,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3033,"pln_cheapest_avg":145.58},{"month":"2023-10","usd":93.17,"pln":397.92,"type":"observed","source_ids":["pangoly_us_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":35.25,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.2708,"pln_cheapest_avg":150.55},{"month":"2023-11","usd":103.19,"pln":538.43,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":37.05,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":155.82},{"month":"2023-12","usd":109.58,"pln":532.07,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":37.0,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":139.99},{"month":"2024-01","usd":111.42,"pln":527.37,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.45,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":139.99},{"month":"2024-02","usd":112.63,"pln":581.4,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.51,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":139.99},{"month":"2024-03","usd":99.76,"pln":566.06,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.48,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":245.46},{"month":"2024-04","usd":93.83,"pln":513.75,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.97,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":290.7},{"month":"2024-05","usd":92.73,"pln":506.19,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.98,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":286.99},{"month":"2024-06","usd":91.32,"pln":496.86,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.99,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":272.43},{"month":"2024-07","usd":87.89,"pln":486.35,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.99,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":250.27},{"month":"2024-08","usd":82.69,"pln":457.54,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.99,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":239.36},{"month":"2024-09","usd":83.27,"pln":444.96,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.99,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":214.09},{"month":"2024-10","usd":82.41,"pln":437.39,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.41,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":205.93},{"month":"2024-11","usd":80.12,"pln":434.32,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":35.33,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":206.97},{"month":"2024-12","usd":79.69,"pln":440.68,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":33.97,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":212.08},{"month":"2025-01","usd":79.9,"pln":437.49,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":31.07,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":219.95},{"month":"2025-02","usd":78.17,"pln":419.56,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":30.85,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":205.71},{"month":"2025-03","usd":78.21,"pln":404.82,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":28.55,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":196.89},{"month":"2025-04","usd":79.94,"pln":392.93,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":32.43,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":198.29},{"month":"2025-05","usd":79.78,"pln":392.23,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":34.47,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":206.05},{"month":"2025-06","usd":89.25,"pln":436.15,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":35.11,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":213.88},{"month":"2025-07","usd":105.97,"pln":531.68,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":36.92,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":224.02},{"month":"2025-08","usd":114.61,"pln":553.59,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":34.69,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":234.27},{"month":"2025-09","usd":117.35,"pln":586.48,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":34.53,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":244.99},{"month":"2025-10","usd":128.56,"pln":651.09,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":47.84,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":257.07},{"month":"2025-11","usd":162.0,"pln":851.52,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":75.32,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":391.81},{"month":"2025-12","usd":206.51,"pln":1086.54,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":106.59,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":394.78},{"month":"2026-01","usd":248.3,"pln":1304.88,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":118.19,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":741.75},{"month":"2026-02","usd":272.19,"pln":1391.61,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":145.52,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":926.74},{"month":"2026-03","usd":285.99,"pln":1487.65,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":157.29,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":914.25},{"month":"2026-04","usd":291.18,"pln":1474.12,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":153.99,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":864.87},{"month":"2026-05","usd":289.4,"pln":1406.32,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":89.22,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":902.11},{"month":"2026-06","usd":279.25,"pln":1390.18,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":77.6,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1000.63},{"month":"2026-07","usd":272.04,"pln":1391.41,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":102.73,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":881.03},{"month":"2026-08","usd":274.84,"pln":1338.98,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":100.69,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":899.0},{"month":"2026-09","usd":278.24,"pln":1382.39,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":131.51,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":936.39},{"month":"2026-10","usd":288.17,"pln":1502.57,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":123.56,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1021.5},{"month":"2026-11","usd":290.99,"pln":1536.41,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":133.98,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1153.08},{"month":"2026-12","usd":288.68,"pln":1562.03,"type":"observed","source_ids":["pangoly_us_ddr4","pangoly_pl_ddr4"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":130.15,"note":"Pangoly US: tylko 25 dni danych (1-25 dnia miesiaca). / Pangoly US: only 25 days of data.","pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1156.57}],"ddr5_32gb":[{"month":"2022-05","usd":324.44,"pln":1425.64,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":272.39,"note":"Pangoly US: tylko 10 dni danych (seria zaczyna sie 2022-05-22). / Pangoly US: only 10 days of data (series starts 2022-05-22). PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","pln_method":"usd_x_nbp_monthly_avg","nbp_usd_pln":4.3942,"pln_cheapest_avg":1196.93},{"month":"2022-06","usd":290.26,"pln":1273.2,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":176.55,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3864,"pln_cheapest_avg":774.42},{"month":"2022-07","usd":282.0,"pln":1321.66,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":166.35,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.6867,"pln_cheapest_avg":779.64},{"month":"2022-08","usd":265.7,"pln":1239.66,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":147.48,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.6657,"pln_cheapest_avg":688.09},{"month":"2022-09","usd":244.21,"pln":1169.34,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":134.99,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.7882,"pln_cheapest_avg":646.36},{"month":"2022-10","usd":231.78,"pln":1133.28,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":133.05,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.8894,"pln_cheapest_avg":650.54},{"month":"2022-11","usd":211.64,"pln":974.18,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":120.26,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.603,"pln_cheapest_avg":553.56},{"month":"2022-12","usd":204.65,"pln":905.55,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":118.38,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.4249,"pln_cheapest_avg":523.82},{"month":"2023-01","usd":176.6,"pln":769.21,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":112.35,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3556,"pln_cheapest_avg":489.36},{"month":"2023-02","usd":161.03,"pln":712.85,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":98.74,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.4268,"pln_cheapest_avg":437.11},{"month":"2023-03","usd":151.96,"pln":666.14,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":90.76,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3837,"pln_cheapest_avg":397.86},{"month":"2023-04","usd":137.88,"pln":583.24,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":81.32,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.2301,"pln_cheapest_avg":343.99},{"month":"2023-05","usd":125.78,"pln":525.3,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":71.44,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.1764,"pln_cheapest_avg":298.36},{"month":"2023-06","usd":123.87,"pln":509.9,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":68.78,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.1164,"pln_cheapest_avg":283.13},{"month":"2023-07","usd":120.24,"pln":483.24,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":66.09,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.019,"pln_cheapest_avg":265.61},{"month":"2023-08","usd":116.42,"pln":475.92,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":67.66,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.088,"pln_cheapest_avg":276.59},{"month":"2023-09","usd":114.84,"pln":494.2,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":69.99,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.3033,"pln_cheapest_avg":301.19},{"month":"2023-10","usd":117.29,"pln":500.93,"type":"observed","source_ids":["pangoly_us_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":69.85,"pln_method":"usd_x_nbp_monthly_avg","note":"PLN: brak zweryfikowanego kursu NBP ani polskich cen dla tego miesiaca (nie pobrano). / PLN: no verified NBP rate or Polish price retrieved for this month.","nbp_usd_pln":4.2708,"pln_cheapest_avg":298.32},{"month":"2023-11","usd":117.61,"pln":670.26,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":67.78,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":404.35},{"month":"2023-12","usd":122.07,"pln":657.7,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":68.73,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":429.1},{"month":"2024-01","usd":128.01,"pln":653.18,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":69.95,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":429.15},{"month":"2024-02","usd":130.81,"pln":667.7,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":72.99,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":417.37},{"month":"2024-03","usd":129.59,"pln":656.31,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":74.91,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":397.53},{"month":"2024-04","usd":130.83,"pln":652.02,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":75.77,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":371.69},{"month":"2024-05","usd":129.75,"pln":655.16,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":75.65,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":366.69},{"month":"2024-06","usd":130.1,"pln":653.07,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":73.25,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":360.43},{"month":"2024-07","usd":128.79,"pln":645.23,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":72.31,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":312.28},{"month":"2024-08","usd":125.46,"pln":627.57,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":72.83,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":280.55},{"month":"2024-09","usd":125.23,"pln":620.77,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":73.69,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":275.95},{"month":"2024-10","usd":124.23,"pln":620.71,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":70.25,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":288.19},{"month":"2024-11","usd":123.68,"pln":624.97,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":66.42,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":290.71},{"month":"2024-12","usd":123.7,"pln":628.13,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":69.34,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":325.48},{"month":"2025-01","usd":122.59,"pln":614.76,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":69.99,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":262.07},{"month":"2025-02","usd":120.05,"pln":596.05,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":69.11,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":241.24},{"month":"2025-03","usd":119.96,"pln":575.9,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":68.8,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":227.91},{"month":"2025-04","usd":124.94,"pln":579.95,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":67.8,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":216.47},{"month":"2025-05","usd":123.98,"pln":590.0,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":67.93,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":221.16},{"month":"2025-06","usd":126.82,"pln":600.7,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":63.09,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":235.33},{"month":"2025-07","usd":129.86,"pln":600.62,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":66.48,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":226.1},{"month":"2025-08","usd":134.09,"pln":607.35,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":68.47,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":223.13},{"month":"2025-09","usd":140.67,"pln":635.65,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":68.76,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":325.18},{"month":"2025-10","usd":181.38,"pln":805.03,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":75.2,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":360.55},{"month":"2025-11","usd":283.1,"pln":1277.49,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":100.1,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":445.56},{"month":"2025-12","usd":381.88,"pln":2025.09,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":121.3,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":621.58},{"month":"2026-01","usd":444.15,"pln":2467.21,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":137.46,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":933.23},{"month":"2026-02","usd":487.96,"pln":2461.59,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":199.42,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1267.52},{"month":"2026-03","usd":506.52,"pln":2397.49,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":202.52,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1418.49},{"month":"2026-04","usd":512.54,"pln":2391.26,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":206.19,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1432.46},{"month":"2026-05","usd":518.75,"pln":2417.46,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":228.27,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1391.76},{"month":"2026-06","usd":524.14,"pln":2447.06,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":199.12,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1525.02},{"month":"2026-07","usd":531.4,"pln":2545.08,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":225.82,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1587.46},{"month":"2026-08","usd":559.05,"pln":2649.95,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":345.03,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1702.8},{"month":"2026-09","usd":576.05,"pln":2774.25,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":328.79,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":1893.04},{"month":"2026-10","usd":607.65,"pln":3091.7,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":345.73,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":2120.18},{"month":"2026-11","usd":631.12,"pln":3276.0,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":363.89,"pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":2410.08},{"month":"2026-12","usd":661.08,"pln":3359.35,"type":"observed","source_ids":["pangoly_us_ddr5","pangoly_pl_ddr5"],"usd_method":"monthly_mean_of_daily_category_average","usd_cheapest_avg":425.47,"note":"Pangoly US: tylko 25 dni danych (seria zaczyna sie 2026-12-01). / Pangoly US: only 25 days of data (series starts 2026-12-01).","pln_method":"pangoly_pl_monthly_mean_of_daily_category_average","pln_cheapest_avg":2472.35}]},"supplementary_crosscheck":{"note":"Not used in the main series. Median of recorded MemRadar/Keepa Amazon.com price points per month for one kit; early points are thinned summary markers (first/lowest/highest/last of a period), so monthly medians are indicative only.","corsair_vengeance_lpx_32gb_ddr4_3200":[{"month":"2020-01","median_recorded_usd":149.99,"n_points":1},{"month":"2020-02","median_recorded_usd":191.99,"n_points":1},{"month":"2020-03","median_recorded_usd":171.19,"n_points":1},{"month":"2020-04","median_recorded_usd":170.16,"n_points":1},{"month":"2020-05","median_recorded_usd":167.99,"n_points":2},{"month":"2020-06","median_recorded_usd":146.99,"n_points":1},{"month":"2020-07","median_recorded_usd":158.23,"n_points":2},{"month":"2020-09","median_recorded_usd":131.48,"n_points":2},{"month":"2020-10","median_recorded_usd":129.14,"n_points":2},{"month":"2020-12","median_recorded_usd":162.95,"n_points":1},{"month":"2021-01","median_recorded_usd":162.64,"n_points":4},{"month":"2021-02","median_recorded_usd":163.79,"n_points":2},{"month":"2021-03","median_recorded_usd":199.99,"n_points":1},{"month":"2021-04","median_recorded_usd":207.99,"n_points":1},{"month":"2021-06","median_recorded_usd":172.49,"n_points":2},{"month":"2021-07","median_recorded_usd":167.49,"n_points":2},{"month":"2021-09","median_recorded_usd":131.77,"n_points":1},{"month":"2021-10","median_recorded_usd":133.99,"n_points":2},{"month":"2021-12","median_recorded_usd":117.49,"n_points":2},{"month":"2022-01","median_recorded_usd":109.99,"n_points":1},{"month":"2022-03","median_recorded_usd":133.99,"n_points":2},{"month":"2022-04","median_recorded_usd":139.99,"n_points":1},{"month":"2022-06","median_recorded_usd":112.99,"n_points":2},{"month":"2022-07","median_recorded_usd":111.49,"n_points":2},{"month":"2022-08","median_recorded_usd":89.99,"n_points":1},{"month":"2022-09","median_recorded_usd":89.99,"n_points":1},{"month":"2022-10","median_recorded_usd":97.99,"n_points":1},{"month":"2022-11","median_recorded_usd":84.99,"n_points":1},{"month":"2022-12","median_recorded_usd":88.99,"n_points":1},{"month":"2023-01","median_recorded_usd":81.99,"n_points":2},{"month":"2023-03","median_recorded_usd":77.48,"n_points":2},{"month":"2023-04","median_recorded_usd":67.99,"n_points":1},{"month":"2023-05","median_recorded_usd":79.98,"n_points":1},{"month":"2023-06","median_recorded_usd":63.99,"n_points":2},{"month":"2023-07","median_recorded_usd":63.99,"n_points":2},{"month":"2023-09","median_recorded_usd":64.99,"n_points":1},{"month":"2023-10","median_recorded_usd":68.99,"n_points":2},{"month":"2023-11","median_recorded_usd":67.99,"n_points":1},{"month":"2023-12","median_recorded_usd":67.99,"n_points":3},{"month":"2024-01","median_recorded_usd":69.99,"n_points":3},{"month":"2024-02","median_recorded_usd":65.49,"n_points":4},{"month":"2024-03","median_recorded_usd":68.99,"n_points":2},{"month":"2024-04","median_recorded_usd":68.99,"n_points":2},{"month":"2024-05","median_recorded_usd":67.99,"n_points":3},{"month":"2024-06","median_recorded_usd":62.99,"n_points":3},{"month":"2024-07","median_recorded_usd":59.99,"n_points":3},{"month":"2024-08","median_recorded_usd":57.99,"n_points":3},{"month":"2024-09","median_recorded_usd":53.99,"n_points":3},{"month":"2024-10","median_recorded_usd":53.97,"n_points":3},{"month":"2024-11","median_recorded_usd":52.49,"n_points":2},{"month":"2024-12","median_recorded_usd":51.99,"n_points":1},{"month":"2025-01","median_recorded_usd":51.49,"n_points":2},{"month":"2025-02","median_recorded_usd":48.99,"n_points":1},{"month":"2025-04","median_recorded_usd":52.48,"n_points":4},{"month":"2025-05","median_recorded_usd":51.64,"n_points":4},{"month":"2025-06","median_recorded_usd":74.6,"n_points":3},{"month":"2025-07","median_recorded_usd":74.99,"n_points":4},{"month":"2025-08","median_recorded_usd":86.99,"n_points":3},{"month":"2025-09","median_recorded_usd":82.99,"n_points":1},{"month":"2025-10","median_recorded_usd":119.99,"n_points":2},{"month":"2025-11","median_recorded_usd":140.99,"n_points":2},{"month":"2025-12","median_recorded_usd":170.99,"n_points":12},{"month":"2026-01","median_recorded_usd":239.15,"n_points":19},{"month":"2026-02","median_recorded_usd":252.99,"n_points":12},{"month":"2026-03","median_recorded_usd":219.99,"n_points":1},{"month":"2026-04","median_recorded_usd":219.99,"n_points":2},{"month":"2026-05","median_recorded_usd":242.99,"n_points":10},{"month":"2026-06","median_recorded_usd":239.99,"n_points":5},{"month":"2026-07","median_recorded_usd":226,"n_points":15},{"month":"2026-08","median_recorded_usd":249.99,"n_points":31},{"month":"2026-09","median_recorded_usd":249.99,"n_points":30},{"month":"2026-10","median_recorded_usd":259.99,"n_points":31},{"month":"2026-11","median_recorded_usd":259.99,"n_points":30},{"month":"2026-12","median_recorded_usd":248.99,"n_points":25}],"corsair_vengeance_rgb_32gb_ddr5_6000_cl30":[{"month":"2022-12","median_recorded_usd":212.99,"n_points":1},{"month":"2023-04","median_recorded_usd":195.51,"n_points":2},{"month":"2023-06","median_recorded_usd":129.99,"n_points":1},{"month":"2023-07","median_recorded_usd":127.49,"n_points":2},{"month":"2023-09","median_recorded_usd":124.99,"n_points":1},{"month":"2023-10","median_recorded_usd":122.49,"n_points":2},{"month":"2023-12","median_recorded_usd":123.99,"n_points":2},{"month":"2024-01","median_recorded_usd":119.99,"n_points":3},{"month":"2024-02","median_recorded_usd":123.99,"n_points":4},{"month":"2024-03","median_recorded_usd":124.99,"n_points":3},{"month":"2024-04","median_recorded_usd":123.99,"n_points":2},{"month":"2024-05","median_recorded_usd":127.99,"n_points":3},{"month":"2024-06","median_recorded_usd":130.49,"n_points":2},{"month":"2024-07","median_recorded_usd":122.99,"n_points":1},{"month":"2024-09","median_recorded_usd":119.99,"n_points":1},{"month":"2024-10","median_recorded_usd":116.84,"n_points":3},{"month":"2024-11","median_recorded_usd":112.76,"n_points":3},{"month":"2024-12","median_recorded_usd":112.49,"n_points":2},{"month":"2025-01","median_recorded_usd":114.99,"n_points":2},{"month":"2025-04","median_recorded_usd":126.99,"n_points":3},{"month":"2025-05","median_recorded_usd":119.99,"n_points":1},{"month":"2025-06","median_recorded_usd":134.99,"n_points":2},{"month":"2025-07","median_recorded_usd":124.99,"n_points":1},{"month":"2025-08","median_recorded_usd":132.49,"n_points":2},{"month":"2025-09","median_recorded_usd":147.49,"n_points":2},{"month":"2025-10","median_recorded_usd":237.99,"n_points":3},{"month":"2025-11","median_recorded_usd":249.4,"n_points":7},{"month":"2025-12","median_recorded_usd":533.5,"n_points":4},{"month":"2026-01","median_recorded_usd":675.0,"n_points":10},{"month":"2026-02","median_recorded_usd":672.39,"n_points":11},{"month":"2026-03","median_recorded_usd":553.49,"n_points":6},{"month":"2026-04","median_recorded_usd":579.32,"n_points":8},{"month":"2026-05","median_recorded_usd":549.99,"n_points":5},{"month":"2026-06","median_recorded_usd":519.99,"n_points":5},{"month":"2026-07","median_recorded_usd":509.99,"n_points":14},{"month":"2026-08","median_recorded_usd":509.99,"n_points":31},{"month":"2026-09","median_recorded_usd":549.99,"n_points":30},{"month":"2026-10","median_recorded_usd":569.99,"n_points":31},{"month":"2026-11","median_recorded_usd":599.97,"n_points":30},{"month":"2026-12","median_recorded_usd":657.99,"n_points":25}]},"nbp_usd_pln_monthly_avg_2020":{"2020-01":3.8319,"2020-02":3.9212,"2020-03":4.0136,"2020-04":4.1817,"2020-05":4.1599,"2020-06":3.9453,"2020-07":3.8862,"2020-08":3.72,"2020-09":3.7929,"2020-10":3.8607,"2020-11":3.8016,"2020-12":3.6807}}</script>
+  <script>
+    (function () {
+      var raw = document.getElementById("ram-data").textContent;
+      var DATA = JSON.parse(raw);
+      var ddr4Rows = DATA.series.ddr4_32gb;
+      var ddr5Rows = DATA.series.ddr5_32gb;
+      var ddr4ByMonth = indexByMonth(ddr4Rows);
+      var ddr5ByMonth = indexByMonth(ddr5Rows);
+      var months = ddr4Rows.map(function (row) { return row.month; });
+
+      var state = {
+        currency: "pln",
+        metric: "category",
+        ddr4: true,
+        ddr5: true,
+        hoverIndex: null,
+        pinnedIndex: null
+      };
+
+      var svg = document.getElementById("price-chart");
+      var shell = document.getElementById("chart-shell");
+      var tooltip = document.getElementById("tooltip");
+      var live = document.getElementById("live-status");
+
+      var layout = {
+        width: 1680,
+        height: 520,
+        left: 72,
+        right: 18,
+        top: 22,
+        bottom: 78
+      };
+
+      function indexByMonth(rows) {
+        var map = {};
+        rows.forEach(function (row) { map[row.month] = row; });
+        return map;
+      }
+
+      function fieldName() {
+        if (state.metric === "cheapest") {
+          return state.currency === "pln" ? "pln_cheapest_avg" : "usd_cheapest_avg";
+        }
+        return state.currency;
+      }
+
+      function secondaryCurrency() {
+        return state.currency === "pln" ? "usd" : "pln";
+      }
+
+      function secondaryField() {
+        if (state.metric === "cheapest") {
+          return secondaryCurrency() === "pln" ? "pln_cheapest_avg" : "usd_cheapest_avg";
+        }
+        return secondaryCurrency();
+      }
+
+      function numeric(row, field) {
+        if (!row) return null;
+        var value = row[field];
+        return typeof value === "number" && isFinite(value) ? value : null;
+      }
+
+      function formatMoney(value, currency) {
+        if (value == null) return "brak danych";
+        if (currency === "pln") {
+          return value.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " zł";
+        }
+        return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD";
+      }
+
+      function monthLabel(ym) {
+        return ym;
+      }
+
+      function polishMonth(ym) {
+        var parts = ym.split("-");
+        return parts[1] + "." + parts[0];
+      }
+
+      function plotWidth() { return layout.width - layout.left - layout.right; }
+      function plotHeight() { return layout.height - layout.top - layout.bottom; }
+
+      function xAt(index) {
+        var slot = plotWidth() / months.length;
+        return layout.left + slot * index + slot / 2;
+      }
+
+      function yAt(value, maxValue) {
+        var h = plotHeight();
+        return layout.top + h - (value / maxValue) * h;
+      }
+
+      function niceMax(value) {
+        if (!(value > 0)) return 1;
+        var exp = Math.pow(10, Math.floor(Math.log10(value)));
+        var n = value / exp;
+        var nice = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+        return nice * exp;
+      }
+
+      function collectValues() {
+        var field = fieldName();
+        var values = [];
+        if (state.ddr4) {
+          ddr4Rows.forEach(function (row) {
+            var v = numeric(row, field);
+            if (v != null) values.push(v);
+          });
+        }
+        if (state.ddr5) {
+          ddr5Rows.forEach(function (row) {
+            var v = numeric(row, field);
+            if (v != null) values.push(v);
+          });
+        }
+        return values;
+      }
+
+      function svgEl(name, attrs) {
+        var el = document.createElementNS("http://www.w3.org/2000/svg", name);
+        Object.keys(attrs || {}).forEach(function (key) {
+          el.setAttribute(key, attrs[key]);
+        });
+        return el;
+      }
+
+      function linePath(points) {
+        return points.map(function (pt, i) {
+          return (i ? "L" : "M") + pt.x.toFixed(2) + " " + pt.y.toFixed(2);
+        }).join(" ");
+      }
+
+      function seriesPoints(rows, maxValue) {
+        var field = fieldName();
+        return months.map(function (month, index) {
+          var row = rows === ddr4Rows ? ddr4ByMonth[month] : ddr5ByMonth[month];
+          var value = numeric(row, field);
+          if (value == null) return null;
+          return {
+            index: index,
+            month: month,
+            value: value,
+            type: row.type || "observed",
+            x: xAt(index),
+            y: yAt(value, maxValue)
+          };
+        });
+      }
+
+      function drawSeries(points, color, dashedInterp) {
+        function flush(bucket, dashed) {
+          if (bucket.length < 2) {
+            bucket.length = 0;
+            return;
+          }
+          svg.appendChild(svgEl("path", {
+            d: linePath(bucket),
+            fill: "none",
+            stroke: color,
+            "stroke-width": dashed ? 2.6 : 2.4,
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round",
+            "stroke-dasharray": dashed ? "7 6" : "none"
+          }));
+          bucket.length = 0;
+        }
+
+        var current = [];
+        var currentDashed = false;
+        for (var i = 1; i < points.length; i++) {
+          var a = points[i - 1];
+          var b = points[i];
+          if (!a || !b) {
+            flush(current, currentDashed);
+            continue;
+          }
+          var dashed = dashedInterp && (a.type === "interpolated" || b.type === "interpolated");
+          if (!current.length) {
+            currentDashed = dashed;
+            current.push(a, b);
+          } else if (dashed !== currentDashed) {
+            flush(current, currentDashed);
+            currentDashed = dashed;
+            current.push(a, b);
+          } else {
+            current.push(b);
+          }
+        }
+        flush(current, currentDashed);
+
+        points.forEach(function (pt) {
+          if (!pt) return;
+          svg.appendChild(svgEl("circle", {
+            cx: pt.x.toFixed(2),
+            cy: pt.y.toFixed(2),
+            r: pt.type === "interpolated" ? 2.4 : 2.1,
+            fill: pt.type === "interpolated" ? "#10151c" : color,
+            stroke: color,
+            "stroke-width": pt.type === "interpolated" ? 1.6 : 0
+          }));
+        });
+      }
+
+      function renderChart() {
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+        var values = collectValues();
+        var maxValue = niceMax(Math.max.apply(null, values.concat([1])) * 1.08);
+        var ticks = 5;
+        var slot = plotWidth() / months.length;
+
+        svg.appendChild(svgEl("rect", {
+          x: 0, y: 0, width: layout.width, height: layout.height, fill: "#10151c"
+        }));
+
+        for (var t = 0; t <= ticks; t++) {
+          var value = (maxValue / ticks) * t;
+          var y = yAt(value, maxValue);
+          svg.appendChild(svgEl("line", {
+            x1: layout.left, x2: layout.width - layout.right,
+            y1: y, y2: y,
+            stroke: "rgba(255,255,255,0.08)",
+            "stroke-width": 1
+          }));
+          var label = svgEl("text", {
+            x: layout.left - 10,
+            y: y + 4,
+            fill: "#9aa6b5",
+            "font-size": "11",
+            "text-anchor": "end",
+            "font-family": "system-ui, sans-serif"
+          });
+          label.textContent = state.currency === "pln"
+            ? Math.round(value).toLocaleString("pl-PL")
+            : Math.round(value).toLocaleString("en-US");
+          svg.appendChild(label);
+        }
+
+        months.forEach(function (month, index) {
+          var x = xAt(index);
+          var yearStart = month.slice(5) === "01";
+          svg.appendChild(svgEl("line", {
+            x1: x, x2: x,
+            y1: layout.top, y2: layout.top + plotHeight(),
+            stroke: yearStart ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.07)",
+            "stroke-width": yearStart ? 1.2 : 1
+          }));
+          svg.appendChild(svgEl("line", {
+            x1: x, x2: x,
+            y1: layout.top + plotHeight(),
+            y2: layout.top + plotHeight() + (yearStart ? 10 : 6),
+            stroke: yearStart ? "#d5dde8" : "#8b97a6",
+            "stroke-width": yearStart ? 1.4 : 1
+          }));
+
+          var monthText = svgEl("text", {
+            x: x,
+            y: layout.top + plotHeight() + 22,
+            fill: "#c5d0dc",
+            "font-size": "9",
+            "text-anchor": "middle",
+            "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          });
+          monthText.textContent = month.slice(5);
+          svg.appendChild(monthText);
+
+          if (yearStart) {
+            var yearText = svgEl("text", {
+              x: x,
+              y: layout.top + plotHeight() + 42,
+              fill: "#f5d76e",
+              "font-size": "12",
+              "font-weight": "700",
+              "text-anchor": "middle",
+              "font-family": "system-ui, sans-serif"
+            });
+            yearText.textContent = month.slice(0, 4);
+            svg.appendChild(yearText);
+          }
+        });
+
+        var axisTitle = svgEl("text", {
+          x: 16,
+          y: layout.top + plotHeight() / 2,
+          fill: "#9aa6b5",
+          "font-size": "12",
+          "text-anchor": "middle",
+          transform: "rotate(-90 16 " + (layout.top + plotHeight() / 2) + ")",
+          "font-family": "system-ui, sans-serif"
+        });
+        axisTitle.textContent = state.currency === "pln" ? "Cena (PLN)" : "Cena (USD)";
+        svg.appendChild(axisTitle);
+
+        if (state.ddr4) drawSeries(seriesPoints(ddr4Rows, maxValue), "#38bdf8", true);
+        if (state.ddr5) drawSeries(seriesPoints(ddr5Rows, maxValue), "#f5d76e", false);
+
+        var active = state.pinnedIndex != null ? state.pinnedIndex : state.hoverIndex;
+        if (active != null) {
+          var hx = xAt(active);
+          svg.appendChild(svgEl("line", {
+            x1: hx, x2: hx,
+            y1: layout.top, y2: layout.top + plotHeight(),
+            stroke: "rgba(255,255,255,0.45)",
+            "stroke-width": 1.2
+          }));
+        }
+
+        months.forEach(function (month, index) {
+          var hit = svgEl("rect", {
+            x: layout.left + slot * index,
+            y: layout.top,
+            width: slot,
+            height: plotHeight(),
+            fill: "transparent",
+            "data-index": String(index)
+          });
+          svg.appendChild(hit);
+        });
+      }
+
+      function statusFor(row) {
+        if (!row) return null;
+        return row.type === "interpolated" ? "interpolated" : "observed";
+      }
+
+      function seriesLine(name, row, cssClass) {
+        var primary = numeric(row, fieldName());
+        var secondary = numeric(row, secondaryField());
+        var status = statusFor(row);
+        var html = '<p class="' + cssClass + '">' + name + ": " + formatMoney(primary, state.currency);
+        if (secondary != null) {
+          html += ' <span class="muted">(' + formatMoney(secondary, secondaryCurrency()) + ")</span>";
+        } else if (row) {
+          html += ' <span class="muted">(druga waluta: brak danych)</span>';
+        }
+        html += "</p>";
+        if (!row) {
+          html = '<p class="' + cssClass + '">' + name + ': <span class="muted">brak danych w tym miesiącu</span></p>';
+        } else if (primary == null) {
+          html = '<p class="' + cssClass + '">' + name + ': <span class="muted">brak danych dla wybranej miary</span></p>';
+        }
+        return { html: html, status: status };
+      }
+
+      function showTooltip(index, clientX, clientY) {
+        var month = months[index];
+        var d4 = ddr4ByMonth[month] || null;
+        var d5 = ddr5ByMonth[month] || null;
+        var left = seriesLine("DDR4", d4, "ddr4");
+        var right = seriesLine("DDR5", month >= "2022-05" ? d5 : null, "ddr5");
+        var statuses = [];
+        if (d4) statuses.push("DDR4: " + (d4.type === "interpolated" ? "interpolowane" : "dane rzeczywiste (observed)"));
+        if (d5) statuses.push("DDR5: dane rzeczywiste (observed)");
+        tooltip.innerHTML =
+          '<p class="tooltip-date">' + monthLabel(month) + "</p>" +
+          left.html +
+          right.html +
+          '<p class="muted">Miara: ' + (state.metric === "cheapest" ? "średnia najtańszych ofert" : "średnia kategorii") +
+          " · waluta: " + state.currency.toUpperCase() + "</p>" +
+          statuses.map(function (text) {
+            var kind = text.indexOf("interpolowane") >= 0 ? "interpolated" : "observed";
+            return '<span class="status-pill ' + kind + '">' + text + "</span> ";
+          }).join("");
+        tooltip.hidden = false;
+        tooltip.classList.add("is-visible");
+
+        var shellRect = shell.getBoundingClientRect();
+        var tipRect = tooltip.getBoundingClientRect();
+        var x = (clientX || shellRect.left + 24) - shellRect.left + shell.scrollLeft + 14;
+        var y = (clientY || shellRect.top + 24) - shellRect.top + 14;
+        var maxX = shell.scrollLeft + shell.clientWidth - tipRect.width - 10;
+        var minX = shell.scrollLeft + 10;
+        if (x > maxX) x = (clientX || shellRect.left) - shellRect.left + shell.scrollLeft - tipRect.width - 14;
+        x = Math.max(minX, Math.min(x, maxX));
+        y = Math.max(10, Math.min(y, shell.clientHeight - tipRect.height - 10));
+        tooltip.style.left = x + "px";
+        tooltip.style.top = y + "px";
+        live.textContent = month + " DDR4 " + formatMoney(numeric(d4, fieldName()), state.currency);
+      }
+
+      function hideTooltip() {
+        if (state.pinnedIndex != null) return;
+        tooltip.classList.remove("is-visible");
+        tooltip.hidden = true;
+      }
+
+      function kpiStats(rows, startMonth) {
+        var field = fieldName();
+        var points = rows.map(function (row) {
+          return { month: row.month, value: numeric(row, field), type: row.type };
+        }).filter(function (pt) { return pt.value != null; });
+        if (!points.length) {
+          return { start: null, min: null, max: null, last: null };
+        }
+        var start = points[0];
+        var last = points[points.length - 1];
+        var min = points[0];
+        var max = points[0];
+        points.forEach(function (pt) {
+          if (pt.value < min.value) min = pt;
+          if (pt.value > max.value) max = pt;
+        });
+        var startRow = rows.filter(function (row) { return row.month === startMonth; })[0];
+        var startValue = numeric(startRow, field);
+        return {
+          start: startValue != null ? { month: startMonth, value: startValue } : start,
+          min: min,
+          max: max,
+          last: numeric(rows[rows.length - 1], field) != null
+            ? { month: rows[rows.length - 1].month, value: numeric(rows[rows.length - 1], field) }
+            : last
+        };
+      }
+
+      function renderKpis() {
+        fillKpi("kpi-ddr4", kpiStats(ddr4Rows, "2020-01"), "Start 01.2020");
+        fillKpi("kpi-ddr5", kpiStats(ddr5Rows, "2022-05"), "Start 05.2022");
+      }
+
+      function fillKpi(id, stats, startLabel) {
+        var root = document.getElementById(id);
+        var cards = [
+          { title: "Start", point: stats.start },
+          { title: "Minimum", point: stats.min },
+          { title: "Maksimum", point: stats.max },
+          { title: "Grudzień 2026", point: stats.last }
+        ];
+        root.innerHTML = cards.map(function (card) {
+          var value = card.point ? formatMoney(card.point.value, state.currency) : "brak danych";
+          var meta = card.point ? polishMonth(card.point.month) : "niedostępne w tej mierze";
+          return '<article class="kpi-card"><h3>' + card.title + '</h3><span class="kpi-value">' + value + '</span><span class="kpi-meta">' + meta + "</span></article>";
+        }).join("");
+      }
+
+      function renderEvents() {
+        var list = document.getElementById("events-list");
+        list.innerHTML = DATA.key_events.map(function (event) {
+          return '<li class="event"><time datetime="' + event.month + '">' + event.month + '</time><button type="button" data-month="' + event.month + '"><p>' + event.description_pl + "</p></button></li>";
+        }).join("");
+      }
+
+      function renderSources() {
+        var list = document.getElementById("sources-list");
+        list.innerHTML = DATA.sources.map(function (source) {
+          return '<li><a href="' + source.url + '" target="_blank" rel="noopener noreferrer">' + source.name + '</a><p class="note">' + (source.notes || "") + " · dostęp: " + source.accessed_date + "</p></li>";
+        }).join("");
+      }
+
+      function setPressed(id, on) {
+        document.getElementById(id).setAttribute("aria-pressed", on ? "true" : "false");
+      }
+
+      function refresh() {
+        setPressed("btn-pln", state.currency === "pln");
+        setPressed("btn-usd", state.currency === "usd");
+        setPressed("btn-category", state.metric === "category");
+        setPressed("btn-cheapest", state.metric === "cheapest");
+        setPressed("btn-ddr4", state.ddr4);
+        setPressed("btn-ddr5", state.ddr5);
+        renderChart();
+        renderKpis();
+        var active = state.pinnedIndex != null ? state.pinnedIndex : state.hoverIndex;
+        if (active != null) showTooltip(active);
+      }
+
+      function indexFromEvent(event) {
+        var rect = svg.getBoundingClientRect();
+        var scaleX = layout.width / rect.width;
+        var x = (event.clientX - rect.left) * scaleX;
+        var slot = plotWidth() / months.length;
+        var index = Math.floor((x - layout.left) / slot);
+        if (index < 0 || index >= months.length) return null;
+        return index;
+      }
+
+      document.getElementById("btn-pln").addEventListener("click", function () {
+        state.currency = "pln";
+        refresh();
+      });
+      document.getElementById("btn-usd").addEventListener("click", function () {
+        state.currency = "usd";
+        refresh();
+      });
+      document.getElementById("btn-category").addEventListener("click", function () {
+        state.metric = "category";
+        refresh();
+      });
+      document.getElementById("btn-cheapest").addEventListener("click", function () {
+        state.metric = "cheapest";
+        refresh();
+      });
+      document.getElementById("btn-ddr4").addEventListener("click", function () {
+        if (state.ddr4 && !state.ddr5) return;
+        state.ddr4 = !state.ddr4;
+        refresh();
+      });
+      document.getElementById("btn-ddr5").addEventListener("click", function () {
+        if (state.ddr5 && !state.ddr4) return;
+        state.ddr5 = !state.ddr5;
+        refresh();
+      });
+
+      svg.addEventListener("mousemove", function (event) {
+        var index = indexFromEvent(event);
+        state.hoverIndex = index;
+        renderChart();
+        if (index == null) {
+          hideTooltip();
+          return;
+        }
+        showTooltip(index, event.clientX, event.clientY);
+      });
+
+      svg.addEventListener("mouseleave", function () {
+        state.hoverIndex = null;
+        renderChart();
+        hideTooltip();
+      });
+
+      svg.addEventListener("click", function (event) {
+        var index = indexFromEvent(event);
+        if (index == null) return;
+        state.pinnedIndex = state.pinnedIndex === index ? null : index;
+        state.hoverIndex = index;
+        renderChart();
+        if (state.pinnedIndex == null) hideTooltip();
+        else showTooltip(index, event.clientX, event.clientY);
+      });
+
+      document.getElementById("events-list").addEventListener("click", function (event) {
+        var button = event.target.closest("button[data-month]");
+        if (!button) return;
+        var month = button.getAttribute("data-month");
+        var index = months.indexOf(month);
+        if (index < 0) return;
+        state.pinnedIndex = index;
+        state.hoverIndex = index;
+        document.getElementById("wykres").scrollIntoView({ behavior: "smooth", block: "start" });
+        renderChart();
+        var rect = svg.getBoundingClientRect();
+        var slot = rect.width / months.length;
+        showTooltip(index, rect.left + (index + 0.5) * (plotWidth() / months.length) * (rect.width / layout.width) + (layout.left * rect.width / layout.width), rect.top + 80);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          state.pinnedIndex = null;
+          state.hoverIndex = null;
+          tooltip.classList.remove("is-visible");
+          tooltip.hidden = true;
+          renderChart();
+        }
+      });
+
+      renderEvents();
+      renderSources();
+      refresh();
+    })();
+  </script>
+</body>
+</html>
