@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kolesie — dwóch kolesi na wieczornym deptaku przy automacie BOXER z gruchą. Animowana scena, dym, telefon i interaktywne uderzenie.">
+  <title>Kolesie — wieczorny deptak i bokser z gruchą</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111'/><rect x='2' y='2' width='12' height='3' rx='1' fill='%23ff3b6b'/><rect x='6.4' y='5' width='3.2' height='2.2' fill='%23f5d76e'/><ellipse cx='8' cy='11.2' rx='3.1' ry='3.6' fill='%23c81e3a'/></svg>">
+  <style>
+    :root {
+      --bg: #07090c;
+      --panel: rgba(16, 21, 28, 0.92);
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f7fb;
+      --muted: #9aa6b5;
+      --faint: #7d8a99;
+      --accent: #34d399;
+      --accent-2: #6ee7b7;
+      --neon: #ff4d8d;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background:
+        radial-gradient(980px 460px at 12% -8%, rgba(255, 77, 141, 0.16), transparent 58%),
+        radial-gradient(820px 420px at 92% 8%, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(700px 380px at 50% 100%, rgba(245, 215, 110, 0.08), transparent 50%),
+        var(--bg);
+    }
+
+    a { color: var(--accent-2); text-underline-offset: 0.18em; }
+    a:hover { color: #d1fae5; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.2rem;
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back:hover { color: var(--text); }
+
+    .hero { padding: 0.4rem 0 1.1rem; }
+
+    .eyebrow {
+      margin: 0.55rem 0 0.7rem;
+      color: var(--neon);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 5.4vw, 3.15rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .lede {
+      max-width: 46rem;
+      margin: 0.95rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .stage {
+      margin: 0 0 1.4rem;
+      padding: 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--line-strong);
+      background: #070b14;
+      aspect-ratio: 16 / 9;
+    }
+
+    #scene {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: default;
+    }
+
+    #scene.is-hot { cursor: pointer; }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    .punch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.7rem 1.35rem;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff5a7a, #d31245);
+      color: #fff;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(211, 18, 69, 0.35);
+    }
+
+    .punch-btn:hover { filter: brightness(1.08); }
+    .punch-btn:disabled {
+      opacity: 0.62;
+      cursor: wait;
+      filter: none;
+    }
+
+    .stat {
+      display: inline-flex;
+      flex-direction: column;
+      min-width: 7.4rem;
+      padding: 0.45rem 0.8rem 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .stat span {
+      color: var(--faint);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .stat strong {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hint {
+      margin: 0.75rem 0 0;
+      color: var(--faint);
+      font-size: 0.92rem;
+    }
+
+    footer { padding: 0 0 2.4rem; }
+
+    footer p {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(var(--max), calc(100% - 1.25rem)); }
+      .stage { padding: 0.6rem; }
+      .canvas-wrap { aspect-ratio: 5 / 4; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="back" href="index.html">← Wróć na stronę główną</a>
+      <p class="eyebrow">Wieczorny deptak · automat arcade</p>
+      <h1>Kolesie</h1>
+      <p class="lede">Dwóch kolesi stoi przy neonowym boksie z gruchą, pali i gada nad telefonem. Kliknij w czerwoną gruchę albo wciśnij „Uderz w gruchę!” — automat pokaże wynik, a oni na chwilę odwrócą głowy.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stage" aria-labelledby="scene-title">
+      <h2 id="scene-title" class="sr-only">Scena: kolesie przy boksie</h2>
+      <div class="canvas-wrap">
+        <canvas id="scene" width="1280" height="720" role="img" aria-label="Animowana scena: dwóch kolesi pali papierosy przy automacie BOXER z wiszącą gruchą"></canvas>
+      </div>
+      <div class="hud">
+        <button type="button" class="punch-btn" id="punch-btn">Uderz w gruchę!</button>
+        <div class="stat">
+          <span>Wynik</span>
+          <strong id="score-now">000</strong>
+        </div>
+        <div class="stat">
+          <span>Rekord</span>
+          <strong id="score-best">000</strong>
+        </div>
+      </div>
+      <p class="hint">Kliknij bezpośrednio w wiszącą gruchę albo użyj przycisku. Wynik 900+ zapala neonową celebrację.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Scena rysowana lokalnie na canvasie — bez zewnętrznych bibliotek. Wróć do <a href="index.html">F1 2027</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById("scene");
+      var punchBtn = document.getElementById("punch-btn");
+      var scoreNowEl = document.getElementById("score-now");
+      var scoreBestEl = document.getElementById("score-best");
+      if (!canvas || !canvas.getContext) return;
+
+      var ctx = canvas.getContext("2d");
+      var SCENE_W = 1280;
+      var SCENE_H = 720;
+      var dpr = 1;
+      var cssW = 1280;
+      var cssH = 720;
+      var scale = 1;
+      var offsetX = 0;
+      var offsetY = 0;
+
+      var LINES = [
+        "Stary, patrz — ktoś wczoraj wybił 847!",
+        "Jak walniesz z biodra, grucha idzie w kosmos.",
+        "Ten bokser pamięta jeszcze lata dziewięćdziesiąte.",
+        "No weź, spróbuj, a ja nagram na stories.",
+        "Tylko nie mów, że znowu będzie dwieście punktów…",
+        "999 to już legenda deptaka, mówię ci."
+      ];
+      var REACT_A = ["O kurde!", "Ale strzał!", "Widziałeś to?!", "No i gitara!"];
+      var REACT_B = ["Łooo!", "Mocarz!", "Jeszcze raz!", "Szacun!"];
+
+      var particles = [];
+      var sparks = [];
+      var stars = [];
+      var lastTs = 0;
+      var time = 0;
+      var lineIndex = 0;
+      var lineTimer = 0;
+      var punch = { active: false, t: 0, score: 0, shown: 0, flash: 0, celebrate: false };
+      var bag = { angle: 0.06, vel: 0, hold: 0 };
+      var best = 0;
+      var lastScore = 0;
+      var blinkA = 0;
+      var blinkB = 0;
+      var nextBlinkA = 1.4;
+      var nextBlinkB = 2.2;
+      var cigTips = { ax: 360, ay: 470, bx: 575, by: 455, amx: 302, amy: 392, bmx: 502, bmy: 396 };
+      var bagAnchor = { x: 868, y: 168 };
+      var bagLen = 196;
+
+      for (var s = 0; s < 80; s++) {
+        stars.push({
+          x: Math.random() * SCENE_W,
+          y: Math.random() * 230,
+          r: Math.random() * 1.25 + 0.25,
+          a: 0.25 + Math.random() * 0.7,
+          tw: Math.random() * Math.PI * 2
+        });
+      }
+
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function smooth(t) { return t * t * (3 - 2 * t); }
+      function pad3(n) {
+        n = Math.max(0, Math.min(999, Math.round(n)));
+        return (n < 10 ? "00" : n < 100 ? "0" : "") + n;
+      }
+
+      function resize() {
+        var rect = canvas.getBoundingClientRect();
+        cssW = Math.max(1, rect.width);
+        cssH = Math.max(1, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        scale = Math.min(cssW / SCENE_W, cssH / SCENE_H);
+        offsetX = (cssW - SCENE_W * scale) / 2;
+        offsetY = (cssH - SCENE_H * scale) / 2;
+      }
+
+      function scenePoint(clientX, clientY) {
+        var rect = canvas.getBoundingClientRect();
+        return {
+          x: (clientX - rect.left - offsetX) / scale,
+          y: (clientY - rect.top - offsetY) / scale
+        };
+      }
+
+      function bagWorld() {
+        return {
+          hx: bagAnchor.x,
+          hy: bagAnchor.y,
+          x: bagAnchor.x + Math.sin(bag.angle) * bagLen,
+          y: bagAnchor.y + Math.cos(bag.angle) * bagLen
+        };
+      }
+
+      function hitBag(pt) {
+        var b = bagWorld();
+        var dx = pt.x - b.x;
+        var dy = pt.y - b.y;
+        return dx * dx + dy * dy <= 70 * 70;
+      }
+
+      function emitSmoke(x, y, power, kind) {
+        var n = kind === "puff" ? 8 : 1;
+        for (var i = 0; i < n; i++) {
+          particles.push({
+            x: x + (Math.random() - 0.5) * 3,
+            y: y + (Math.random() - 0.5) * 2,
+            vx: (Math.random() - 0.5) * (kind === "puff" ? 26 : 8),
+            vy: -16 - Math.random() * (kind === "puff" ? 22 : 14) * power,
+            life: 1,
+            decay: kind === "puff" ? 0.32 + Math.random() * 0.12 : 0.2 + Math.random() * 0.1,
+            size: (kind === "puff" ? 6 : 2.6) + Math.random() * 3.2,
+            curl: Math.random() * Math.PI * 2,
+            spin: 1.6 + Math.random() * 2.1,
+            kind: kind
+          });
+        }
+      }
+
+      function emitSparks(x, y) {
+        for (var i = 0; i < 22; i++) {
+          var a = -Math.PI * 0.2 - Math.random() * Math.PI * 0.7;
+          var sp = 90 + Math.random() * 190;
+          sparks.push({
+            x: x,
+            y: y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            life: 1,
+            decay: 1.5 + Math.random()
+          });
+        }
+      }
+
+      function startPunch() {
+        if (punch.active) return;
+        punch.active = true;
+        punch.t = 0;
+        punch.score = 742 + Math.floor(Math.random() * 258);
+        punch.shown = 0;
+        punch.flash = 1;
+        punch.celebrate = punch.score >= 900;
+        bag.vel = -11.2;
+        bag.hold = 0.38;
+        var b = bagWorld();
+        emitSparks(b.x, b.y - 42);
+        punchBtn.disabled = true;
+      }
+
+      function roundRect(x, y, w, h, r) {
+        var rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function strokeLimb(x1, y1, x2, y2, width, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      function drawSky() {
+        var g = ctx.createLinearGradient(0, 0, 0, 400);
+        g.addColorStop(0, "#060914");
+        g.addColorStop(0.5, "#12182c");
+        g.addColorStop(1, "#1b1526");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, SCENE_W, 410);
+
+        for (var i = 0; i < stars.length; i++) {
+          var st = stars[i];
+          var tw = 0.55 + 0.45 * Math.sin(time * 1.7 + st.tw);
+          ctx.fillStyle = "rgba(230,236,255," + (st.a * tw) + ")";
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "rgba(255, 236, 196, 0.92)";
+        ctx.beginPath();
+        ctx.arc(1188, 72, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 236, 196, 0.12)";
+        ctx.beginPath();
+        ctx.arc(1188, 72, 46, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawCity() {
+        ctx.fillStyle = "#0b101c";
+        ctx.fillRect(0, 236, SCENE_W, 196);
+
+        var buildings = [
+          [0, 198, 92, 234], [84, 164, 74, 268], [154, 188, 108, 244],
+          [258, 148, 90, 284], [344, 176, 78, 256], [418, 138, 124, 294],
+          [538, 172, 92, 260], [628, 154, 104, 278], [728, 190, 82, 242],
+          [808, 146, 70, 286], [1128, 168, 86, 264], [1208, 198, 80, 234]
+        ];
+        for (var i = 0; i < buildings.length; i++) {
+          var b = buildings[i];
+          ctx.fillStyle = i % 2 ? "#101626" : "#0d1320";
+          ctx.fillRect(b[0], b[1], b[2], b[3]);
+          for (var wy = b[1] + 12; wy < 400; wy += 18) {
+            for (var wx = b[0] + 8; wx < b[0] + b[2] - 10; wx += 14) {
+              var lit = ((wx * 13 + wy * 7) % 11) > 4;
+              ctx.fillStyle = lit ? "rgba(255, 206, 120, 0.55)" : "rgba(40, 52, 78, 0.8)";
+              ctx.fillRect(wx, wy, 6, 8);
+            }
+          }
+        }
+
+        ctx.save();
+        ctx.shadowColor = "#ff4d8d";
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = "#ff4d8d";
+        ctx.font = "700 18px system-ui, sans-serif";
+        ctx.fillText("NOCNA", 176, 228);
+        ctx.restore();
+
+        ctx.save();
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = "#7dd3fc";
+        ctx.font = "700 16px system-ui, sans-serif";
+        ctx.fillText("ARCADE", 560, 204);
+        ctx.restore();
+      }
+
+      function drawLamp(x) {
+        ctx.fillStyle = "#2a3140";
+        ctx.fillRect(x - 4, 236, 8, 196);
+        ctx.fillRect(x - 18, 232, 36, 8);
+        ctx.fillStyle = "#3b4456";
+        ctx.beginPath();
+        ctx.moveTo(x - 16, 232);
+        ctx.lineTo(x + 16, 232);
+        ctx.lineTo(x + 10, 214);
+        ctx.lineTo(x - 10, 214);
+        ctx.closePath();
+        ctx.fill();
+
+        var glow = ctx.createRadialGradient(x, 222, 6, x, 290, 180);
+        glow.addColorStop(0, "rgba(255, 206, 120, 0.58)");
+        glow.addColorStop(0.35, "rgba(255, 176, 80, 0.16)");
+        glow.addColorStop(1, "rgba(255, 176, 80, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(x, 270, 190, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffe7b0";
+        ctx.beginPath();
+        ctx.ellipse(x, 222, 9, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawGround() {
+        var g = ctx.createLinearGradient(0, 428, 0, SCENE_H);
+        g.addColorStop(0, "#1c2130");
+        g.addColorStop(0.16, "#141924");
+        g.addColorStop(1, "#0a0d13");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 428, SCENE_W, SCENE_H - 428);
+
+        ctx.fillStyle = "#262c3c";
+        ctx.fillRect(0, 428, SCENE_W, 12);
+
+        ctx.save();
+        ctx.globalAlpha = 0.28;
+        ctx.scale(1, -1);
+        ctx.translate(0, -868);
+        ctx.fillStyle = "#ffcf86";
+        ctx.beginPath();
+        ctx.ellipse(168, 250, 80, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ff4d8d";
+        ctx.beginPath();
+        ctx.ellipse(1048, 250, 90, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = 0.2;
+        ctx.fillStyle = "#ffcf86";
+        ctx.beginPath();
+        ctx.ellipse(168, 548, 110, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ff4d8d";
+        ctx.beginPath();
+        ctx.ellipse(1040, 575, 130, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#7dd3fc";
+        ctx.beginPath();
+        ctx.ellipse(300, 600, 80, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = "rgba(255,255,255,0.045)";
+        ctx.lineWidth = 2;
+        for (var i = 0; i < 9; i++) {
+          ctx.beginPath();
+          ctx.moveTo(30 + i * 150, 444);
+          ctx.lineTo(i * 160, 712);
+          ctx.stroke();
+        }
+      }
+
+      function hexH(x, y, w, t) {
+        ctx.beginPath();
+        ctx.moveTo(x + t * 0.45, y);
+        ctx.lineTo(x + w - t * 0.45, y);
+        ctx.lineTo(x + w, y + t / 2);
+        ctx.lineTo(x + w - t * 0.45, y + t);
+        ctx.lineTo(x + t * 0.45, y + t);
+        ctx.lineTo(x, y + t / 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function hexV(x, y, h, t) {
+        ctx.beginPath();
+        ctx.moveTo(x + t / 2, y);
+        ctx.lineTo(x + t, y + t * 0.45);
+        ctx.lineTo(x + t, y + h - t * 0.45);
+        ctx.lineTo(x + t / 2, y + h);
+        ctx.lineTo(x, y + h - t * 0.45);
+        ctx.lineTo(x, y + t * 0.45);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawSevenSeg(x, y, digit, color) {
+        var map = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgecd", "abc", "abcdefg", "abcdfg"];
+        var on = map[digit] || "";
+        var w = 34;
+        var h = 54;
+        var t = 6;
+        function paint(name, fn) {
+          ctx.fillStyle = on.indexOf(name) >= 0 ? color : "rgba(70, 16, 16, 0.55)";
+          fn();
+        }
+        ctx.save();
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 8;
+        paint("a", function () { hexH(x + t, y, w - 2 * t, t); });
+        paint("b", function () { hexV(x + w - t, y + t, h / 2 - t, t); });
+        paint("c", function () { hexV(x + w - t, y + h / 2, h / 2 - t, t); });
+        paint("d", function () { hexH(x + t, y + h - t, w - 2 * t, t); });
+        paint("e", function () { hexV(x, y + h / 2, h / 2 - t, t); });
+        paint("f", function () { hexV(x, y + t, h / 2 - t, t); });
+        paint("g", function () { hexH(x + t, y + h / 2 - t / 2, w - 2 * t, t); });
+        ctx.restore();
+      }
+
+      function drawBoxer(scoreValue) {
+        var cabX = 980;
+        var cabY = 214;
+        var cabW = 196;
+        var cabH = 414;
+
+        ctx.fillStyle = "rgba(0,0,0,0.38)";
+        ctx.beginPath();
+        ctx.ellipse(cabX + cabW / 2 - 20, 642, 130, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#3a1218";
+        roundRect(cabX, cabY, cabW, cabH, 12);
+        ctx.fill();
+        ctx.fillStyle = "#5a1822";
+        roundRect(cabX + 10, cabY + 10, cabW - 20, cabH - 20, 10);
+        ctx.fill();
+        ctx.fillStyle = "#1a0b0e";
+        roundRect(cabX + 22, cabY + 92, cabW - 44, 286, 8);
+        ctx.fill();
+
+        ctx.save();
+        ctx.shadowColor = punch.celebrate && punch.flash > 0.15 ? "#ffe27a" : "#ff3b6b";
+        ctx.shadowBlur = 24 + punch.flash * 16;
+        ctx.fillStyle = "#140508";
+        roundRect(cabX + 14, cabY + 16, cabW - 28, 58, 8);
+        ctx.fill();
+        ctx.fillStyle = punch.celebrate && Math.sin(time * 18) > 0 ? "#ffe27a" : "#ff5a7a";
+        ctx.font = "800 34px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("BOXER", cabX + cabW / 2, cabY + 56);
+        ctx.restore();
+
+        ctx.fillStyle = "#070709";
+        roundRect(cabX + 32, cabY + 108, cabW - 64, 74, 6);
+        ctx.fill();
+
+        var digits = pad3(scoreValue);
+        var ledColor = punch.celebrate ? "#ffd36a" : "#ff4a32";
+        drawSevenSeg(cabX + 42, cabY + 118, Number(digits.charAt(0)), ledColor);
+        drawSevenSeg(cabX + 82, cabY + 118, Number(digits.charAt(1)), ledColor);
+        drawSevenSeg(cabX + 122, cabY + 118, Number(digits.charAt(2)), ledColor);
+
+        ctx.fillStyle = "#e0bc63";
+        ctx.font = "700 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("SCORE", cabX + cabW / 2, cabY + 200);
+
+        ctx.fillStyle = "#2b313c";
+        roundRect(cabX + 72, cabY + 216, 54, 18, 4);
+        ctx.fill();
+        ctx.fillStyle = "#9aa3b2";
+        ctx.fillRect(cabX + 92, cabY + 222, 14, 6);
+
+        ctx.fillStyle = "#d4af37";
+        ctx.beginPath();
+        ctx.arc(cabX + cabW / 2, cabY + 268, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#7a5b10";
+        ctx.beginPath();
+        ctx.arc(cabX + cabW / 2, cabY + 268, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#f3d27a";
+        ctx.font = "700 13px system-ui, sans-serif";
+        ctx.fillText("HIT HARD", cabX + cabW / 2, cabY + 314);
+        ctx.fillStyle = "#f0a0b0";
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.fillText("MAX 999", cabX + cabW / 2, cabY + 334);
+
+        ctx.fillStyle = "#2a1014";
+        ctx.fillRect(cabX - 10, cabY + cabH - 16, cabW + 20, 18);
+        ctx.fillStyle = "#14080a";
+        ctx.fillRect(cabX + 16, cabY + cabH, 26, 16);
+        ctx.fillRect(cabX + cabW - 42, cabY + cabH, 26, 16);
+
+        ctx.fillStyle = "#5b6474";
+        ctx.fillRect(cabX + 18, 148, 28, 78);
+        ctx.fillRect(bagAnchor.x - 8, 148, cabX - bagAnchor.x + 40, 20);
+        ctx.fillStyle = "#7b8494";
+        ctx.fillRect(bagAnchor.x - 10, 144, cabX - bagAnchor.x + 44, 8);
+
+        var b = bagWorld();
+        ctx.strokeStyle = "#d5dbe4";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(b.hx, b.hy);
+        ctx.lineTo(b.x, b.y - 52);
+        ctx.stroke();
+        ctx.fillStyle = "#aeb6c2";
+        ctx.beginPath();
+        ctx.arc(b.hx, b.hy, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(bag.angle * 0.4);
+        var bagGrad = ctx.createLinearGradient(-34, -46, 34, 56);
+        bagGrad.addColorStop(0, "#ef4454");
+        bagGrad.addColorStop(0.45, "#c81e32");
+        bagGrad.addColorStop(1, "#7f1222");
+        ctx.fillStyle = bagGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, -54);
+        ctx.bezierCurveTo(32, -52, 44, -12, 38, 20);
+        ctx.bezierCurveTo(34, 54, 18, 66, 0, 68);
+        ctx.bezierCurveTo(-18, 66, -34, 54, -38, 20);
+        ctx.bezierCurveTo(-44, -12, -32, -52, 0, -54);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.2)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-12, -34);
+        ctx.quadraticCurveTo(-20, 8, -10, 46);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.18)";
+        ctx.beginPath();
+        ctx.ellipse(-12, -10, 9, 18, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#5b1018";
+        ctx.fillRect(-8, -58, 16, 10);
+        ctx.restore();
+
+        if (punch.flash > 0) {
+          ctx.save();
+          ctx.globalAlpha = punch.flash;
+          ctx.fillStyle = "#fff4c8";
+          ctx.beginPath();
+          ctx.arc(b.x, b.y - 48, 28 + (1 - punch.flash) * 34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawCigarette(x, y, angle, ember) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = "#f7f1e6";
+        ctx.fillRect(0, -2.4, 26, 4.8);
+        ctx.fillStyle = "#d2a56e";
+        ctx.fillRect(0, -2.4, 7, 4.8);
+        ctx.fillStyle = "#cfc3b4";
+        ctx.fillRect(24, -2.4, 3.2, 4.8);
+        ctx.shadowColor = "#ff7a18";
+        ctx.shadowBlur = 10 + ember * 16;
+        ctx.fillStyle = "rgb(255," + Math.round(96 + ember * 90) + ",36)";
+        ctx.beginPath();
+        ctx.arc(28.4, 0, 2.7 + ember * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return {
+          x: x + Math.cos(angle) * 29,
+          y: y + Math.sin(angle) * 29
+        };
+      }
+
+      function drawPhone(x, y, glow) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(-0.22);
+        ctx.fillStyle = "#0f1218";
+        roundRect(-14, -26, 28, 52, 5);
+        ctx.fill();
+        ctx.fillStyle = "#b8f0ff";
+        ctx.shadowColor = "#7dd3fc";
+        ctx.shadowBlur = 18 * glow;
+        roundRect(-11, -22, 22, 40, 3);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(15, 40, 70, 0.45)";
+        ctx.fillRect(-8, -16, 16, 3);
+        ctx.fillRect(-8, -10, 12, 3);
+        ctx.fillRect(-8, -4, 14, 3);
+        ctx.fillRect(-8, 2, 10, 3);
+        ctx.restore();
+
+        var g = ctx.createRadialGradient(x, y, 6, x - 18, y - 8, 92);
+        g.addColorStop(0, "rgba(125, 211, 252," + (0.34 * glow) + ")");
+        g.addColorStop(1, "rgba(125, 211, 252, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x - 10, y - 6, 92, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawFace(look, blink, talk, skin, hair, style) {
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 34, 40, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(-32, 6, 7, 11, 0, 0, Math.PI * 2);
+        ctx.ellipse(32, 6, 7, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = hair;
+        if (style === "crop") {
+          ctx.beginPath();
+          ctx.ellipse(0, -20, 35, 22, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(-34, -20, 68, 12);
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(1, -18, 36, 24, 0, Math.PI * 0.95, Math.PI * 2.08);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-34, -8);
+          ctx.quadraticCurveTo(-42, 14, -26, 20);
+          ctx.lineTo(-22, -2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(30, -10);
+          ctx.quadraticCurveTo(40, 8, 28, 16);
+          ctx.lineTo(24, -4);
+          ctx.fill();
+        }
+
+        var eyeOpen = blink > 0.5 ? 0.12 : 1;
+        function eye(ex) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath();
+          ctx.ellipse(ex, 0, 7.4, 5.2 * eyeOpen, 0, 0, Math.PI * 2);
+          ctx.fill();
+          if (eyeOpen > 0.4) {
+            ctx.fillStyle = "#1e293b";
+            ctx.beginPath();
+            ctx.arc(ex + look * 2.1, 0.4, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#fff";
+            ctx.beginPath();
+            ctx.arc(ex + look * 2.1 + 1, -0.7, 0.9, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.strokeStyle = "#3f2a22";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(ex - 7, 0);
+            ctx.lineTo(ex + 7, 0);
+            ctx.stroke();
+          }
+        }
+        eye(-12);
+        eye(13);
+
+        ctx.strokeStyle = hair;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(-20, -10);
+        ctx.quadraticCurveTo(-12, -14, -4, -10);
+        ctx.moveTo(5, -10);
+        ctx.quadraticCurveTo(13, -14, 21, -10);
+        ctx.stroke();
+
+        ctx.fillStyle = "#c4846a";
+        ctx.beginPath();
+        ctx.ellipse(1, 10, 3.6, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#7a3b3b";
+        ctx.beginPath();
+        if (talk > 0.35) ctx.ellipse(1, 24, 8, 4 + talk * 3.6, 0, 0, Math.PI * 2);
+        else ctx.ellipse(1, 24, 8.5, 2.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawGuyA(pose) {
+        var x = 300 + pose.shift;
+        var feet = 648;
+        var hip = feet - 148;
+        var shoulder = hip - 108;
+        ctx.save();
+        ctx.translate(x, 0);
+
+        ctx.fillStyle = "rgba(0,0,0,0.34)";
+        ctx.beginPath();
+        ctx.ellipse(4, feet + 8, 58, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        strokeLimb(-16, hip, -20, feet - 10, 24, "#1b2433");
+        strokeLimb(18, hip, 22, feet - 10, 24, "#1b2433");
+        ctx.fillStyle = "#10141c";
+        roundRect(-38, feet - 16, 32, 17, 6);
+        ctx.fill();
+        roundRect(8, feet - 16, 34, 17, 6);
+        ctx.fill();
+        ctx.fillStyle = "#e5e7eb";
+        ctx.fillRect(-36, feet - 5, 28, 4);
+        ctx.fillRect(10, feet - 5, 30, 4);
+
+        ctx.save();
+        ctx.translate(0, shoulder);
+        ctx.rotate(pose.lean);
+
+        ctx.fillStyle = "#24344a";
+        roundRect(-46, 16, 94, 112, 18);
+        ctx.fill();
+        ctx.fillStyle = "#1a2636";
+        ctx.beginPath();
+        ctx.moveTo(-20, 16);
+        ctx.quadraticCurveTo(0, 38, 22, 16);
+        ctx.lineTo(16, 6);
+        ctx.quadraticCurveTo(0, 18, -14, 6);
+        ctx.fill();
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(1, 26);
+        ctx.lineTo(1, 122);
+        ctx.stroke();
+        ctx.fillStyle = "#334155";
+        roundRect(-13, 58, 28, 34, 8);
+        ctx.fill();
+
+        var phoneHandX = -62;
+        var phoneHandY = 62 + pose.phoneArm * 8;
+        strokeLimb(-38, 34, phoneHandX, phoneHandY, 20, "#2b3b52");
+        ctx.fillStyle = "#e0b094";
+        ctx.beginPath();
+        ctx.ellipse(phoneHandX, phoneHandY + 6, 12, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        var gestX = 58 + pose.gesture * 14;
+        var gestY = 48 - pose.gesture * 18 - pose.point * 8;
+        strokeLimb(40, 34, gestX, gestY, 20, "#2b3b52");
+        ctx.fillStyle = "#e0b094";
+        ctx.beginPath();
+        ctx.ellipse(gestX + 2, gestY + 6, 12, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (pose.point > 0.45) {
+          ctx.fillStyle = "#e0b094";
+          roundRect(gestX + 6, gestY, 16, 6, 3);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "#e0b094";
+        roundRect(-9, 2, 18, 18, 6);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(pose.look * 12, -26);
+        ctx.rotate(pose.look * 0.1);
+        drawFace(pose.look, pose.blink, pose.talk, "#e0b094", "#1f2933", "crop");
+        ctx.restore();
+
+        var cigLocalX = gestX + 8;
+        var cigLocalY = gestY + 2 - pose.drag * 6;
+        var cigAngle = -0.35 + pose.drag * 0.85;
+        drawCigarette(cigLocalX, cigLocalY, cigAngle, pose.ember);
+        ctx.restore();
+        ctx.restore();
+
+        var phoneX = x - 70;
+        var phoneY = shoulder + 58;
+        drawPhone(phoneX, phoneY, 0.95 + pose.talk * 0.05);
+
+        cigTips.ax = x + cigLocalX + Math.cos(cigAngle) * 29;
+        cigTips.ay = shoulder + cigLocalY + Math.sin(cigAngle) * 29;
+        cigTips.amx = x + pose.look * 8;
+        cigTips.amy = shoulder - 2;
+
+        return { bubbleX: x + 18, bubbleY: shoulder - 78, phoneX: phoneX, phoneY: phoneY };
+      }
+
+      function drawGuyB(pose) {
+        var x = 512 + pose.shift;
+        var feet = 652;
+        var hip = feet - 150;
+        var shoulder = hip - 110;
+        ctx.save();
+        ctx.translate(x, 0);
+
+        ctx.fillStyle = "rgba(0,0,0,0.34)";
+        ctx.beginPath();
+        ctx.ellipse(-2, feet + 8, 56, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        strokeLimb(-16, hip, -18, feet - 10, 24, "#2c221c");
+        strokeLimb(16, hip, 20, feet - 10, 24, "#2c221c");
+        ctx.fillStyle = "#f3f4f6";
+        roundRect(-36, feet - 16, 32, 17, 6);
+        ctx.fill();
+        roundRect(8, feet - 16, 34, 17, 6);
+        ctx.fill();
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(-34, feet - 5, 28, 4);
+        ctx.fillRect(10, feet - 5, 30, 4);
+
+        ctx.save();
+        ctx.translate(0, shoulder);
+        ctx.rotate(pose.lean);
+
+        ctx.fillStyle = "#8b1e32";
+        roundRect(-48, 14, 98, 118, 22);
+        ctx.fill();
+        ctx.fillStyle = "#a3263c";
+        ctx.beginPath();
+        ctx.ellipse(0, 16, 30, 18, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#f3d0d6";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-8, 26);
+        ctx.lineTo(-10, 50);
+        ctx.moveTo(8, 26);
+        ctx.lineTo(12, 50);
+        ctx.stroke();
+        ctx.fillStyle = "#6f1728";
+        roundRect(-17, 66, 36, 30, 10);
+        ctx.fill();
+
+        strokeLimb(-40, 36, -54, 86, 20, "#9a2438");
+        ctx.fillStyle = "#d7a184";
+        ctx.beginPath();
+        ctx.ellipse(-54, 96, 12, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        var cigHandX = 54;
+        var cigHandY = 70 - pose.drag * 48;
+        strokeLimb(42, 36, cigHandX, cigHandY, 20, "#9a2438");
+        ctx.fillStyle = "#d7a184";
+        ctx.beginPath();
+        ctx.ellipse(cigHandX + 2, cigHandY + 6, 12, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#d7a184";
+        roundRect(-9, 2, 18, 18, 6);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(pose.look * 14, -26);
+        ctx.rotate(pose.look * 0.1);
+        drawFace(pose.look, pose.blink, pose.talk, "#d7a184", "#3f2a1d", "wave");
+        ctx.restore();
+
+        var cigAngle = -1.05 + pose.drag * 1.15;
+        drawCigarette(cigHandX + 8, cigHandY, cigAngle, pose.ember);
+        ctx.restore();
+
+        cigTips.bx = x + cigHandX + 8 + Math.cos(cigAngle) * 29;
+        cigTips.by = shoulder + cigHandY + Math.sin(cigAngle) * 29;
+        cigTips.bmx = x + pose.look * 8;
+        cigTips.bmy = shoulder - 2;
+
+        ctx.restore();
+        return { bubbleX: x + 8, bubbleY: shoulder - 82 };
+      }
+
+      function drawBubble(x, y, text, accent) {
+        ctx.save();
+        ctx.font = "700 16px system-ui, sans-serif";
+        var w = Math.min(320, ctx.measureText(text).width + 30);
+        var h = 42;
+        var left = clamp(x - w / 2, 16, SCENE_W - w - 16);
+        var top = y - h;
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2;
+        roundRect(left, top, w, h, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x - 8, top + h - 1);
+        ctx.lineTo(x, top + h + 12);
+        ctx.lineTo(x + 10, top + h - 1);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.fill();
+        ctx.fillStyle = "#1f2937";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, left + w / 2, top + h / 2 + 1, w - 18);
+        ctx.restore();
+      }
+
+      function dragCycle(t, period, offset) {
+        var u = ((t + offset) % period) / period;
+        if (u < 0.18) return smooth(u / 0.18);
+        if (u < 0.34) return 1;
+        if (u < 0.5) return 1 - smooth((u - 0.34) / 0.16);
+        return 0;
+      }
+
+      function poses() {
+        var reacting = punch.active;
+        var reactAmt = 0;
+        if (reacting) {
+          if (punch.t < 0.25) reactAmt = punch.t / 0.25;
+          else if (punch.t < 1.7) reactAmt = 1;
+          else reactAmt = clamp(1 - (punch.t - 1.7) / 0.7, 0, 1);
+        }
+
+        var dragA = reacting ? 0 : dragCycle(time, 4.4, 0.2);
+        var dragB = reacting ? 0.12 : dragCycle(time, 5.1, 1.7);
+        var talkWave = 0.5 + 0.5 * Math.sin(time * 9.5);
+        var gesture = reacting ? 0.08 : Math.sin(time * 2.1) * 0.4 + Math.sin(time * 5.4) * 0.12;
+        var nod = reacting ? 0 : Math.sin(time * 1.7) * 0.5 + 0.5;
+
+        return {
+          a: {
+            shift: Math.sin(time * 0.9) * 3.2,
+            lean: reacting ? 0.1 * reactAmt : -0.03 + Math.sin(time * 0.8) * 0.02,
+            look: reacting ? 1.05 * reactAmt : 0.42,
+            blink: blinkA,
+            talk: reacting ? 0.18 : talkWave,
+            gesture: gesture,
+            point: reacting ? 0 : 0.5 + 0.5 * Math.sin(time * 1.3),
+            phoneArm: reacting ? 0.15 : Math.sin(time * 1.1) * 0.1,
+            drag: dragA,
+            ember: 0.28 + dragA * 0.72
+          },
+          b: {
+            shift: Math.sin(time * 0.9 + 1.2) * 2.6,
+            lean: reacting ? 0.12 * reactAmt : -0.14 - nod * 0.05,
+            look: reacting ? 1.0 * reactAmt : -0.62,
+            blink: blinkB,
+            talk: reacting ? 0.12 : 0.1,
+            drag: dragB,
+            ember: 0.28 + dragB * 0.72
+          },
+          reactAmt: reactAmt,
+          dragA: dragA,
+          dragB: dragB
+        };
+      }
+
+      function update(dt) {
+        time += dt;
+        lineTimer += dt;
+        if (!punch.active && lineTimer > 3.15) {
+          lineTimer = 0;
+          lineIndex = (lineIndex + 1) % LINES.length;
+        }
+
+        nextBlinkA -= dt;
+        nextBlinkB -= dt;
+        if (nextBlinkA <= 0) { blinkA = 1; nextBlinkA = 1.8 + Math.random() * 2.4; }
+        if (nextBlinkB <= 0) { blinkB = 1; nextBlinkB = 2.1 + Math.random() * 2.6; }
+        blinkA = Math.max(0, blinkA - dt * 6);
+        blinkB = Math.max(0, blinkB - dt * 6);
+
+        var rest = Math.sin(time * 1.15) * 0.05;
+        if (bag.hold > 0) {
+          bag.hold -= dt;
+          bag.angle = lerp(bag.angle, -1.28, 1 - Math.pow(0.0008, dt));
+          bag.vel = 0;
+        } else if (!punch.active) {
+          bag.vel += (rest - bag.angle) * 10 * dt;
+          bag.vel *= Math.pow(0.08, dt);
+          bag.angle += bag.vel * dt * 8;
+        } else {
+          bag.vel += (-0.02 - bag.angle) * 16 * dt;
+          bag.vel *= Math.pow(0.22, dt);
+          bag.angle += bag.vel * dt;
+          if (bag.angle < -1.28) {
+            bag.angle = -1.28;
+            bag.vel = Math.abs(bag.vel) * 0.28;
+          }
+        }
+
+        punch.flash = Math.max(0, punch.flash - dt * 2.4);
+
+        if (punch.active) {
+          punch.t += dt;
+          var roll = clamp(punch.t / 0.85, 0, 1);
+          punch.shown = Math.round(punch.score * smooth(roll));
+          if (punch.t > 2.55) {
+            punch.active = false;
+            punchBtn.disabled = false;
+            lastScore = punch.score;
+            scoreNowEl.textContent = pad3(punch.score);
+            if (punch.score > best) {
+              best = punch.score;
+              scoreBestEl.textContent = pad3(best);
+            }
+          } else {
+            scoreNowEl.textContent = pad3(punch.shown);
+          }
+        }
+
+        if (Math.random() < 0.7) emitSmoke(cigTips.ax, cigTips.ay, 0.75, "wisp");
+        if (Math.random() < 0.65) emitSmoke(cigTips.bx, cigTips.by, 0.75, "wisp");
+
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var pt = particles[i];
+          pt.curl += pt.spin * dt;
+          pt.x += pt.vx * dt + Math.sin(pt.curl) * 16 * dt;
+          pt.y += pt.vy * dt;
+          pt.vy -= 5 * dt;
+          pt.size += 8 * dt;
+          pt.life -= pt.decay * dt;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+        if (particles.length > 260) particles.splice(0, particles.length - 260);
+
+        for (var j = sparks.length - 1; j >= 0; j--) {
+          var sp = sparks[j];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vy += 260 * dt;
+          sp.life -= sp.decay * dt;
+          if (sp.life <= 0) sparks.splice(j, 1);
+        }
+      }
+
+      function drawSmoke() {
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          var alpha = (p.kind === "puff" ? 0.2 : 0.16) * p.life;
+          ctx.fillStyle = "rgba(220, 226, 234," + alpha + ")";
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.size * 0.72, p.size * 1.15, p.curl * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawSparks() {
+        for (var i = 0; i < sparks.length; i++) {
+          var s = sparks[i];
+          ctx.fillStyle = "rgba(255, 214, 120," + s.life + ")";
+          ctx.fillRect(s.x, s.y, 3.2, 3.2);
+        }
+      }
+
+      function render() {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+        ctx.save();
+        ctx.translate(offsetX, offsetY);
+        ctx.scale(scale, scale);
+
+        drawSky();
+        drawCity();
+        drawLamp(168);
+        drawLamp(742);
+        drawGround();
+
+        var shown = punch.active ? punch.shown : lastScore;
+        drawBoxer(shown);
+
+        var p = poses();
+        var a = drawGuyA(p.a);
+        var b = drawGuyB(p.b);
+
+        if (p.dragA > 0.92 && Math.random() < 0.28) emitSmoke(cigTips.amx, cigTips.amy, 1.25, "puff");
+        if (p.dragB > 0.92 && Math.random() < 0.26) emitSmoke(cigTips.bmx, cigTips.bmy, 1.25, "puff");
+
+        drawSmoke();
+        drawSparks();
+
+        if (punch.active && p.reactAmt > 0.35) {
+          drawBubble(a.bubbleX, a.bubbleY, REACT_A[punch.score % REACT_A.length], "#38bdf8");
+          drawBubble(b.bubbleX + 18, b.bubbleY + 6, REACT_B[punch.score % REACT_B.length], "#fb7185");
+        } else if (!punch.active) {
+          drawBubble(a.bubbleX + 8, a.bubbleY, LINES[lineIndex], "#38bdf8");
+        }
+
+        if (punch.celebrate && punch.flash > 0) {
+          ctx.fillStyle = "rgba(255, 226, 122," + (0.12 * punch.flash) + ")";
+          ctx.fillRect(0, 0, SCENE_W, SCENE_H);
+        }
+
+        ctx.restore();
+      }
+
+      function frame(ts) {
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(0.033, (ts - lastTs) / 1000);
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(frame);
+      }
+
+      canvas.addEventListener("click", function (ev) {
+        if (hitBag(scenePoint(ev.clientX, ev.clientY))) startPunch();
+      });
+      canvas.addEventListener("mousemove", function (ev) {
+        canvas.classList.toggle("is-hot", hitBag(scenePoint(ev.clientX, ev.clientY)));
+      });
+      punchBtn.addEventListener("click", startPunch);
+
+      window.addEventListener("resize", resize);
+      resize();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
