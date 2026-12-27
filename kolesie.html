@@ -153,6 +153,26 @@
       filter: none;
     }
 
+    .kebab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.7rem 1.35rem;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      color: #1c1206;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(217, 119, 6, 0.35);
+    }
+
+    .kebab-btn:hover { filter: brightness(1.08); }
+
     .stat {
       display: inline-flex;
       flex-direction: column;
@@ -218,7 +238,7 @@
       <a class="back" href="index.html">← Wróć na stronę główną</a>
       <p class="eyebrow">Wieczorny deptak · automat arcade</p>
       <h1>Kolesie</h1>
-      <p class="lede">Trzech kolesi stoi przy neonowym boksie z gruchą: jeden nagrywa telefonem, drugi pali i puszcza dym, a najwyższy z nich po chwili rozbiegu wali w czerwoną gruchę i wybija rekord świata. Kliknij w gruchę albo wciśnij „Uderz w gruchę!” — automat pokaże 999 i neon REKORD ŚWIATA!</p>
+      <p class="lede">Trzech kolesi stoi przy neonowym boksie z gruchą: jeden nagrywa telefonem, drugi pali i puszcza dym, a najwyższy z nich po chwili rozbiegu wali w czerwoną gruchę i wybija rekord świata. Potem koleś w świątecznym swetrze idzie na kebaba pod DWORZEC PKP. Kliknij w gruchę, wciśnij „Uderz w gruchę!” albo „Idź na kebaba!”.</p>
     </div>
   </header>
 
@@ -230,6 +250,7 @@
       </div>
       <div class="hud">
         <button type="button" class="punch-btn" id="punch-btn">Uderz w gruchę!</button>
+        <button type="button" class="kebab-btn" id="kebab-btn">Idź na kebaba!</button>
         <div class="stat">
           <span>Wynik</span>
           <strong id="score-now">000</strong>
@@ -239,7 +260,7 @@
           <strong id="score-best">000</strong>
         </div>
       </div>
-      <p class="hint">Kliknij bezpośrednio w wiszącą gruchę albo użyj przycisku. Najwyższy koleś wybija 999 i zapala neon REKORD ŚWIATA!</p>
+      <p class="hint">Kliknij bezpośrednio w wiszącą gruchę albo użyj przycisku. Najwyższy koleś wybija 999 i zapala neon REKORD ŚWIATA! „Idź na kebaba!” przenosi scenę pod DWORZEC PKP, a „Uderz w gruchę!” wraca do aktu 1 i od razu bije w gruchę.</p>
     </section>
   </main>
 
@@ -253,6 +274,7 @@
     (function () {
       var canvas = document.getElementById("scene");
       var punchBtn = document.getElementById("punch-btn");
+      var kebabBtn = document.getElementById("kebab-btn");
       var scoreNowEl = document.getElementById("score-now");
       var scoreBestEl = document.getElementById("score-best");
       if (!canvas || !canvas.getContext) return;
@@ -283,6 +305,11 @@
       ];
       var BUBBLE_PHONE = "REKORD ŚWIATA!! Nagrałem to!";
       var BUBBLE_SMOKE = "Mózg mi rozjebało przez całe to AI!";
+      var BUBBLE_KEBAB = "Muszę iść na kebaba, bo jestem głodny i muszę wytrzeźwieć — jak wrócę na noc do mamusi, to dostanę pasem po dupie!";
+      var BUBBLE_CHEF = "Proszę szefie, najlepszy kebab pod PKP!";
+      var BUBBLE_AGATA = "Tęsknię za moją żonką — Agatą ❤️";
+      var BUBBLE_SIWY = "Siwy w chuja wali, bo nie chce pić wódki ze mną... Marian (ten wysoki) to jest super koleżka, napierdala whiskacza, a Siwy tylko piwo... jak panienka!";
+      var BUBBLE_SHOUT = "JEBAĆ AI! Ja za rok dalej będę ręcznie klepał kod, nikt nie zrobi tego lepiej niż ja — człowiek z prawdziwym mózgiem!!! Lepiej 100 razy wolniej, niż robić to z AI... pisanie z palca jest najlepsze!!!";
 
       var particles = [];
       var sparks = [];
@@ -318,6 +345,17 @@
       var bagAnchor = { x: 868, y: 156 };
       var bagLen = 208;
       var impactPoint = { x: 848, y: 338 };
+      var story = {
+        act: 1,
+        phase: "act1",
+        t: 0,
+        cam: 0,
+        walk: 0,
+        handover: 0,
+        eat: 0
+      };
+      var steamBits = [];
+      var hearts = [];
 
       for (var s = 0; s < 90; s++) {
         stars.push({
@@ -438,7 +476,51 @@
         return punch.phase === "idle" || punch.phase === "recover";
       }
 
+      function resetStoryToAct1() {
+        story.act = 1;
+        story.phase = "act1";
+        story.t = 0;
+        story.cam = 0;
+        story.walk = 0;
+        story.handover = 0;
+        story.eat = 0;
+        steamBits.length = 0;
+        hearts.length = 0;
+      }
+
+      function beginAct2(immediate) {
+        punch.phase = "idle";
+        punch.t = 0;
+        punch.autoTimer = 0;
+        punch.celebrate = false;
+        punch.banner = 0;
+        punch.flash = 0;
+        punchBtn.disabled = false;
+        camShake = 0;
+        frozen = false;
+        particles.length = 0;
+        sparks.length = 0;
+        shockwaves.length = 0;
+        story.act = immediate ? 2 : story.act;
+        story.phase = immediate ? "walk" : "toAct2";
+        story.t = 0;
+        story.walk = 0;
+        story.handover = 0;
+        story.eat = 0;
+        if (immediate) story.cam = 1;
+        steamBits.length = 0;
+        hearts.length = 0;
+      }
+
       function startPunch() {
+        if (story.phase !== "act1" || story.cam > 0.02) {
+          resetStoryToAct1();
+          punch.phase = "idle";
+          punch.t = 0;
+          punch.celebrate = false;
+          punch.banner = 0;
+          punch.impacted = false;
+        }
         if (!canStartPunch()) return;
         punch.phase = "windup";
         punch.t = 0;
@@ -1741,30 +1823,152 @@
         return { bubbleX: x + 8, bubbleY: shoulder - 112, headTop: shoulder - 82 };
       }
 
-      function drawBubble(x, y, text, accent) {
-        ctx.save();
-        ctx.font = "700 16px system-ui, sans-serif";
-        var w = Math.min(430, Math.max(120, ctx.measureText(text).width + 32));
-        var h = 44;
-        var left = clamp(x - w / 2, 12, SCENE_W - w - 12);
-        var top = clamp(y - h, 10, SCENE_H - h - 20);
-        ctx.fillStyle = "rgba(255,255,255,0.96)";
-        ctx.strokeStyle = accent;
-        ctx.lineWidth = 2.2;
-        roundRect(left, top, w, h, 14);
-        ctx.fill();
-        ctx.stroke();
+      function wrapBubbleLines(text, maxWidth) {
+        var words = String(text).split(/\s+/);
+        var lines = [];
+        var cur = "";
+        function pushToken(token) {
+          if (!token) return;
+          if (ctx.measureText(token).width <= maxWidth) {
+            var trial = cur ? cur + " " + token : token;
+            if (cur && ctx.measureText(trial).width > maxWidth) {
+              lines.push(cur);
+              cur = token;
+            } else {
+              cur = trial;
+            }
+            return;
+          }
+          if (cur) {
+            lines.push(cur);
+            cur = "";
+          }
+          var chunk = "";
+          for (var c = 0; c < token.length; c++) {
+            var next = chunk + token.charAt(c);
+            if (chunk && ctx.measureText(next).width > maxWidth) {
+              lines.push(chunk);
+              chunk = token.charAt(c);
+            } else {
+              chunk = next;
+            }
+          }
+          cur = chunk;
+        }
+        for (var i = 0; i < words.length; i++) pushToken(words[i]);
+        if (cur) lines.push(cur);
+        return lines.length ? lines : [""];
+      }
+
+      function drawJaggedBubblePath(left, top, w, h, spikes) {
+        var pts = [];
+        var i;
+        var n = Math.max(8, spikes);
+        for (i = 0; i <= n; i++) {
+          var t = i / n;
+          var px = left + t * w;
+          var py = top + ((i % 2) ? -7 : 0);
+          pts.push([px, py]);
+        }
+        for (i = 1; i <= n; i++) {
+          t = i / n;
+          pts.push([left + w + ((i % 2) ? 7 : 0), top + t * h]);
+        }
+        for (i = 1; i <= n; i++) {
+          t = i / n;
+          pts.push([left + w - t * w, top + h + ((i % 2) ? 7 : 0)]);
+        }
+        for (i = 1; i < n; i++) {
+          t = i / n;
+          pts.push([left - ((i % 2) ? 7 : 0), top + h - t * h]);
+        }
         ctx.beginPath();
-        ctx.moveTo(clamp(x, left + 16, left + w - 16) - 8, top + h - 1);
-        ctx.lineTo(clamp(x, left + 16, left + w - 16), top + h + 12);
-        ctx.lineTo(clamp(x, left + 16, left + w - 16) + 10, top + h - 1);
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
         ctx.closePath();
-        ctx.fillStyle = "rgba(255,255,255,0.96)";
-        ctx.fill();
-        ctx.fillStyle = "#1f2937";
+      }
+
+      function drawBubble(x, y, text, accent, opts) {
+        opts = opts || {};
+        var shout = !!opts.shout;
+        ctx.save();
+        if (shout) {
+          ctx.translate(Math.sin(time * 30) * 1.8, Math.cos(time * 26) * 1.4);
+        }
+        var fontSize = shout ? 17 : 16;
+        ctx.font = (shout ? "900 " : "700 ") + fontSize + "px system-ui, sans-serif";
+        var maxW = Math.min(shout ? 760 : 680, SCENE_W - 36);
+        var padX = shout ? 22 : 18;
+        var lines = wrapBubbleLines(text, maxW - padX * 2);
+        var widest = 0;
+        for (var li = 0; li < lines.length; li++) {
+          widest = Math.max(widest, ctx.measureText(lines[li]).width);
+        }
+        if (widest > maxW - padX * 2 && fontSize > 13) {
+          fontSize -= 1;
+          ctx.font = (shout ? "900 " : "700 ") + fontSize + "px system-ui, sans-serif";
+          lines = wrapBubbleLines(text, maxW - padX * 2);
+          widest = 0;
+          for (li = 0; li < lines.length; li++) {
+            widest = Math.max(widest, ctx.measureText(lines[li]).width);
+          }
+        }
+        var w = Math.min(maxW, Math.max(140, widest + padX * 2));
+        var lineH = shout ? 22 : 21;
+        var h = Math.max(shout ? 52 : 44, (shout ? 22 : 16) + lines.length * lineH);
+        var margin = shout ? 18 : 14;
+        var left = clamp(x - w / 2, margin, SCENE_W - w - margin);
+        var top = clamp(y - h, margin, SCENE_H - h - 22);
+        var tailX = clamp(x, left + 18, left + w - 18);
+
+        if (shout) {
+          ctx.save();
+          ctx.shadowColor = "#fb7185";
+          ctx.shadowBlur = 18;
+          drawJaggedBubblePath(left, top, w, h, 14);
+          ctx.fillStyle = "#fff7d6";
+          ctx.fill();
+          ctx.lineWidth = 4.2;
+          ctx.strokeStyle = "#ef4444";
+          ctx.stroke();
+          ctx.shadowBlur = 10;
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "#f59e0b";
+          ctx.stroke();
+          ctx.restore();
+          ctx.beginPath();
+          ctx.moveTo(tailX - 10, top + h - 2);
+          ctx.lineTo(tailX - 2, top + h + 16);
+          ctx.lineTo(tailX + 12, top + h - 2);
+          ctx.closePath();
+          ctx.fillStyle = "#fff7d6";
+          ctx.fill();
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+          ctx.fillStyle = "#7f1d1d";
+        } else {
+          ctx.fillStyle = "rgba(255,255,255,0.96)";
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 2.2;
+          roundRect(left, top, w, h, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(tailX - 8, top + h - 1);
+          ctx.lineTo(tailX, top + h + 12);
+          ctx.lineTo(tailX + 10, top + h - 1);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(255,255,255,0.96)";
+          ctx.fill();
+          ctx.fillStyle = "#1f2937";
+        }
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(text, left + w / 2, top + h / 2 + 1, w - 16);
+        var textTop = top + h / 2 - ((lines.length - 1) * lineH) / 2 + 1;
+        for (var lj = 0; lj < lines.length; lj++) {
+          ctx.fillText(lines[lj], left + w / 2, textTop + lj * lineH);
+        }
         ctx.restore();
       }
 
@@ -1778,6 +1982,7 @@
 
       function updatePunch(dt) {
         if (punch.phase === "idle") {
+          if (story.phase !== "act1") return;
           punch.autoTimer += dt;
           if (punch.autoTimer >= punch.idleWait) startPunch();
           return;
@@ -1797,7 +2002,7 @@
           var roll = clamp(punch.t / 0.9, 0, 1);
           punch.shown = Math.round(999 * smooth(roll));
           scoreNowEl.textContent = pad3(punch.shown);
-          if (punch.t >= 2.7) {
+          if (punch.t >= 5.6) {
             punch.phase = "recover";
             punch.t = 0;
             lastScore = 999;
@@ -1812,6 +2017,10 @@
           punch.celebrate = false;
           punch.banner = Math.max(0, punch.banner - 0.4);
           punchBtn.disabled = false;
+          if (story.phase === "act1" && !freezeMode) {
+            story.phase = "kebabTalk";
+            story.t = 0;
+          }
         }
 
         if (punch.phase === "impact") {
@@ -1839,6 +2048,7 @@
         }
 
         updatePunch(dt);
+        updateStory(dt);
 
         var rest = Math.sin(time * 1.15) * 0.045;
         if (punch.phase === "impact" && punch.t < 0.22) {
@@ -1861,9 +2071,11 @@
         camShake = Math.max(0, camShake - dt * 2.6);
         smokeGust = Math.max(0, smokeGust - dt * 0.85);
 
-        if (Math.random() < 0.78) emitSmoke(cigTip.x, cigTip.y, 0.85, "wisp");
-        var g2 = guy2Pose();
-        if (g2.drag > 0.92 && Math.random() < 0.3) emitSmoke(cigMouth.x, cigMouth.y, 1.3, "puff");
+        if (story.cam < 0.55) {
+          if (Math.random() < 0.78) emitSmoke(cigTip.x, cigTip.y, 0.85, "wisp");
+          var g2 = guy2Pose();
+          if (g2.drag > 0.92 && Math.random() < 0.3) emitSmoke(cigMouth.x, cigMouth.y, 1.3, "puff");
+        }
 
         for (var p = particles.length - 1; p >= 0; p--) {
           var pt = particles[p];
@@ -1899,6 +2111,9 @@
           scoreBestEl.textContent = "999";
           frozen = true;
         }
+        if (freezeMode === "handover" && story.phase === "handover" && story.t > 0.9) frozen = true;
+        if (freezeMode === "finale" && story.phase === "finale" && story.t > 1.1) frozen = true;
+        if (freezeMode === "shout" && story.phase === "shout" && story.t > 1.1) frozen = true;
       }
 
       function drawSmoke() {
@@ -1943,13 +2158,528 @@
         }
       }
 
-      function render() {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, cssW, cssH);
-        ctx.save();
-        ctx.translate(offsetX, offsetY);
-        ctx.scale(scale, scale);
+      function emitSteam(x, y) {
+        steamBits.push({
+          x: x + (Math.random() - 0.5) * 10,
+          y: y,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -22 - Math.random() * 18,
+          life: 1,
+          decay: 0.38 + Math.random() * 0.18,
+          size: 5 + Math.random() * 6,
+          curl: Math.random() * Math.PI * 2,
+          spin: 2.2 + Math.random() * 2.4
+        });
+      }
 
+      function drawHeart(x, y, s, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#fb7185";
+        ctx.beginPath();
+        ctx.moveTo(0, 5);
+        ctx.bezierCurveTo(-9, -4, -12, 5, 0, 14);
+        ctx.bezierCurveTo(12, 5, 9, -4, 0, 5);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawStation() {
+        var x = 28;
+        var y = 86;
+        var w = 640;
+        var h = 344;
+        var depth = 54;
+
+        ctx.fillStyle = "#1a2230";
+        ctx.beginPath();
+        ctx.moveTo(x + w, y + 10);
+        ctx.lineTo(x + w + depth, y - 8);
+        ctx.lineTo(x + w + depth, y + h - 16);
+        ctx.lineTo(x + w, y + h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#121824";
+        ctx.beginPath();
+        ctx.moveTo(x + 10, y);
+        ctx.lineTo(x + w + depth - 8, y - 18);
+        ctx.lineTo(x + w + depth, y - 6);
+        ctx.lineTo(x + w, y + 12);
+        ctx.closePath();
+        ctx.fill();
+
+        var facade = ctx.createLinearGradient(x, y, x + w, y);
+        facade.addColorStop(0, "#3a4558");
+        facade.addColorStop(0.35, "#4b5870");
+        facade.addColorStop(0.7, "#343e52");
+        facade.addColorStop(1, "#252d3c");
+        ctx.fillStyle = facade;
+        ctx.fillRect(x, y, w, h);
+
+        ctx.fillStyle = "#2a3344";
+        ctx.fillRect(x, y + h - 18, w, 18);
+        ctx.fillStyle = "#5b677c";
+        ctx.fillRect(x, y, w, 10);
+
+        for (var col = 0; col < 6; col++) {
+          var cx = x + 36 + col * 100;
+          ctx.fillStyle = "#6b778c";
+          ctx.fillRect(cx, y + 118, 16, h - 136);
+          ctx.fillStyle = "rgba(255,255,255,0.12)";
+          ctx.fillRect(cx, y + 118, 4, h - 136);
+        }
+
+        for (var wy = y + 128; wy < y + h - 70; wy += 52) {
+          for (var wx = x + 64; wx < x + w - 50; wx += 100) {
+            ctx.fillStyle = "#1b2433";
+            ctx.fillRect(wx, wy, 42, 34);
+            var lit = ((wx * 3 + wy) % 7) > 2;
+            ctx.fillStyle = lit ? "rgba(255, 206, 120, 0.72)" : "rgba(40, 58, 86, 0.9)";
+            ctx.fillRect(wx + 4, wy + 4, 34, 26);
+          }
+        }
+
+        ctx.fillStyle = "#1a2230";
+        ctx.fillRect(x + 250, y + h - 92, 120, 74);
+        ctx.fillStyle = "rgba(255, 196, 110, 0.35)";
+        ctx.fillRect(x + 258, y + h - 84, 48, 66);
+        ctx.fillRect(x + 314, y + h - 84, 48, 66);
+
+        ctx.fillStyle = "#dbe4f0";
+        ctx.beginPath();
+        ctx.arc(x + 92, y + 168, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#1f2937";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x + 92, y + 168);
+        ctx.lineTo(x + 92, y + 154);
+        ctx.moveTo(x + 92, y + 168);
+        ctx.lineTo(x + 104, y + 174);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.shadowColor = "#fde68a";
+        ctx.shadowBlur = 28;
+        var signG = ctx.createLinearGradient(x + 118, y + 18, x + 118, y + 86);
+        signG.addColorStop(0, "#1c1408");
+        signG.addColorStop(1, "#0d0a06");
+        ctx.fillStyle = signG;
+        roundRect(x + 118, y + 18, 404, 68, 8);
+        ctx.fill();
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = "#fff7d6";
+        ctx.font = "900 42px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("DWORZEC PKP", x + 320, y + 54);
+        ctx.restore();
+
+        ctx.fillStyle = "rgba(251, 191, 36, 0.18)";
+        ctx.fillRect(x + 118, y + 86, 404, 10);
+      }
+
+      function drawDonerSpit(x, y) {
+        ctx.save();
+        ctx.fillStyle = "#3f2a1d";
+        ctx.fillRect(x - 4, y - 92, 8, 168);
+        var heat = ctx.createLinearGradient(x - 28, y, x + 28, y);
+        heat.addColorStop(0, "rgba(255, 90, 40, 0)");
+        heat.addColorStop(0.5, "rgba(255, 120, 50, 0.45)");
+        heat.addColorStop(1, "rgba(255, 90, 40, 0)");
+        ctx.fillStyle = heat;
+        ctx.fillRect(x - 30, y - 86, 60, 156);
+
+        for (var i = 0; i < 11; i++) {
+          var yy = y - 78 + i * 13;
+          var wobble = Math.sin(time * 2.4 + i * 0.55) * 3.4;
+          var meat = ctx.createLinearGradient(x - 26, yy, x + 26, yy);
+          meat.addColorStop(0, "#7a3b16");
+          meat.addColorStop(0.35, "#c56a28");
+          meat.addColorStop(0.62, "#e8a04a");
+          meat.addColorStop(1, "#8a4318");
+          ctx.fillStyle = meat;
+          ctx.beginPath();
+          ctx.ellipse(x + wobble * 0.2, yy, 24 - i * 0.35, 8.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255, 220, 150, 0.28)";
+          ctx.beginPath();
+          ctx.ellipse(x - 8 + wobble * 0.15, yy - 1, 8, 3, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#9ca3af";
+        ctx.fillRect(x - 16, y - 98, 32, 8);
+        ctx.fillRect(x - 18, y + 70, 36, 8);
+        ctx.restore();
+      }
+
+      function drawKebabWrap(x, y, scaleAmt, tilt) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(tilt || 0);
+        ctx.scale(scaleAmt || 1, scaleAmt || 1);
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.beginPath();
+        ctx.ellipse(2, 28, 20, 8, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        var wrap = ctx.createLinearGradient(-18, -20, 18, 36);
+        wrap.addColorStop(0, "#fff4d2");
+        wrap.addColorStop(0.45, "#f0d39a");
+        wrap.addColorStop(1, "#d7b06a");
+        ctx.fillStyle = wrap;
+        ctx.beginPath();
+        ctx.ellipse(0, 8, 22, 40, 0.16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#e8c98a";
+        ctx.beginPath();
+        ctx.ellipse(-5, 10, 14, 32, 0.16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ece7dc";
+        ctx.fillRect(-18, 16, 34, 26);
+        ctx.fillStyle = "#cfc6b4";
+        ctx.fillRect(-18, 38, 34, 7);
+        ctx.fillStyle = "#65a30d";
+        ctx.beginPath();
+        ctx.ellipse(3, -22, 14, 8, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#c2410c";
+        ctx.beginPath();
+        ctx.ellipse(-3, -14, 12, 7, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.ellipse(5, -8, 9, 5, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.ellipse(-6, -6, 6, 3.4, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawChef(handAmt) {
+        handAmt = handAmt || 0;
+        var x = 918;
+        var y = 392;
+        ctx.save();
+        ctx.translate(x, y);
+
+        ctx.fillStyle = "#f3efe6";
+        roundRect(-34, 18, 70, 86, 12);
+        ctx.fill();
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.moveTo(-28, 22);
+        ctx.lineTo(0, 48);
+        ctx.lineTo(28, 22);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#e11d48";
+        ctx.fillRect(-4, 48, 8, 52);
+        ctx.fillStyle = "#fff7ed";
+        roundRect(-30, 46, 62, 62, 8);
+        ctx.fill();
+        ctx.strokeStyle = "#e11d48";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-18, 62, 36, 28);
+
+        drawShadedLimb(-28, 36, -46, 78, 10, "#f3efe6");
+        drawJoint(-46, 80, 10, "#d7a184");
+
+        var hx = -18 - handAmt * 92;
+        var hy = 60 - handAmt * 10;
+        drawShadedLimb(-8, 36, hx, hy, 10, "#f3efe6");
+        drawJoint(hx, hy, 11, "#d7a184");
+        if (handAmt > 0.08 && story.phase === "handover") {
+          drawKebabWrap(hx - 28, hy - 14, 1.62, -0.38);
+        }
+
+        ctx.fillStyle = "#d7a184";
+        roundRect(-9, 6, 18, 16, 6);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(0, -22);
+        var skin = "#d7a184";
+        var g = ctx.createRadialGradient(-8, -10, 3, 0, 2, 34);
+        g.addColorStop(0, shade(skin, 28));
+        g.addColorStop(1, shade(skin, -30));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 28, 32, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#3f2a1d";
+        ctx.beginPath();
+        ctx.ellipse(0, -16, 29, 16, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(-28, -16, 56, 10);
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.ellipse(-10, 0, 6.2, 4.4, 0, 0, Math.PI * 2);
+        ctx.ellipse(11, 0, 6.2, 4.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.arc(-9, 0.4, 2.3, 0, Math.PI * 2);
+        ctx.arc(12, 0.4, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = shade(skin, -24);
+        ctx.beginPath();
+        ctx.ellipse(1, 9, 3, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#3f2a1d";
+        ctx.beginPath();
+        ctx.ellipse(-8, 16, 8, 2.4, -0.15, 0, Math.PI * 2);
+        ctx.ellipse(9, 16, 8, 2.4, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#7a3b3b";
+        ctx.beginPath();
+        ctx.ellipse(1, 24, 10, 4.6, 0, 0, Math.PI);
+        ctx.fill();
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(-6, 23.2, 13, 2);
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function drawKiosk() {
+        var x = 690;
+        var y = 236;
+        var w = 530;
+        var h = 404;
+        var depth = 48;
+
+        drawContactShadow(x + 250, 652, 280, 20, 0.5);
+
+        ctx.fillStyle = "#5a1d12";
+        ctx.beginPath();
+        ctx.moveTo(x + w, y + 12);
+        ctx.lineTo(x + w + depth, y - 8);
+        ctx.lineTo(x + w + depth, y + h - 18);
+        ctx.lineTo(x + w, y + h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#3b120c";
+        ctx.beginPath();
+        ctx.moveTo(x + 8, y);
+        ctx.lineTo(x + w + depth - 6, y - 16);
+        ctx.lineTo(x + w + depth, y - 4);
+        ctx.lineTo(x + w, y + 14);
+        ctx.closePath();
+        ctx.fill();
+
+        var body = ctx.createLinearGradient(x, y, x + w, y);
+        body.addColorStop(0, "#9a3412");
+        body.addColorStop(0.4, "#c2410c");
+        body.addColorStop(1, "#7c2d12");
+        ctx.fillStyle = body;
+        roundRect(x, y, w, h, 12);
+        ctx.fill();
+
+        ctx.fillStyle = "#7f1d1d";
+        ctx.beginPath();
+        ctx.moveTo(x - 16, y + 18);
+        ctx.lineTo(x + w + 18, y + 18);
+        ctx.lineTo(x + w + 4, y - 18);
+        ctx.lineTo(x - 2, y - 18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#b91c1c";
+        ctx.fillRect(x - 10, y + 8, w + 22, 16);
+
+        ctx.save();
+        ctx.shadowColor = "#fb7185";
+        ctx.shadowBlur = 26;
+        ctx.fillStyle = "#1a0608";
+        roundRect(x + 148, y - 8, 230, 52, 10);
+        ctx.fill();
+        ctx.fillStyle = Math.sin(time * 6) > -0.2 ? "#ff4d8d" : "#ff8fb3";
+        ctx.font = "900 36px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("KEBAB", x + 263, y + 28);
+        ctx.restore();
+
+        var interior = ctx.createLinearGradient(x + 40, y + 70, x + 40, y + 280);
+        interior.addColorStop(0, "#ffe7b0");
+        interior.addColorStop(0.45, "#f6c56a");
+        interior.addColorStop(1, "#c9842a");
+        ctx.fillStyle = "#2a120c";
+        roundRect(x + 36, y + 70, w - 72, 230, 8);
+        ctx.fill();
+        ctx.fillStyle = interior;
+        roundRect(x + 46, y + 80, w - 92, 210, 6);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(255,255,255,0.18)";
+        ctx.fillRect(x + 52, y + 86, w - 104, 10);
+
+        drawDonerSpit(x + 168, y + 196);
+        drawChef(story.phase === "handover" ? story.handover : 0);
+
+        ctx.fillStyle = "#111827";
+        roundRect(x + 400, y + 96, 86, 150, 6);
+        ctx.fill();
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "800 13px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("MENU", x + 443, y + 116);
+        ctx.fillStyle = "#fff7ed";
+        ctx.font = "700 12px system-ui, sans-serif";
+        ctx.fillText("KEBAB  18", x + 443, y + 140);
+        ctx.fillText("DURUM  20", x + 443, y + 160);
+        ctx.fillText("FRYTKI  10", x + 443, y + 180);
+        ctx.fillText("COLA    8", x + 443, y + 200);
+
+        ctx.fillStyle = "#7c4a1e";
+        ctx.fillRect(x + 28, y + 292, w - 56, 22);
+        ctx.fillStyle = "#a16207";
+        ctx.fillRect(x + 28, y + 292, w - 56, 6);
+
+        var warm = ctx.createRadialGradient(x + 260, y + 180, 20, x + 260, y + 220, 220);
+        warm.addColorStop(0, "rgba(255, 196, 90, 0.22)");
+        warm.addColorStop(1, "rgba(255, 196, 90, 0)");
+        ctx.fillStyle = warm;
+        ctx.beginPath();
+        ctx.arc(x + 260, y + 210, 220, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function guy2Act2Pose() {
+        var walkAmt = story.walk;
+        var x = lerp(168, 700, walkAmt);
+        var bob = story.phase === "walk" ? Math.abs(Math.sin(time * 9.2)) * 5 : 0;
+        var afterEat = story.phase === "eat" || story.phase === "finale" || story.phase === "siwy" || story.phase === "shout";
+        var eating = afterEat;
+        var shouting = story.phase === "shout";
+        var holding = afterEat || (story.phase === "handover" && story.handover > 0.97);
+        return {
+          x: x,
+          feet: 652 - bob,
+          lean: shouting ? Math.sin(time * 16) * 0.05 : (holding ? -0.04 : 0.02),
+          look: 0.85,
+          blink: blink[1],
+          talk: shouting ? 0.75 + 0.25 * Math.abs(Math.sin(time * 14)) : (story.phase === "finale" || story.phase === "siwy" ? 0.35 : 0.08),
+          walk: story.phase === "walk" ? Math.sin(time * 9.2) : 0,
+          holding: holding,
+          eating: eating && !shouting,
+          shout: shouting,
+          grin: shouting ? 0 : (eating ? 0.95 : 0.35)
+        };
+      }
+
+      function drawGuy2Act2(pose) {
+        var x = pose.x;
+        var feet = pose.feet;
+        var hip = feet - 148;
+        var shoulder = hip - 110;
+        drawContactShadow(x, feet + 8, 62, 13, 0.48);
+        drawCastShadow(x, feet, 292, pose.lean);
+
+        ctx.save();
+        ctx.translate(x, 0);
+        var swing = pose.walk * 16;
+        drawShadedLimb(-16, hip, -20 - swing, feet - 12, 13, "#1c1917");
+        drawShadedLimb(16, hip, 22 + swing, feet - 12, 13, "#1c1917");
+        drawJoint(-16, hip, 12, "#1c1917");
+        drawJoint(16, hip, 12, "#1c1917");
+        drawShoe(-38 - swing * 0.3, feet - 16, 34, "#111827", "#6b7280");
+        drawShoe(8 + swing * 0.3, feet - 16, 36, "#111827", "#6b7280");
+
+        ctx.save();
+        ctx.translate(0, shoulder);
+        ctx.rotate(pose.lean);
+        drawChristmasSweater(104, 122);
+
+        var leftHandX = pose.holding ? -18 : -58;
+        var leftHandY = pose.holding ? 78 - pose.eating * 10 : 94;
+        var rightHandX = pose.holding ? 22 : 54;
+        var rightHandY = pose.holding ? 78 - pose.eating * 10 : 86;
+        if (pose.eating) {
+          var bite = 0.5 + 0.5 * Math.sin(time * 5.4);
+          leftHandY -= bite * 16;
+          rightHandY -= bite * 16;
+        }
+        if (pose.shout) {
+          leftHandY -= 18 + Math.sin(time * 12) * 6;
+          rightHandY -= 28 + Math.cos(time * 13) * 8;
+          rightHandX += 10;
+        }
+        drawShadedLimb(-44, 40, leftHandX, leftHandY, 12, "#101218");
+        drawShadedLimb(44, 40, rightHandX, rightHandY, 12, "#101218");
+        drawJoint(leftHandX, leftHandY, 11, "#e0b094");
+        drawJoint(rightHandX, rightHandY, 11, "#e0b094");
+
+        ctx.fillStyle = "#e0b094";
+        roundRect(-9, 0, 18, 16, 6);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(pose.look * 12, -28);
+        ctx.rotate(pose.look * 0.08);
+        drawFace3D(pose.look, pose.blink, pose.talk, "#e0b094", "#3f2a1d", "bald", "#ff6b9a", pose.grin);
+        ctx.restore();
+
+        if (pose.holding) {
+          drawKebabWrap(2, leftHandY - (pose.eating ? 46 : 30), pose.eating ? 1.55 : 1.42, 0.06);
+        }
+        ctx.restore();
+        ctx.restore();
+        return { bubbleX: x + 8, bubbleY: shoulder - 96, kebabX: x + 2, kebabY: shoulder + 42 };
+      }
+
+      function drawAct2Ground() {
+        drawGround();
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 430, SCENE_W, 290);
+        ctx.clip();
+        ctx.globalAlpha = 0.24;
+        ctx.translate(0, 1288);
+        ctx.scale(1, -1);
+        ctx.fillStyle = "rgba(251, 191, 36, 0.55)";
+        ctx.fillRect(146, 104, 404, 70);
+        ctx.fillStyle = "rgba(255, 77, 141, 0.5)";
+        ctx.fillRect(838, 228, 230, 52);
+        ctx.fillStyle = "rgba(255, 180, 80, 0.35)";
+        ctx.fillRect(736, 316, 430, 220);
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = 0.2 + 0.05 * Math.sin(time * 2.1);
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.ellipse(348, 560, 180, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ff4d8d";
+        ctx.beginPath();
+        ctx.ellipse(954, 575, 150, 22, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fdba74";
+        ctx.beginPath();
+        ctx.ellipse(900, 610, 210, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSteam() {
+        for (var i = 0; i < steamBits.length; i++) {
+          var p = steamBits[i];
+          ctx.fillStyle = "rgba(255, 250, 245," + (0.5 * p.life) + ")";
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.size * 0.7, p.size * 1.45, p.curl * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255," + (0.28 * p.life) + ")";
+          ctx.beginPath();
+          ctx.ellipse(p.x - 1, p.y - 2, p.size * 0.32, p.size * 0.7, p.curl * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function renderAct1Scene() {
         if (camShake > 0) {
           ctx.translate((Math.random() - 0.5) * 10 * camShake, (Math.random() - 0.5) * 8 * camShake);
         }
@@ -1966,7 +2696,7 @@
 
         var a = drawGuy1(guy1Pose());
         var b = drawGuy2(guy2Pose());
-        var c = drawGuy3(guy3Pose());
+        drawGuy3(guy3Pose());
 
         drawSmoke();
         drawShockwaves();
@@ -1976,7 +2706,9 @@
         if (reacting) {
           drawBubble(a.bubbleX + 18, a.bubbleY, BUBBLE_PHONE, "#38bdf8");
           drawBubble(b.bubbleX + 8, Math.min(b.bubbleY, 168), BUBBLE_SMOKE, "#fb7185");
-        } else if (punch.phase === "idle") {
+        } else if (story.phase === "kebabTalk") {
+          drawBubble(b.bubbleX + 8, Math.min(b.bubbleY + 20, 210), BUBBLE_KEBAB, "#fb7185");
+        } else if (punch.phase === "idle" && story.phase === "act1") {
           drawBubble(a.bubbleX + 16, a.bubbleY, LINES[lineIndex], "#38bdf8");
         }
 
@@ -1984,11 +2716,178 @@
           ctx.fillStyle = "rgba(255, 226, 122," + (0.12 * punch.flash) + ")";
           ctx.fillRect(0, 0, SCENE_W, SCENE_H);
         }
+      }
+
+      function renderAct2Scene() {
+        drawSky();
+        drawStation();
+        drawLamp(118, 430);
+        drawLamp(1248, 430);
+        drawAct2Ground();
+        drawKiosk();
+
+        var pose = guy2Act2Pose();
+        var g = drawGuy2Act2(pose);
+        if (story.phase === "handover" && story.handover > 0.08) {
+          var chefHandX = 918 - 18 - story.handover * 92;
+          var chefHandY = 392 + 60 - story.handover * 10;
+          drawKebabWrap(chefHandX - 28, chefHandY - 14, 1.62, -0.38);
+        }
+        drawSteam();
+
+        if (story.phase === "handover") {
+          drawBubble(868, 312, BUBBLE_CHEF, "#f59e0b");
+        } else if (story.phase === "finale") {
+          drawBubble(g.bubbleX + 10, Math.min(g.bubbleY, 156), BUBBLE_AGATA, "#fb7185");
+          for (var i = 0; i < hearts.length; i++) {
+            drawHeart(hearts[i].x, hearts[i].y, hearts[i].s, hearts[i].life);
+          }
+        } else if (story.phase === "siwy") {
+          drawBubble(g.bubbleX + 8, 248, BUBBLE_SIWY, "#fb7185");
+        } else if (story.phase === "shout") {
+          drawBubble(g.bubbleX + 8, 286, BUBBLE_SHOUT, "#ef4444", { shout: true });
+        }
+      }
+
+      function updateStory(dt) {
+        if (story.phase === "act1") return;
+        story.t += dt;
+
+        if (story.phase === "kebabTalk") {
+          if (story.t >= 6.2) {
+            story.phase = "toAct2";
+            story.t = 0;
+          }
+        } else if (story.phase === "toAct2") {
+          story.cam = lerp(story.cam, 1, 1 - Math.pow(0.035, dt));
+          if (story.t >= 2.15 || story.cam > 0.995) {
+            story.cam = 1;
+            story.act = 2;
+            story.phase = "walk";
+            story.t = 0;
+            story.walk = 0;
+          }
+        } else if (story.phase === "walk") {
+          story.walk = smooth(clamp(story.t / 2.5, 0, 1));
+          if (story.t >= 2.55) {
+            story.phase = "handover";
+            story.t = 0;
+            story.walk = 1;
+            story.handover = 0;
+          }
+        } else if (story.phase === "handover") {
+          story.handover = smooth(clamp(story.t / 1.15, 0, 1));
+          if (Math.random() < 0.75) emitSteam(792, 418);
+          if (story.t >= 6.0) {
+            story.phase = "eat";
+            story.t = 0;
+            story.eat = 0;
+          }
+        } else if (story.phase === "eat") {
+          story.eat = clamp(story.t / 2.8, 0, 1);
+          var eatPose = guy2Act2Pose();
+          if (Math.random() < 0.7) emitSteam(eatPose.x + 2, eatPose.feet - 250);
+          if (story.t >= 3.1) {
+            story.phase = "finale";
+            story.t = 0;
+          }
+        } else if (story.phase === "finale") {
+          var finPose = guy2Act2Pose();
+          if (Math.random() < 0.72) emitSteam(finPose.x + 2, finPose.feet - 250);
+          if (Math.random() < 0.18) {
+            hearts.push({
+              x: 660 + Math.random() * 90,
+              y: 210 + Math.random() * 30,
+              s: 1.15 + Math.random() * 0.7,
+              vy: -18 - Math.random() * 16,
+              life: 1
+            });
+          }
+          if (story.t >= 6.0 && !freezeMode) {
+            story.phase = "siwy";
+            story.t = 0;
+          }
+        } else if (story.phase === "siwy") {
+          var siwyPose = guy2Act2Pose();
+          if (Math.random() < 0.55) emitSteam(siwyPose.x + 2, siwyPose.feet - 250);
+          if (story.t >= 6.4 && !freezeMode) {
+            story.phase = "shout";
+            story.t = 0;
+          }
+        } else if (story.phase === "shout") {
+          var shoutPose = guy2Act2Pose();
+          if (Math.random() < 0.4) emitSteam(shoutPose.x + 2, shoutPose.feet - 250);
+          if (story.t >= 6.8 && !freezeMode) {
+            story.phase = "toAct1";
+            story.t = 0;
+          }
+        } else if (story.phase === "toAct1") {
+          story.cam = lerp(story.cam, 0, 1 - Math.pow(0.035, dt));
+          if (story.t >= 2.05 || story.cam < 0.005) {
+            resetStoryToAct1();
+            punch.phase = "idle";
+            punch.autoTimer = 0;
+            punch.celebrate = false;
+            punch.banner = 0;
+            lastScore = 999;
+          }
+        }
+
+        for (var s = steamBits.length - 1; s >= 0; s--) {
+          var st = steamBits[s];
+          st.curl += st.spin * dt;
+          st.x += st.vx * dt + Math.sin(st.curl) * 14 * dt;
+          st.y += st.vy * dt;
+          st.size += 7 * dt;
+          st.life -= st.decay * dt;
+          if (st.life <= 0) steamBits.splice(s, 1);
+        }
+        if (steamBits.length > 80) steamBits.splice(0, steamBits.length - 80);
+
+        for (var h = hearts.length - 1; h >= 0; h--) {
+          hearts[h].y += hearts[h].vy * dt;
+          hearts[h].x += Math.sin(time * 3 + h) * 10 * dt;
+          hearts[h].life -= dt * 0.45;
+          if (hearts[h].life <= 0) hearts.splice(h, 1);
+        }
+      }
+
+      function render() {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+        ctx.save();
+        ctx.translate(offsetX, offsetY);
+        ctx.scale(scale, scale);
+
+        if (story.cam <= 0.001) {
+          renderAct1Scene();
+        } else if (story.cam >= 0.999) {
+          renderAct2Scene();
+        } else {
+          var pan = smooth(story.cam);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, SCENE_W, SCENE_H);
+          ctx.clip();
+          ctx.translate(-pan * SCENE_W, 0);
+          renderAct1Scene();
+          ctx.restore();
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, SCENE_W, SCENE_H);
+          ctx.clip();
+          ctx.translate((1 - pan) * SCENE_W, 0);
+          renderAct2Scene();
+          ctx.restore();
+        }
 
         ctx.restore();
         canvas.setAttribute("data-phase", punch.phase);
         canvas.setAttribute("data-score", String(punch.shown || lastScore));
         canvas.setAttribute("data-frozen", frozen ? "1" : "0");
+        canvas.setAttribute("data-act", String(story.act));
+        canvas.setAttribute("data-story", story.phase);
+        canvas.setAttribute("data-cam", story.cam.toFixed(3));
       }
 
       function frame(ts) {
@@ -2001,22 +2900,62 @@
       }
 
       canvas.addEventListener("click", function (ev) {
-        if (hitBag(scenePoint(ev.clientX, ev.clientY))) startPunch();
+        if (story.cam < 0.2 && hitBag(scenePoint(ev.clientX, ev.clientY))) startPunch();
       });
       canvas.addEventListener("mousemove", function (ev) {
-        canvas.classList.toggle("is-hot", hitBag(scenePoint(ev.clientX, ev.clientY)));
+        canvas.classList.toggle("is-hot", story.cam < 0.2 && hitBag(scenePoint(ev.clientX, ev.clientY)));
       });
       punchBtn.addEventListener("click", startPunch);
+      kebabBtn.addEventListener("click", function () {
+        beginAct2(false);
+      });
 
       window.__kolesie = {
         startPunch: startPunch,
+        goToKebab: function () { beginAct2(false); },
         phase: function () { return punch.phase; },
+        story: function () { return story.phase; },
+        act: function () { return story.act; },
         score: function () { return punch.shown || lastScore; },
         frozen: function () { return frozen; }
       };
 
       window.addEventListener("resize", resize);
       resize();
+      if (freezeMode === "handover") {
+        beginAct2(true);
+        story.phase = "handover";
+        story.t = 0.92;
+        story.walk = 1;
+        story.handover = 0.96;
+        story.act = 2;
+        story.cam = 1;
+        for (var hs = 0; hs < 16; hs++) emitSteam(792 + (hs % 5) * 6, 412 - hs * 7);
+      } else if (freezeMode === "finale") {
+        beginAct2(true);
+        story.phase = "finale";
+        story.t = 1.2;
+        story.walk = 1;
+        story.handover = 0;
+        story.eat = 1;
+        story.act = 2;
+        story.cam = 1;
+        hearts.push({ x: 660, y: 176, s: 1.45, vy: -12, life: 0.95 });
+        hearts.push({ x: 752, y: 148, s: 1.2, vy: -16, life: 0.9 });
+        hearts.push({ x: 708, y: 128, s: 1.05, vy: -10, life: 0.92 });
+        hearts.push({ x: 788, y: 186, s: 0.95, vy: -14, life: 0.88 });
+        for (var fs = 0; fs < 16; fs++) emitSteam(700 + (fs % 4) * 5, 400 - fs * 8);
+      } else if (freezeMode === "shout") {
+        beginAct2(true);
+        story.phase = "shout";
+        story.t = 1.2;
+        story.walk = 1;
+        story.handover = 0;
+        story.eat = 1;
+        story.act = 2;
+        story.cam = 1;
+        for (var ss = 0; ss < 12; ss++) emitSteam(700 + (ss % 4) * 5, 400 - ss * 8);
+      }
       requestAnimationFrame(frame);
     })();
   </script>
